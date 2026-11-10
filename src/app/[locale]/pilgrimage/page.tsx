@@ -157,7 +157,7 @@ export default async function PilgrimagePage({ params }: Props) {
         </div>
       </section>
 
-      <PageCta cta={dict.pageCta} locale={locale} button={page.cta} note={page.dates} />
+      <PageCta cta={dict.pageCta} locale={locale} button={page.cta} />
     </PageShell>
   );
 }
