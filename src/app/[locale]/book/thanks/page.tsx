@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { ...booking.thanks.meta, robots: { index: false } };
 }
 
-/** Where visitors land after paying, applying or joining a waiting list (?type=paid|applied|waitlist). */
+/** Where visitors land after paying, applying or joining a waiting list (?type=paid|applied|waitlist|masterclass|balance). */
 export default async function ThanksPage({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale) || !features.booking) notFound();

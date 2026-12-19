@@ -8,6 +8,7 @@ import MorphMenu from "./MorphMenu";
 import { localeLabels, locales, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
 import { withBase } from "@/lib/basePath";
+import { hasBookingsKey } from "@/lib/bookingsKey";
 
 type Props = {
   nav: Dictionary["nav"];
@@ -22,6 +23,9 @@ type Props = {
 
 export default function Header({ nav, locale, overlay = false, cta, bookLabel }: Props) {
   const [solid, setSolid] = useState(!overlay);
+  // Elena's own devices (they remember her private bookings link) get a link to her bookings page
+  const [bookings, setBookings] = useState(false);
+  useEffect(() => setBookings(hasBookingsKey()), []);
   const pathname = usePathname();
   // The current page without its locale, so switching language keeps you on the same page
   const subpath = pathname.replace(/^\/[a-z]{2}(?=\/|$)/, "");
@@ -49,7 +53,8 @@ export default function Header({ nav, locale, overlay = false, cta, bookLabel }:
     { path: "/journey/", label: nav.journey },
     ...(bookLabel ? [{ path: "/book/", label: bookLabel }] : []),
   ];
-  const isCurrent = (path: string) => (subpath === path || (path === "/book/" && subpath.startsWith("/book/")) ? "page" : undefined);
+  const isCurrent = (path: string) =>
+    subpath === path || (path === "/book/" && subpath.startsWith("/book/")) ? "page" : undefined;
 
   return (
     <header className={`site-header ${solid ? "is-solid" : ""} ${overlay ? "" : "site-header--page"}`}>
@@ -98,7 +103,17 @@ export default function Header({ nav, locale, overlay = false, cta, bookLabel }:
                     </a>
                   </li>
                 ))}
-                <li className="show-sm" style={{ "--i": sections.length + 1 + pages.length } as React.CSSProperties}>
+                {bookings && (
+                  <>
+                    <li className="morph-sep" aria-hidden="true" />
+                    <li style={{ "--i": sections.length + 1 + pages.length } as React.CSSProperties}>
+                      <a href={withBase("/bookings/")} onClick={close}>
+                        Bookings
+                      </a>
+                    </li>
+                  </>
+                )}
+                <li className="show-sm" style={{ "--i": sections.length + 2 + pages.length } as React.CSSProperties}>
                   <a href={book.href} className="morph-accent" onClick={close}>
                     {book.label} <span aria-hidden="true">+</span>
                   </a>
@@ -132,7 +147,12 @@ export default function Header({ nav, locale, overlay = false, cta, bookLabel }:
             <ul className="morph-list">
               {locales.map((l, i) => (
                 <li key={l} style={{ "--i": i } as React.CSSProperties}>
-                  <a href={withBase(`/${l}${subpath}`)} hrefLang={l} lang={l} aria-current={l === locale ? "true" : undefined}>
+                  <a
+                    href={withBase(`/${l}${subpath}`)}
+                    hrefLang={l}
+                    lang={l}
+                    aria-current={l === locale ? "true" : undefined}
+                  >
                     <Flag locale={l} />
                     {localeLabels[l]}
                   </a>

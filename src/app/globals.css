@@ -2270,6 +2270,57 @@ html:not([data-fonts="fraunces"]) .page-title em {
   font-size: calc(1.5rem * var(--display-scale));
 }
 
+/* Second step of the booking form: Stripe's payment form in the same panel, styled like the first step */
+.booking-form[hidden] {
+  display: none;
+}
+
+.booking-pay {
+  align-content: start;
+  scroll-margin-top: 6rem;
+}
+
+.booking-form {
+  scroll-margin-top: 6rem;
+}
+
+.booking-pay-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.booking-pay-head .list-title {
+  margin: 0;
+  font-size: calc(1.5rem * var(--display-scale));
+}
+
+.booking-pay-back {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.booking-pay-back:hover {
+  color: var(--ink);
+}
+
+.booking-pay .booking-checkout {
+  margin-top: 0;
+}
+
+.booking-pay .booking-demo {
+  padding: 0;
+}
+
 .booking-option {
   display: grid;
   gap: 0.5rem;
@@ -2324,6 +2375,15 @@ html:not([data-fonts="fraunces"]) .page-title em {
   margin: 0;
 }
 
+/* In the summary beside a payment (the rest of a booking): the line spans the summary */
+.booking-summary .booking-sum {
+  justify-self: stretch;
+}
+
+.booking-summary .booking-sum div {
+  gap: 1rem;
+}
+
 .booking-sum-now {
   font-family: var(--font-display);
   font-size: calc(1.4rem * var(--display-scale));
@@ -2341,22 +2401,9 @@ html:not([data-fonts="fraunces"]) .page-title em {
   color: var(--ink-soft);
 }
 
-.booking-change {
-  justify-self: start;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  color: var(--clay);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
-}
-
 .booking-checkout {
   margin-top: 1.5rem;
   border-radius: 1.5rem;
-  background: #fff;
   overflow: hidden;
 }
 

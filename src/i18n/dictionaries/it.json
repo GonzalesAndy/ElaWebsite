@@ -515,13 +515,33 @@
         "title": "Benvenuta in *Quattro radure*",
         "text": "Il tuo pagamento è arrivato e a breve riceverai la ricevuta via email. Ti scriverò personalmente tutto ciò che ti serve per la prima settimana."
       },
-      "backMasterclass": "Torna alla masterclass"
+      "backMasterclass": "Torna alla masterclass",
+      "balance": {
+        "title": "Grazie, è tutto *pagato*",
+        "text": "A breve riceverai via email la ricevuta del pagamento. Non vedo l'ora di vederti."
+      }
     },
     "kinds": {
       "retreat": "Ritiro",
       "workshop": "Workshop"
     },
     "example": "Esempio",
-    "backWorkshops": "Tutti i workshop"
+    "backWorkshops": "Tutti i workshop",
+    "balance": {
+      "meta": {
+        "title": "Il saldo della tua prenotazione · Aurea",
+        "description": "Paga il saldo della tua prenotazione con Aurea."
+      },
+      "title": "Il saldo della tua *prenotazione*",
+      "intro": "Qui puoi pagare l'importo rimanente per il tuo posto. Il tuo acconto è già arrivato.",
+      "alreadyPaid": "Già pagato",
+      "due": "Da pagare",
+      "loading": "Un momento…",
+      "done": {
+        "title": "È tutto *pagato*",
+        "text": "Grazie. Per questa prenotazione non resta nulla da pagare."
+      },
+      "invalid": "Questo link di pagamento non funziona. Scrivimi e te ne mando uno nuovo."
+    }
   }
 }

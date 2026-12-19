@@ -515,13 +515,33 @@
         "title": "Willkommen bei *Vier Lichtungen*",
         "text": "Deine Zahlung ist eingegangen, in Kürze erhältst du eine Bestätigung per E-Mail. Ich schreibe dir persönlich alles, was du für die erste Woche brauchst."
       },
-      "backMasterclass": "Zurück zur Masterclass"
+      "backMasterclass": "Zurück zur Masterclass",
+      "balance": {
+        "title": "Danke, alles ist *bezahlt*",
+        "text": "Du erhältst in Kürze eine Zahlungsbestätigung per E-Mail. Ich freue mich auf dich."
+      }
     },
     "kinds": {
       "retreat": "Retreat",
       "workshop": "Workshop"
     },
     "example": "Beispiel",
-    "backWorkshops": "Alle Workshops"
+    "backWorkshops": "Alle Workshops",
+    "balance": {
+      "meta": {
+        "title": "Der Rest deiner Buchung · Aurea",
+        "description": "Bezahle den Rest deiner Buchung bei Aurea."
+      },
+      "title": "Der Rest deiner *Buchung*",
+      "intro": "Hier kannst du den restlichen Betrag für deinen Platz bezahlen. Deine Anzahlung ist bereits angekommen.",
+      "alreadyPaid": "Bereits bezahlt",
+      "due": "Noch zu zahlen",
+      "loading": "Einen Moment…",
+      "done": {
+        "title": "Alles ist *bezahlt*",
+        "text": "Danke. Für diese Buchung ist nichts mehr offen."
+      },
+      "invalid": "Dieser Zahlungslink funktioniert nicht. Schreib mir bitte, dann schicke ich dir einen neuen."
+    }
   }
 }

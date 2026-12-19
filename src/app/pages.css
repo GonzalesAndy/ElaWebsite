@@ -291,6 +291,11 @@ body:has(.page-main.a-main) {
   accent-color: var(--a-olive);
 }
 
+/* Same paper as Stripe's payment form (branding_settings in cloudflare/booking.js) */
+.page-main.a-main .checkout-dialog {
+  background: var(--a-paper);
+}
+
 .page-main.a-main .booking-sum-now {
   color: var(--a-olive);
 }

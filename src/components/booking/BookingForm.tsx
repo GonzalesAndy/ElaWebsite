@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
 import { fill, money, t, type BookableEvent } from "@/lib/events";
@@ -10,8 +10,9 @@ import StripeCheckout from "./StripeCheckout";
 
 /*
  * Booking, application or waiting list for one event, all on this page.
- *   book     → /api/book creates a Stripe Checkout Session and Stripe's card form is mounted below the form
- *              (Embedded Checkout). In preview mode (BOOKING_DEMO on the worker) a stand-in replaces it.
+ *   book     → /api/book creates a Stripe Checkout Session, and Stripe's card form (Embedded Checkout) takes the
+ *              form's place as its second step, in the same panel; "Change my details" goes back. In preview
+ *              mode (BOOKING_DEMO on the worker) a stand-in replaces it.
  *   apply    → /api/book emails the application to Elena; she replies and arranges payment herself.
  *   waitlist → when no places are left, the same form puts the visitor on the waiting list.
  */
@@ -37,6 +38,29 @@ export default function BookingForm({ event, locale, labels, terms }: Props) {
   const [step, setStep] = useState<Step>({ name: "form" });
   const [status, setStatus] = useState<"idle" | "sending" | "error" | "full">("idle");
   const formRef = useRef<HTMLFormElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  // The payment step keeps the form's height, so the panel doesn't jump while Stripe loads.
+  const [formHeight, setFormHeight] = useState<number>();
+  const switched = useRef(false);
+
+  // Each switch between the two steps brings the top of the panel into view.
+  useEffect(() => {
+    if (!switched.current) return;
+    const target = step.name === "form" ? formRef.current : panelRef.current;
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target?.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+  }, [step.name]);
+
+  function goTo(next: Step) {
+    if (next.name !== "form") setFormHeight(formRef.current?.offsetHeight);
+    switched.current = true;
+    setStep(next);
+  }
+
+  function backToForm() {
+    setStatus("idle");
+    goTo({ name: "form" });
+  }
 
   const total = useMemo(
     () =>
@@ -80,7 +104,13 @@ export default function BookingForm({ event, locale, labels, terms }: Props) {
       const result = await response.json().catch(() => ({}));
       if (response.status === 409) return setStatus("full");
       if (!response.ok) return setStatus("error");
-      return result as { ok?: boolean; demo?: boolean; amount?: number; clientSecret?: string; publishableKey?: string };
+      return result as {
+        ok?: boolean;
+        demo?: boolean;
+        amount?: number;
+        clientSecret?: string;
+        publishableKey?: string;
+      };
     } catch {
       setStatus("error");
     }
@@ -97,10 +127,10 @@ export default function BookingForm({ event, locale, labels, terms }: Props) {
     if (!result) return;
     if (result.clientSecret && result.publishableKey) {
       setStatus("idle");
-      setStep({ name: "stripe", clientSecret: result.clientSecret, publishableKey: result.publishableKey });
+      goTo({ name: "stripe", clientSecret: result.clientSecret, publishableKey: result.publishableKey });
     } else if (result.demo) {
       setStatus("idle");
-      setStep({ name: "demo", amount: result.amount ?? dueNow });
+      goTo({ name: "demo", amount: result.amount ?? dueNow });
     } else if (result.ok) {
       window.location.href = thanks(type === "waitlist" ? "waitlist" : "applied");
     }
@@ -111,16 +141,18 @@ export default function BookingForm({ event, locale, labels, terms }: Props) {
     if (result?.ok) window.location.href = thanks("paid");
   }
 
-  const locked = step.name !== "form";
   const pending = status === "sending";
-  const submitLabel = type === "book" ? labels.continue : type === "apply" ? labels.sendApplication : labels.sendWaitlist;
+  const submitLabel =
+    type === "book" ? labels.continue : type === "apply" ? labels.sendApplication : labels.sendWaitlist;
 
   return (
     <div className="booking">
-      {type !== "book" && <p className="booking-intro lead">{type === "apply" ? labels.applyIntro : labels.waitlistIntro}</p>}
+      {type !== "book" && (
+        <p className="booking-intro lead">{type === "apply" ? labels.applyIntro : labels.waitlistIntro}</p>
+      )}
 
-      <form ref={formRef} className="contact-form booking-form" onSubmit={onSubmit}>
-        <fieldset disabled={locked} className="booking-fieldset">
+      <form ref={formRef} className="contact-form booking-form" onSubmit={onSubmit} hidden={step.name !== "form"}>
+        <fieldset className="booking-fieldset">
           {type !== "waitlist" && event.options.length > 0 && (
             <div className="booking-group">
               <h2 className="list-title">{labels.choicesTitle}</h2>
@@ -136,7 +168,11 @@ export default function BookingForm({ event, locale, labels, terms }: Props) {
                         onChange={() => setChoices((current) => ({ ...current, [option.id]: choice.id }))}
                       />
                       <span>{t(choice.label, locale)}</span>
-                      {choice.extra > 0 && <span className="choice-extra">{fill(labels.extra, { amount: money(choice.extra, locale) })}</span>}
+                      {choice.extra > 0 && (
+                        <span className="choice-extra">
+                          {fill(labels.extra, { amount: money(choice.extra, locale) })}
+                        </span>
+                      )}
                     </label>
                   ))}
                 </div>
@@ -178,11 +214,26 @@ export default function BookingForm({ event, locale, labels, terms }: Props) {
               {event.deposit > 0 && (
                 <div role="radiogroup" aria-label={labels.paymentTitle}>
                   <label className="choice">
-                    <input type="radio" name="payment" checked={payment === "deposit"} onChange={() => setPayment("deposit")} />
-                    <span>{fill(labels.payDeposit, { deposit: money(event.deposit, locale), rest: money(total - event.deposit, locale) })}</span>
+                    <input
+                      type="radio"
+                      name="payment"
+                      checked={payment === "deposit"}
+                      onChange={() => setPayment("deposit")}
+                    />
+                    <span>
+                      {fill(labels.payDeposit, {
+                        deposit: money(event.deposit, locale),
+                        rest: money(total - event.deposit, locale),
+                      })}
+                    </span>
                   </label>
                   <label className="choice">
-                    <input type="radio" name="payment" checked={payment === "full"} onChange={() => setPayment("full")} />
+                    <input
+                      type="radio"
+                      name="payment"
+                      checked={payment === "full"}
+                      onChange={() => setPayment("full")}
+                    />
                     <span>{fill(labels.payFull, { total: money(total, locale) })}</span>
                   </label>
                 </div>
@@ -213,46 +264,49 @@ export default function BookingForm({ event, locale, labels, terms }: Props) {
             <p className="form-note">
               <a href={withBase(`/${locale}/privacy/`)}>{labels.privacy}</a>
             </p>
-            {!locked && (
-              <button type="submit" className="btn btn--primary" disabled={pending}>
-                {pending ? labels.sending : submitLabel}
-              </button>
-            )}
+            <button type="submit" className="btn btn--primary" disabled={pending}>
+              {pending ? labels.sending : submitLabel}
+            </button>
           </div>
         </fieldset>
-
-        {locked && (
-          <button type="button" className="booking-change" onClick={() => setStep({ name: "form" })}>
-            {labels.changeDetails}
-          </button>
-        )}
 
         <p role="status" className="form-error">
           {status === "error" ? labels.error : status === "full" ? labels.fullError : ""}
         </p>
       </form>
 
-      {step.name === "stripe" && (
-        <StripeCheckout
-          clientSecret={step.clientSecret}
-          publishableKey={step.publishableKey}
-          onError={() => setStatus("error")}
-          className="booking-checkout"
-        />
-      )}
-
-      {step.name === "demo" && (
-        <div className="booking-checkout booking-demo">
-          <h2 className="list-title">{labels.demoTitle}</h2>
-          <p className="booking-demo-note">{labels.demoNote}</p>
-          <div className="demo-card" aria-hidden="true">
-            <span>4242 4242 4242 4242</span>
-            <span>12 / 30</span>
-            <span>123</span>
+      {step.name !== "form" && (
+        <div ref={panelRef} className="contact-form booking-form booking-pay" style={{ minHeight: formHeight }}>
+          <div className="booking-pay-head">
+            <h2 className="list-title">{labels.paymentTitle}</h2>
+            <button type="button" className="booking-pay-back" onClick={backToForm}>
+              <span aria-hidden="true">← </span>
+              {labels.changeDetails}
+            </button>
           </div>
-          <button type="button" className="btn btn--primary" onClick={demoPay} disabled={pending}>
-            {pending ? labels.sending : fill(labels.demoPay, { amount: money(step.amount, locale) })}
-          </button>
+          {status === "error" && <p className="form-error">{labels.error}</p>}
+          {status === "full" && <p className="form-error">{labels.fullError}</p>}
+          {step.name === "stripe" && (
+            <StripeCheckout
+              clientSecret={step.clientSecret}
+              publishableKey={step.publishableKey}
+              onError={() => setStatus("error")}
+              className="booking-checkout"
+            />
+          )}
+          {step.name === "demo" && (
+            <div className="booking-demo">
+              <p className="booking-demo-note">{labels.demoNote}</p>
+              <div className="demo-card" aria-hidden="true">
+                <span>4242 4242 4242 4242</span>
+                <span>12 / 30</span>
+                <span>123</span>
+              </div>
+              <button type="button" className="btn btn--primary" onClick={demoPay} disabled={pending}>
+                {pending ? labels.sending : fill(labels.demoPay, { amount: money(step.amount, locale) })}
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>

@@ -21,3 +21,6 @@ destination_address = "erepka.er@gmail.com"
 
 [vars]
 CONTACT_TO = "erepka.er@gmail.com"
+# Secrets (npx wrangler secret put <NAME>): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, and for the bookings page
+# BOOKINGS_KEY (the key in Elena's private link), CAL_API_KEY and LINK_SECRET (payment links for the rest of a
+# deposit booking). See README "Bookings page".

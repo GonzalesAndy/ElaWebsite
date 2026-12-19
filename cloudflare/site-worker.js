@@ -3,8 +3,11 @@
  *   /             → redirect to the visitor's language (a real redirect, so search engines see it too)
  *   /api/contact  → the contact form: emails the message to Elena through Cloudflare Email Routing
  *   /api/availability, /api/book, /api/buy, /api/booking-confirm, /api/stripe-webhook → retreat and workshop bookings (booking.js)
+ *   /api/balance  → the rest of a booking after a deposit, from the personal link Elena sends (booking.js)
+ *   /api/bookings → Elena's private bookings page, behind Cloudflare Access (bookings-overview.js)
  */
-import { availability, book, buy, confirmBooking, stripeWebhook } from "./booking.js";
+import { availability, balance, book, buy, confirmBooking, stripeWebhook } from "./booking.js";
+import { bookingsOverview } from "./bookings-overview.js";
 import { sendToElena } from "./mail.js";
 
 const LOCALES = ["en", "de", "sk", "it"];
@@ -20,6 +23,8 @@ export default {
     if (url.pathname === "/api/buy") return buy(request, env, url);
     if (url.pathname === "/api/stripe-webhook") return stripeWebhook(request, env);
     if (url.pathname === "/api/booking-confirm") return confirmBooking(request, env);
+    if (url.pathname === "/api/bookings") return bookingsOverview(request, env);
+    if (url.pathname === "/api/balance") return balance(request, env, url);
     return env.ASSETS.fetch(request);
   },
 };

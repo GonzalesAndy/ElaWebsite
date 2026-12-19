@@ -515,13 +515,33 @@
         "title": "Welcome to *Four Clearings*",
         "text": "Your payment has arrived and you'll receive a receipt by email shortly. I'll write to you personally with everything you need for the first week."
       },
-      "backMasterclass": "Back to the masterclass"
+      "backMasterclass": "Back to the masterclass",
+      "balance": {
+        "title": "Thank you, everything is *paid*",
+        "text": "You'll receive a receipt by email shortly. I look forward to seeing you."
+      }
     },
     "kinds": {
       "retreat": "Retreat",
       "workshop": "Workshop"
     },
     "example": "Example",
-    "backWorkshops": "All workshops"
+    "backWorkshops": "All workshops",
+    "balance": {
+      "meta": {
+        "title": "The rest of your booking · Aurea",
+        "description": "Pay the rest of your booking with Aurea."
+      },
+      "title": "The rest of your *booking*",
+      "intro": "Here you can pay what is left for your place. Your deposit has already arrived.",
+      "alreadyPaid": "Already paid",
+      "due": "Still to pay",
+      "loading": "One moment…",
+      "done": {
+        "title": "Everything is *paid*",
+        "text": "Thank you. There is nothing left to pay for this booking."
+      },
+      "invalid": "This payment link doesn't work. Please write to me and I'll send you a new one."
+    }
   }
 }

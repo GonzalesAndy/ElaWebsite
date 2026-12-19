@@ -515,13 +515,33 @@
         "title": "Vitaj v *Štyroch čistinkách*",
         "text": "Tvoja platba prišla a čoskoro ti príde potvrdenie e-mailom. Osobne ti napíšem všetko, čo potrebuješ na prvý týždeň."
       },
-      "backMasterclass": "Späť na masterclass"
+      "backMasterclass": "Späť na masterclass",
+      "balance": {
+        "title": "Ďakujem, všetko je *zaplatené*",
+        "text": "Čoskoro ti príde potvrdenie o platbe e-mailom. Teším sa na teba."
+      }
     },
     "kinds": {
       "retreat": "Retreat",
       "workshop": "Workshop"
     },
     "example": "Ukážka",
-    "backWorkshops": "Všetky workshopy"
+    "backWorkshops": "Všetky workshopy",
+    "balance": {
+      "meta": {
+        "title": "Doplatok tvojej rezervácie · Aurea",
+        "description": "Zaplať doplatok svojej rezervácie v Aurea."
+      },
+      "title": "Doplatok tvojej *rezervácie*",
+      "intro": "Tu môžeš zaplatiť zvyšnú sumu za svoje miesto. Tvoja záloha už prišla.",
+      "alreadyPaid": "Už zaplatené",
+      "due": "Zostáva zaplatiť",
+      "loading": "Moment…",
+      "done": {
+        "title": "Všetko je *zaplatené*",
+        "text": "Ďakujem. Za túto rezerváciu už nie je čo platiť."
+      },
+      "invalid": "Tento platobný odkaz nefunguje. Napíš mi, prosím, a pošlem ti nový."
+    }
   }
 }

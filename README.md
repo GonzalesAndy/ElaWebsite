@@ -56,6 +56,32 @@ the deploy workflow publishes them.
 - The Sveltia version in `public/admin/index.html` is pinned; update it when the Administration page
   says a new Additions release needs it.
 
+### Bookings page (Elena's overview)
+
+`/bookings/` lists everything Elena has been booked for, in one tab per kind of product (each with its photo):
+individual sessions from Cal.com (upcoming, unconfirmed, past and cancelled, laid out like Cal.com's own bookings
+screen), retreats and workshops (places taken, money received, balances still due and when they are due),
+the masterclass, past events, and a spreadsheet download. The page is `src/app/(admin)/bookings/` with `src/components/admin/BookingsBoard.tsx`;
+its data comes from `/api/bookings` (`cloudflare/bookings-overview.js`).
+
+It is private through a secret link: `https://elarepka.com/bookings/#key=<BOOKINGS_KEY>`. The page keeps the
+key on Elena's device (afterwards the plain address works, and she can bookmark it), removes it from the address bar,
+and sends it with every request; `/api/bookings` answers only that exact key (403 otherwise, and to everyone when no
+key is set). Visitors without it see one line, "This page opens only from a private link", and no prompt. The part
+after `#` is never sent to a server, so the key stays out of logs.
+
+- Make a key and set it on the live site (once; a new key makes the old link stop working):
+  `node -e 'console.log(require("crypto").randomBytes(32).toString("base64url"))'`, then
+  `npx wrangler secret put BOOKINGS_KEY` and paste it. Send Elena the link with that key.
+- Sessions list: `npx wrangler secret put CAL_API_KEY` (a Cal.com API key from Elena's account).
+- Payment links for the rest of a deposit booking: `npx wrangler secret put LINK_SECRET` (made like the key above).
+  Each deposit booking then gets "Copy payment link" and "Email it" (an email in the guest's language, opened in
+  Elena's own mail app). The guest pays on `/<lang>/book/balance/?b=…&t=…`; the amount is always worked out by
+  the worker, a link only works for its own booking, and each payment is recorded once (`payments` table,
+  `cloudflare/migrations/0002_payments.sql`: `npx wrangler d1 migrations apply elarepka-bookings --remote`).
+- Locally, `.dev.vars` has its own `BOOKINGS_KEY`; open http://localhost:8787/bookings/#key=<that key> after
+  `npm run preview:booking`.
+
 ### SEO
 
 - `src/lib/seo.ts`: site URL, list of pages, and `pageMetadata()` (title, description, canonical,

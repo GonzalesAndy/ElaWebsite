@@ -25,7 +25,15 @@ export default function ThanksMessage({ thanks, locale }: { thanks: Thanks; loca
   }, [sessionId]);
 
   const message =
-    type === "applied" ? thanks.applied : type === "waitlist" ? thanks.waitlist : type === "masterclass" ? thanks.masterclass : thanks.paid;
+    type === "applied"
+      ? thanks.applied
+      : type === "waitlist"
+        ? thanks.waitlist
+        : type === "masterclass"
+          ? thanks.masterclass
+          : type === "balance"
+            ? thanks.balance
+            : thanks.paid;
   const back =
     type === "masterclass"
       ? { href: `/${locale}/masterclass/`, label: thanks.backMasterclass }

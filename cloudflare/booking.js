@@ -10,6 +10,8 @@
  *   POST /api/stripe-webhook → Stripe confirms a payment: the booking is recorded and Elena gets an email
  *   POST /api/booking-confirm → the thank-you page asks the same about its session_id, in case the webhook is late
  *                              or missing (e.g. locally). Either way a payment is recorded and announced only once.
+ *   GET  /api/balance?b=&t=  → the rest of a booking paid with a deposit: what is still due (personal link from the
+ *   POST /api/balance          bookings page, signed with LINK_SECRET); POST opens a Stripe checkout for exactly that.
  *
  * Settings (wrangler.toml and `wrangler secret put`):
  *   DB                     D1 database with the bookings table (cloudflare/migrations)
@@ -17,12 +19,17 @@
  *   STRIPE_PUBLISHABLE_KEY var:    pk_test_… or pk_live_…
  *   STRIPE_WEBHOOK_SECRET  secret: whsec_… from the webhook endpoint in the Stripe dashboard
  *   BOOKING_DEMO           var:    "true" shows a stand-in payment step and takes no money (preview only)
+ *   LINK_SECRET            secret: signs the personal payment links for the rest of a booking (long and random;
+ *                                  a new one makes links already sent stop working)
  */
 import content from "../src/content/events.json";
 import shop from "../src/content/shop.json";
 import { sendToElena } from "./mail.js";
 
+
 const STRIPE_VERSION = "2024-06-20";
+/** Stripe's payment form in the site's colours, so it reads as part of the page (closest font Stripe offers). */
+const BRANDING = { background_color: "#F8F7F3", button_color: "#4D5F3A", border_style: "rounded", font_family: "lato" };
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const json = (data, status = 200) => Response.json(data, { status });
 const events = content.events.filter((event) => !event.hidden);
@@ -102,6 +109,7 @@ export async function book(request, env, url) {
 
   const session = await stripe(env, "checkout/sessions", {
     ui_mode: "embedded",
+    branding_settings: BRANDING,
     mode: "payment",
     customer_email: email,
     locale: ["de", "sk", "it", "en"].includes(locale) ? locale : "auto",
@@ -154,6 +162,7 @@ export async function buy(request, env, url) {
 
   const session = await stripe(env, "checkout/sessions", {
     ui_mode: "embedded",
+    branding_settings: BRANDING,
     mode: "payment",
     locale,
     return_url: `${url.origin}/${locale}/book/thanks/?type=masterclass&session_id={CHECKOUT_SESSION_ID}`,
@@ -206,6 +215,7 @@ export async function confirmBooking(request, env) {
 /** Marks the booking paid and emails Elena, once: a second call for the same session changes nothing. */
 async function recordPayment(env, session) {
   if (session.payment_status !== "paid") return;
+  if (session.metadata?.kind === "balance") return recordBalance(env, session.id, session.metadata.booking, session.amount_total / 100);
   const paid = session.amount_total / 100;
   const meta = session.metadata ?? {};
   let booking = { type: meta.event === "masterclass" ? "buy" : "book", name: meta.name || session.customer_details?.name, email: session.customer_details?.email, chosen: meta.choices ? meta.choices.split("; ") : [] };
@@ -302,4 +312,111 @@ function timingSafeEqual(a, b) {
   let diff = 0;
   for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return diff === 0;
+}
+
+/* ---------- The rest of a booking (after a deposit) ---------- */
+
+const locales = ["en", "de", "sk", "it"];
+const encoder = new TextEncoder();
+const base64url = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+
+/** The signature in a booking's payment link; a link can't be made for a booking without knowing LINK_SECRET. */
+async function linkToken(env, bookingId) {
+  const key = await crypto.subtle.importKey("raw", encoder.encode(env.LINK_SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = await crypto.subtle.sign("HMAC", key, encoder.encode(`balance:${bookingId}`));
+  return base64url(new Uint8Array(mac)).slice(0, 32);
+}
+
+const dueOf = (row) => Math.max(0, Math.round(((row.total ?? 0) - (row.paid ?? 0)) * 100) / 100);
+const anyEvent = (slug) => content.events.find((event) => event.slug === slug);
+
+/** For the bookings page: the personal link for the rest of a booking. Undefined when nothing is due or LINK_SECRET isn't set. */
+export async function balanceLink(env, origin, row) {
+  const due = row.type === "book" && row.status === "paid" ? dueOf(row) : 0;
+  if (!due || !env.LINK_SECRET || env.LINK_SECRET.length < 32) return undefined;
+  const locale = locales.includes(row.locale) ? row.locale : "en";
+  return { url: `${origin}/${locale}/book/balance/?b=${encodeURIComponent(row.id)}&t=${await linkToken(env, row.id)}` };
+}
+
+/** The booking behind a payment link, or null when the link is wrong or the booking isn't one with a deposit. */
+async function linkedBooking(env, bookingId, token) {
+  if (!env.DB || !env.LINK_SECRET || env.LINK_SECRET.length < 32 || typeof bookingId !== "string" || typeof token !== "string") return null;
+  const expected = await linkToken(env, bookingId);
+  if (token.length !== expected.length || !timingSafeEqual(token, expected)) return null;
+  const row = await env.DB.prepare("SELECT * FROM bookings WHERE id = ?").bind(bookingId).first();
+  return row && row.type === "book" && row.status === "paid" ? row : null;
+}
+
+export async function balance(request, env, url) {
+  const input = request.method === "POST" ? await request.json().catch(() => null) : Object.fromEntries(url.searchParams);
+  if (!input || !["GET", "POST"].includes(request.method)) return json({ error: "invalid" }, 400);
+  const row = await linkedBooking(env, input.b, input.t);
+  if (!row) return json({ error: "invalid link" }, 404);
+
+  const event = anyEvent(row.event);
+  const due = dueOf(row);
+  const info = {
+    event: row.event,
+    region: event?.region ?? { en: row.event },
+    dates: event?.dates ?? { en: "" },
+    image: event?.image ?? "",
+    name: row.name,
+    total: row.total,
+    paid: row.paid,
+    due,
+  };
+  if (request.method === "GET" || due <= 0) return json(info);
+
+  const locale = locales.includes(input.locale) ? input.locale : locales.includes(row.locale) ? row.locale : "en";
+  if (!env.STRIPE_SECRET_KEY) {
+    if (env.BOOKING_DEMO !== "true") return json({ error: "payments not set up" }, 503);
+    if (!input.demoConfirm) return json({ ...info, demo: true });
+    await recordBalance(env, `preview-${crypto.randomUUID()}`, row.id, due);
+    return json({ ok: true });
+  }
+
+  const session = await stripe(env, "checkout/sessions", {
+    ui_mode: "embedded",
+    branding_settings: BRANDING,
+    mode: "payment",
+    // The same Stripe customer as the deposit, so both payments sit together in the dashboard
+    customer: row.customer || undefined,
+    customer_email: row.customer ? undefined : row.email,
+    locale,
+    return_url: `${url.origin}/${locale}/book/thanks/?type=balance&event=${row.event}&session_id={CHECKOUT_SESSION_ID}`,
+    line_items: [
+      {
+        quantity: 1,
+        price_data: {
+          currency: content.currency,
+          unit_amount: Math.round(due * 100),
+          product_data: { name: `${event?.region.en ?? row.event} · ${event?.dates.en ?? ""} · Balance` },
+        },
+      },
+    ],
+    metadata: { booking: row.id, event: row.event, kind: "balance" },
+    expires_at: Math.floor(Date.now() / 1000) + 60 * 60,
+  });
+  if (!session.client_secret) {
+    console.error("stripe balance session failed", session.error);
+    return json({ error: "payment failed" }, 502);
+  }
+  return json({ ...info, clientSecret: session.client_secret, publishableKey: env.STRIPE_PUBLISHABLE_KEY });
+}
+
+/** Adds a later payment to its booking and emails Elena, once per Stripe session. */
+async function recordBalance(env, sessionId, bookingId, amount) {
+  if (!env.DB || !bookingId || !(amount > 0)) return;
+  const { meta } = await env.DB.prepare(
+    "INSERT OR IGNORE INTO payments (stripe_session, booking, amount, kind, created_at) VALUES (?, ?, ?, 'balance', ?)",
+  )
+    .bind(sessionId, bookingId, amount, new Date().toISOString())
+    .run();
+  if (!meta.changes) return; // already recorded
+  await env.DB.prepare("UPDATE bookings SET paid = paid + ? WHERE id = ?").bind(amount, bookingId).run();
+  const row = await env.DB.prepare("SELECT * FROM bookings WHERE id = ?").bind(bookingId).first();
+  const event = row && anyEvent(row.event);
+  if (!row || !event) return;
+  const booking = { ...row, chosen: row.choices ? row.choices.split("; ") : [] };
+  await notifyElena(env, eventTitle(event), booking, "Balance paid").catch((e) => console.error(e));
 }
