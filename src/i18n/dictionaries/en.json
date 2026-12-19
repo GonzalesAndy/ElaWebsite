@@ -12,8 +12,8 @@
     "way": "The way",
     "offers": "Work with me",
     "pilgrimage": "Pilgrimage",
+    "masterclass": "Four Clearings Masterclass",
     "journey": "My journey",
-    "research": "Research",
     "contact": "Contact",
     "book": "Start a conversation",
     "language": "Language"
@@ -352,43 +352,6 @@
       "intro": "For women who have the courage to slow down, deepen the silence and give themselves time. A small group. Five days. One shared path."
     },
     "cta": "Ask about the next pilgrimage"
-  },
-  "researchPage": {
-    "meta": {
-      "title": "Research · Aurea",
-      "description": "Women on the threshold: embodied pilgrimage, Marian devotion and the reorganisation of women's lives. Research by Elena Repka."
-    },
-    "eyebrow": "Research",
-    "title": "Women on the *threshold*",
-    "subtitle": "Embodied pilgrimage, Marian devotion and the reorganisation of women's lives",
-    "intro": "My research grows out of my own life: years of walking, praying and studying sacred traditions across Europe and India. It asks what pilgrimage does to women, and what women do with pilgrimage when they return home.",
-    "questionsTitle": "Research questions",
-    "questions": [
-      "How do women negotiate the boundary between traditional Catholic devotion and contemporary forms of spirituality?",
-      "What happens to the meaning of pilgrimage after returning home?",
-      "What does a woman carry home, and what does she leave behind?"
-    ],
-    "fieldTitle": "Fieldwork: Mariazell",
-    "field": "Ethnographic research among women pilgrims to Mariazell, Austria's most important Marian shrine, and among the ageing communities along its pilgrim paths.",
-    "comparativeTitle": "A comparative perspective",
-    "comparative": "A dialogue between two traditions of embodied transformation: European Christian pilgrimage, with its walking, sacred landscapes and return, and Indian embodied traditions, with their attention to body, consciousness, ritual and Śakti.",
-    "themesTitle": "Themes",
-    "themes": [
-      "Pilgrimage",
-      "Sacred femininity",
-      "Embodiment",
-      "Marian devotion",
-      "Sacred landscapes",
-      "Contemporary spirituality",
-      "Matrilineal cultures",
-      "Śrīvidyā",
-      "Cultural memory",
-      "Gender"
-    ],
-    "positionality": "As both researcher and pilgrim, I make my own position transparent: this is reflexive ethnography, written from inside the experience it studies.",
-    "contactTitle": "Research collaboration",
-    "contactText": "For conferences, academic exchange and research collaboration, I'd be glad to hear from you.",
-    "contactButton": "Get in touch"
   },
   "masterclassPage": {
     "meta": {

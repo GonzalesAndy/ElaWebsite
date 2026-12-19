@@ -36,15 +36,20 @@ export default function Header({ nav, locale, overlay = false, cta, bookLabel }:
     return () => window.removeEventListener("scroll", onScroll);
   }, [overlay]);
 
-  const links = [
+  // The menu has two groups: Home (with its sections, only while on the home page), then the other pages
+  const sections = [
     { href: `${home}#about`, label: nav.about },
     { href: `${home}#the-way`, label: nav.way },
     { href: `${home}#offers`, label: nav.offers },
-    { href: `${home}pilgrimage/`, label: nav.pilgrimage },
-    { href: `${home}journey/`, label: nav.journey },
-    ...(bookLabel ? [{ href: `${home}book/`, label: bookLabel }] : []),
     { href: `${home}#contact`, label: nav.contact },
   ];
+  const pages = [
+    { path: "/pilgrimage/", label: nav.pilgrimage },
+    { path: "/masterclass/", label: nav.masterclass },
+    { path: "/journey/", label: nav.journey },
+    ...(bookLabel ? [{ path: "/book/", label: bookLabel }] : []),
+  ];
+  const isCurrent = (path: string) => (subpath === path || (path === "/book/" && subpath.startsWith("/book/")) ? "page" : undefined);
 
   return (
     <header className={`site-header ${solid ? "is-solid" : ""} ${overlay ? "" : "site-header--page"}`}>
@@ -53,7 +58,7 @@ export default function Header({ nav, locale, overlay = false, cta, bookLabel }:
           align="start"
           label={nav.menu}
           closedWidth="6.75rem"
-          openWidth="15rem"
+          openWidth="17.5rem"
           trigger={
             <>
               <span>{nav.menu}</span>
@@ -69,14 +74,31 @@ export default function Header({ nav, locale, overlay = false, cta, bookLabel }:
           {(close) => (
             <nav aria-label={nav.menu}>
               <ul className="morph-list">
-                {links.map((link, i) => (
-                  <li key={link.href} style={{ "--i": i } as React.CSSProperties}>
-                    <a href={link.href} onClick={close}>
+                <li style={{ "--i": 0 } as React.CSSProperties}>
+                  <a href={overlay ? "#top" : home} onClick={close} aria-current={overlay ? "page" : undefined}>
+                    {nav.home}
+                  </a>
+                  {overlay && (
+                    <ul className="morph-sub">
+                      {sections.map((link, i) => (
+                        <li key={link.href} style={{ "--i": i + 1 } as React.CSSProperties}>
+                          <a href={link.href.slice(link.href.indexOf("#"))} onClick={close}>
+                            {link.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+                <li className="morph-sep" aria-hidden="true" />
+                {pages.map((link, i) => (
+                  <li key={link.path} style={{ "--i": sections.length + 1 + i } as React.CSSProperties}>
+                    <a href={withBase(`/${locale}${link.path}`)} onClick={close} aria-current={isCurrent(link.path)}>
                       {link.label}
                     </a>
                   </li>
                 ))}
-                <li className="show-sm" style={{ "--i": links.length } as React.CSSProperties}>
+                <li className="show-sm" style={{ "--i": sections.length + 1 + pages.length } as React.CSSProperties}>
                   <a href={book.href} className="morph-accent" onClick={close}>
                     {book.label} <span aria-hidden="true">+</span>
                   </a>

@@ -44,8 +44,8 @@ export default async function BookPage({ params }: Props) {
       : { href: `/${locale}/book/workshops/`, label: booking.backWorkshops };
 
   return (
-    <PageShell dict={dict} locale={locale} path={`/book/${slug}/`}>
-      <PageHero eyebrow={`${booking.kinds[event.kind]} · ${booking.eyebrow}`} title={t(event.region, locale)} />
+    <PageShell dict={dict} locale={locale} path={`/book/${slug}/`} redesigned>
+      <PageHero title={t(event.region, locale)} photo={event.image ? { src: event.image, focus: "50% 45%" } : undefined} />
 
       <section className="section booking-section" aria-label={booking.eyebrow}>
         <div className="container booking-grid">

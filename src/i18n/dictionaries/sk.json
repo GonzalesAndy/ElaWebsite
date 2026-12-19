@@ -12,8 +12,8 @@
     "way": "Cesta",
     "offers": "Spolupráca",
     "pilgrimage": "Púť",
+    "masterclass": "Masterclass Štyri čistinky",
     "journey": "Môj príbeh",
-    "research": "Výskum",
     "contact": "Kontakt",
     "book": "Začať rozhovor",
     "language": "Jazyk"
@@ -352,43 +352,6 @@
       "intro": "Pozývam ženy, ktoré majú odvahu spomaliť, prehĺbiť ticho a dopriať si čas pre seba. Malá skupina. Päť dní. Spoločná cesta."
     },
     "cta": "Opýtaj sa na ďalšiu púť"
-  },
-  "researchPage": {
-    "meta": {
-      "title": "Výskum · Aurea",
-      "description": "Ženy na prahu: stelesnené pútnictvo, mariánska zbožnosť a premena životov žien. Výskum Eleny Repka."
-    },
-    "eyebrow": "Výskum",
-    "title": "Ženy na *prahu*",
-    "subtitle": "Stelesnené pútnictvo, mariánska zbožnosť a premena životov žien",
-    "intro": "Môj výskum vyrastá z môjho vlastného života: z rokov chôdze, modlitby a štúdia posvätných tradícií v Európe a Indii. Pýta sa, čo púť robí so ženami a čo ženy robia s púťou, keď sa vrátia domov.",
-    "questionsTitle": "Výskumné otázky",
-    "questions": [
-      "Ako ženy vyjednávajú hranicu medzi tradičnou katolíckou zbožnosťou a súčasnými formami spirituality?",
-      "Čo sa deje s významom púte po návrate domov?",
-      "Čo si žena odnáša domov a čo necháva za sebou?"
-    ],
-    "fieldTitle": "Terénny výskum: Mariazell",
-    "field": "Etnografický výskum medzi pútničkami do Mariazellu, najvýznamnejšieho mariánskeho pútnického miesta Rakúska, a v starnúcich komunitách pozdĺž jeho pútnických ciest.",
-    "comparativeTitle": "Porovnávacia perspektíva",
-    "comparative": "Dialóg medzi dvoma tradíciami stelesnenej premeny: európskym kresťanským pútnictvom s jeho chôdzou, posvätnou krajinou a návratom a indickými stelesnenými tradíciami s ich pozornosťou k telu, vedomiu, rituálu a Śakti.",
-    "themesTitle": "Témy",
-    "themes": [
-      "Pútnictvo",
-      "Posvätná ženskosť",
-      "Stelesnenie",
-      "Mariánska zbožnosť",
-      "Posvätná krajina",
-      "Súčasná spiritualita",
-      "Matrilineárne kultúry",
-      "Śrīvidyā",
-      "Kultúrna pamäť",
-      "Gender"
-    ],
-    "positionality": "Ako výskumníčka aj pútnička otvorene priznávam svoju pozíciu: ide o reflexívnu etnografiu, písanú zvnútra skúsenosti, ktorú skúma.",
-    "contactTitle": "Výskumná spolupráca",
-    "contactText": "Pri konferenciách, akademickej výmene a výskumnej spolupráci sa teším na vašu správu.",
-    "contactButton": "Kontaktovať"
   },
   "masterclassPage": {
     "meta": {

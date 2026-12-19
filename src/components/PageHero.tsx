@@ -1,7 +1,9 @@
 import Rich from "./Rich";
+import Photo from "./Photo";
 
 type Props = {
-  eyebrow: string;
+  /** Small label above the title (old pages only: the redesign has no labels). */
+  eyebrow?: string;
   title: string;
   subtitle?: string;
   intro?: string;
@@ -9,10 +11,12 @@ type Props = {
   aside?: React.ReactNode;
   /** Title and intro use the full width, each on one line on desktop. */
   wide?: boolean;
+  /** A wide photo under the title and intro, set in from the edges. */
+  photo?: { src: string; focus?: string };
 };
 
-/** The opening of an inner page: eyebrow, large title, intro, and an optional visual. */
-export default function PageHero({ eyebrow, title, subtitle, intro, aside, wide }: Props) {
+/** The opening of an inner page: large title, intro, and an optional visual beside or below. */
+export default function PageHero({ eyebrow, title, subtitle, intro, aside, wide, photo }: Props) {
   return (
     <section
       className={`page-hero ${aside ? "page-hero--split" : ""} ${wide ? "page-hero--wide" : ""}`}
@@ -20,9 +24,11 @@ export default function PageHero({ eyebrow, title, subtitle, intro, aside, wide 
     >
       <div className="container page-hero-grid">
         <div className="page-hero-text">
-          <p className="eyebrow rise" style={{ "--i": 0 } as React.CSSProperties}>
-            {eyebrow}
-          </p>
+          {eyebrow && (
+            <p className="eyebrow rise" style={{ "--i": 0 } as React.CSSProperties}>
+              {eyebrow}
+            </p>
+          )}
           <h1 id="page-title" className="page-title rise" style={{ "--i": 1 } as React.CSSProperties}>
             <Rich text={title} />
           </h1>
@@ -43,6 +49,11 @@ export default function PageHero({ eyebrow, title, subtitle, intro, aside, wide 
           </div>
         )}
       </div>
+      {photo && (
+        <div className="p-hero-photo grade">
+          <Photo src={photo.src} focus={photo.focus} priority sizes="100vw" />
+        </div>
+      )}
     </section>
   );
 }

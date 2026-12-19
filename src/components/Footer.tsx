@@ -25,8 +25,8 @@ export default function Footer({ footer, nav, locale, path = "/" }: Props) {
           <a href={`${home}#the-way`}>{nav.way}</a>
           <a href={`${home}#offers`}>{nav.offers}</a>
           <a href={`${home}pilgrimage/`}>{nav.pilgrimage}</a>
+          <a href={`${home}masterclass/`}>{nav.masterclass}</a>
           <a href={`${home}journey/`}>{nav.journey}</a>
-          <a href={`${home}research/`}>{nav.research}</a>
           <a href={`${home}#contact`}>{nav.contact}</a>
         </nav>
         <ul className="footer-langs" aria-label={nav.language}>

@@ -27,8 +27,8 @@ export default async function PrivacyPage({ params }: Props) {
   const dict = await getDictionary(locale);
 
   return (
-    <PageShell dict={dict} locale={locale} path="/privacy/">
-      <PageHero eyebrow="Aurea · Elena Repka" title={dict.footer.privacy} />
+    <PageShell dict={dict} locale={locale} path="/privacy/" redesigned>
+      <PageHero title={dict.footer.privacy} />
       <section className="section legal">
         <div className="container research-narrow legal-text">{locale === "de" ? <PrivacyDe /> : <PrivacyEn />}</div>
       </section>

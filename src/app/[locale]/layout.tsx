@@ -8,6 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 import "../globals.css";
 import "../home.css";
 import "../book.css";
+import "../pages.css";
 
 /*
  * Two font pairings, switchable for comparison:

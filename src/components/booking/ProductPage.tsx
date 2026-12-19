@@ -1,10 +1,8 @@
 import Rich from "../Rich";
 import Photo from "../Photo";
-import Divider from "../Divider";
 import DateCards from "./DateCards";
 import CalEmbed from "./CalEmbed";
 import MasterclassCheckout from "./MasterclassCheckout";
-import ProductTiles from "./ProductTiles";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
 import { eventsOfKind } from "@/lib/events";
@@ -16,13 +14,12 @@ type Props = { product: Product; dict: Dictionary; locale: Locale };
 
 /**
  * One of the four ways to work with Elena: a big photo with its name, straight away what can be booked,
- * more photos, and the details in text at the end. All texts are Elena's, from the dictionaries.
+ * and the details in text at the end. All texts are Elena's, from the dictionaries.
  */
 export default function ProductPage({ product, dict, locale }: Props) {
   const index = products.indexOf(product);
   const offer = dict.offers.items[index];
   const photos = productPhotos[product];
-  const others = products.filter((p) => p !== product).map((p) => ({ product: p, name: dict.offers.items[products.indexOf(p)].name }));
 
   return (
     <>
@@ -35,24 +32,15 @@ export default function ProductPage({ product, dict, locale }: Props) {
 
       <Buy product={product} dict={dict} locale={locale} />
 
-      <section className={`container b-gallery b-gallery--${photos.gallery.length}`} aria-hidden="true">
-        {photos.gallery.map((photo) => (
-          <div key={photo.src} className="b-gallery-photo grade">
-            <Photo src={photo.src} focus={photo.focus} sizes="(max-width: 760px) 100vw, 60vw" />
-          </div>
-        ))}
-      </section>
-
       <Details product={product} dict={dict} locale={locale} />
 
-      <Divider />
-
-      <section className="container b-others" aria-labelledby="others-title">
-        <h2 id="others-title" className="h-h2">
-          <Rich text={dict.offers.title} />
-        </h2>
-        <ProductTiles items={others} locale={locale} size="small" />
-      </section>
+      {/* Back to the list of the four ways (the booking page) */}
+      <p className="container b-back">
+        <a href={withBase(`/${locale}/book/`)} className="h-link">
+          <span aria-hidden="true">← </span>
+          <Rich text={dict.offers.title} plain />
+        </a>
+      </p>
     </>
   );
 }
@@ -70,6 +58,9 @@ function Buy({ product, dict, locale }: Props) {
             <Rich text={sessions.title} />
           </h2>
           <p className="h-lead">{sessions.intro}</p>
+          <figure className="b-portrait grade" role="img" aria-label="Portrait of Elena Repka">
+            <Photo src="/images/portrait.jpg" focus="50% 30%" sizes="(max-width: 560px) 100vw, 30vw" />
+          </figure>
         </div>
         <div className="b-cal">
           <CalEmbed calLink={shop.calLink} placeholder={sessions.placeholder} />

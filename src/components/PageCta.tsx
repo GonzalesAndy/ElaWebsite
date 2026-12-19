@@ -16,9 +16,6 @@ export default function PageCta({ cta, locale, button, note }: Props) {
   return (
     <section className="section page-cta" aria-labelledby="page-cta-title">
       <div className="container page-cta-inner">
-        <p className="eyebrow eyebrow--center" data-reveal>
-          {cta.eyebrow}
-        </p>
         <h2 id="page-cta-title" className="h2" data-reveal>
           <Rich text={cta.title} />
         </h2>

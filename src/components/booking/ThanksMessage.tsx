@@ -29,10 +29,10 @@ export default function ThanksMessage({ thanks, locale }: { thanks: Thanks; loca
   const back =
     type === "masterclass"
       ? { href: `/${locale}/masterclass/`, label: thanks.backMasterclass }
-      : { href: `/${locale}/pilgrimage/#walks`, label: thanks.back };
+      : { href: `/${locale}/book/retreats/`, label: thanks.back };
   return (
     <>
-      <PageHero eyebrow={thanks.eyebrow} title={message.title} intro={message.text} />
+      <PageHero title={message.title} intro={message.text} />
       <section className="section booking-thanks">
         <div className="container">
           <a href={withBase(back.href)} className="btn btn--primary">

@@ -15,7 +15,6 @@ npm run build    # static site in /out
 | Landing | `src/app/[locale]/page.tsx` |
 | My journey | `src/app/[locale]/journey/page.tsx` |
 | La Via del Cuore (pilgrimage) | `src/app/[locale]/pilgrimage/page.tsx` |
-| Research | `src/app/[locale]/research/page.tsx` |
 | `/` (redirects to the visitor's language) | `src/app/(root)/page.tsx` |
 
 ## Where things live

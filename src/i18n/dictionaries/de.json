@@ -12,8 +12,8 @@
     "way": "Der Weg",
     "offers": "Mit mir arbeiten",
     "pilgrimage": "Pilgerreise",
+    "masterclass": "Masterclass Vier Lichtungen",
     "journey": "Meine Reise",
-    "research": "Forschung",
     "contact": "Kontakt",
     "book": "Ein Gespräch beginnen",
     "language": "Sprache"
@@ -352,43 +352,6 @@
       "intro": "Für Frauen, die den Mut haben, langsamer zu werden, die Stille zu vertiefen und sich Zeit für sich selbst zu schenken. Eine kleine Gruppe. Fünf Tage. Ein gemeinsamer Weg."
     },
     "cta": "Nach der nächsten Pilgerreise fragen"
-  },
-  "researchPage": {
-    "meta": {
-      "title": "Forschung · Aurea",
-      "description": "Frauen an der Schwelle: verkörperte Pilgerschaft, Marienfrömmigkeit und die Neuordnung weiblicher Lebenswege. Forschung von Elena Repka."
-    },
-    "eyebrow": "Forschung",
-    "title": "Frauen an der *Schwelle*",
-    "subtitle": "Verkörperte Pilgerschaft, Marienfrömmigkeit und die Neuordnung weiblicher Lebenswege",
-    "intro": "Meine Forschung wächst aus meinem eigenen Leben: aus Jahren des Gehens, Betens und Studierens heiliger Traditionen in Europa und Indien. Sie fragt, was das Pilgern mit Frauen macht und was Frauen mit dem Pilgern machen, wenn sie nach Hause zurückkehren.",
-    "questionsTitle": "Forschungsfragen",
-    "questions": [
-      "Wie verhandeln Frauen die Grenze zwischen traditioneller katholischer Frömmigkeit und zeitgenössischen Formen von Spiritualität?",
-      "Was geschieht mit der Bedeutung der Pilgerreise nach der Heimkehr?",
-      "Was nimmt eine Frau mit nach Hause, und was lässt sie zurück?"
-    ],
-    "fieldTitle": "Feldforschung: Mariazell",
-    "field": "Ethnografische Forschung unter Pilgerinnen nach Mariazell, dem bedeutendsten Marienwallfahrtsort Österreichs, und in den alternden Gemeinden entlang seiner Pilgerwege.",
-    "comparativeTitle": "Eine vergleichende Perspektive",
-    "comparative": "Ein Dialog zwischen zwei Traditionen verkörperter Verwandlung: der europäischen christlichen Pilgerschaft mit ihrem Gehen, ihren heiligen Landschaften und ihrer Rückkehr, und indischen verkörperten Traditionen mit ihrer Aufmerksamkeit für Körper, Bewusstsein, Ritual und Śakti.",
-    "themesTitle": "Themen",
-    "themes": [
-      "Pilgerschaft",
-      "Heilige Weiblichkeit",
-      "Verkörperung",
-      "Marienfrömmigkeit",
-      "Heilige Landschaften",
-      "Zeitgenössische Spiritualität",
-      "Matrilineare Kulturen",
-      "Śrīvidyā",
-      "Kulturelles Gedächtnis",
-      "Gender"
-    ],
-    "positionality": "Als Forscherin und Pilgerin lege ich meine eigene Position offen: Dies ist reflexive Ethnografie, geschrieben aus dem Inneren der Erfahrung, die sie untersucht.",
-    "contactTitle": "Zusammenarbeit in der Forschung",
-    "contactText": "Für Konferenzen, akademischen Austausch und Forschungskooperationen freue ich mich über Ihre Nachricht.",
-    "contactButton": "Kontakt aufnehmen"
   },
   "masterclassPage": {
     "meta": {

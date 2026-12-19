@@ -72,6 +72,13 @@ Aurea is the practice of Elena (Ela) Repka in Vienna: one-to-one coaching, the F
 - Container 1200px, left aligned. Headings, text and photos share one left edge.
 - **Pace:** the page alternates whole-screen image moments with calm reading sections, like a film with pauses. On the home page: landing (film) → Ecology of Clarity (reading, photo beside text) → a whole-screen photograph carrying the heading of The Way → the Four Clearings (reading, on stone) → the four offers (image-led) → contact (on stone) → footer.
 - Section spacing is one rhythm (`spacing.lg`), with more space above a heading than below it. No dividers between sections: the change of ground or a photograph does that job.
+- **Smaller screens:**
+  - From 561 to 960px (tablets, small laptops), layouts that sit side by side stay side by side: photo beside text, list beside photo, heading beside text, booking summary beside the form. The type and gaps get smaller instead.
+  - Only phones (560px and narrower) stack them.
+  - Rows of four become two by two below 760px.
+- **Inner pages** (`pages.css`): the older page components keep their markup. On redesigned pages they take this system's tokens: paper, stone, ink, olive buttons, terracotta accent words, 0.75rem rounding, hairline lists instead of dots, and no fade-in.
+  - The page title has no label above it. It can carry a wide photo below it, set in from the edges.
+  - Each page closes with the invitation as one rounded stone panel.
 
 ## Image treatment (the signature detail)
 

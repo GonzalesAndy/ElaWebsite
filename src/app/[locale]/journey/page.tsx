@@ -9,10 +9,11 @@ import PageCta from "@/components/PageCta";
 import PlacesMosaic from "@/components/PlacesMosaic";
 import Divider from "@/components/Divider";
 import Rich from "@/components/Rich";
-import EventList from "@/components/booking/EventList";
-import CalEmbed from "@/components/booking/CalEmbed";
-import { eventsOfKind } from "@/lib/events";
-import shop from "@/content/shop.json";
+import DateCards from "@/components/booking/DateCards";
+import Photo from "@/components/Photo";
+import ProductTiles from "@/components/booking/ProductTiles";
+import { nextOfKind } from "@/lib/events";
+import { withBase } from "@/lib/basePath";
 import { features } from "@/lib/features";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -29,24 +30,24 @@ export default async function JourneyPage({ params }: Props) {
   if (!isLocale(locale)) notFound();
   const dict = await getDictionary(locale);
   const page = dict.journeyPage;
-  const workshops = features.booking ? eventsOfKind("workshop") : [];
+  // Only the next workshop here; all of them are on the booking page (/book/workshops/)
+  const nextWorkshop = features.booking ? nextOfKind("workshop") : undefined;
 
   return (
     <PageShell
       dict={dict}
       locale={locale}
       path="/journey/"
+      redesigned
       headerCta={{ label: page.headerCta, href: "#offerings" }}
     >
       <PageHero
-        eyebrow={page.eyebrow}
         title={page.title}
         intro={page.intro}
         aside={
-          <div className="about-visual" data-reveal>
-            <span className="about-arch" aria-hidden="true" />
-            <div className="portrait" role="img" aria-label="Portrait of Elena Repka" />
-          </div>
+          <figure className="p-portrait grade" role="img" aria-label="Portrait of Elena Repka">
+            <Photo src="/images/portrait.jpg" focus="50% 30%" priority sizes="(max-width: 560px) 100vw, 40vw" />
+          </figure>
         }
       />
 
@@ -106,18 +107,23 @@ export default async function JourneyPage({ params }: Props) {
         </div>
       </section>
 
-      {workshops.length > 0 && (
+      {nextWorkshop && (
         <section className="section" aria-labelledby="workshops-title">
           <div className="container">
             <h2 id="workshops-title" className="h2 offerings-title" data-reveal>
               {page.upcomingWorkshops}
             </h2>
-            <EventList events={workshops} locale={locale} booking={dict.booking} />
+            <DateCards events={[nextWorkshop]} locale={locale} booking={dict.booking} />
+            <p className="p-all">
+              <a href={withBase(`/${locale}/book/workshops/`)} className="h-link">
+                {dict.booking.backWorkshops}
+              </a>
+            </p>
           </div>
         </section>
       )}
 
-      {/* Individual sessions: Elena's booking calendar */}
+      {/* Individual sessions: leads to their booking page, where the calendar is */}
       {features.booking && (
         <section id="sessions" className="section" aria-labelledby="sessions-title">
           <div className="container split-text">
@@ -129,8 +135,8 @@ export default async function JourneyPage({ params }: Props) {
                 {page.sessions.intro}
               </p>
             </div>
-            <div data-reveal>
-              <CalEmbed calLink={shop.calLink} placeholder={page.sessions.placeholder} />
+            <div className="p-session-tile">
+              <ProductTiles items={[{ product: "sessions", name: dict.offers.items[0].name }]} locale={locale} size="small" />
             </div>
           </div>
         </section>

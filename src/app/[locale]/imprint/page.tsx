@@ -27,8 +27,8 @@ export default async function ImprintPage({ params }: Props) {
   const dict = await getDictionary(locale);
 
   return (
-    <PageShell dict={dict} locale={locale} path="/imprint/">
-      <PageHero eyebrow="Aurea · Elena Repka" title={dict.footer.imprint} />
+    <PageShell dict={dict} locale={locale} path="/imprint/" redesigned>
+      <PageHero title={dict.footer.imprint} />
       <section className="section legal">
         <div className="container research-narrow legal-text">{locale === "de" ? <ImprintDe /> : <ImprintEn />}</div>
       </section>

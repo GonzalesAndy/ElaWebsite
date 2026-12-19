@@ -96,7 +96,7 @@
       "price": 1390,
       "deposit": 350,
       "places": 8,
-      "image": "/images/pilgrimage/6-spoleto.webp",
+      "image": "/images/pilgrimage/4-trevi.webp",
       "options": [
         {
           "id": "room",
@@ -189,7 +189,7 @@
       "price": 1490,
       "deposit": 350,
       "places": 8,
-      "image": "/images/pilgrimage/spoleto-street.webp",
+      "image": "/images/pilgrimage/2-spello.webp",
       "options": [
         {
           "id": "room",

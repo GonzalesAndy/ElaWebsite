@@ -4,9 +4,9 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
 import { withBase } from "@/lib/basePath";
 
-/* One photo per offer, in the order of offers.items (stock from Pixabay, see src/content/image-sources.md). */
+/* One photo per offer, in the order of offers.items (stock ones from Pixabay, see src/content/image-sources.md). */
 const photos: { src: string; focus?: string }[] = [
-  { src: "/images/stock/sessions-lake-bench.webp", focus: "45% 50%" }, // Individual sessions: two women talking on a bench by a lake
+  { src: "/images/sessions-fountain.webp", focus: "40% 40%" }, // Individual sessions: Elena at a fountain (her own photo)
   { src: "/images/stock/masterclass-journal.webp", focus: "55% 50%" }, // Four Clearings masterclass: writing in a journal with coffee
   { src: "/images/workshops-yoga-terrace.webp", focus: "45% 55%" }, // Workshops & group sessions: yoga class on a terrace (photo from Elena)
   { src: "/images/stock/retreats-umbria-road.webp", focus: "50% 60%" }, // Retreats & walks: old stone street above the Umbrian valley, Assisi

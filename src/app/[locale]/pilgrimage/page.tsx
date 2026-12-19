@@ -11,8 +11,10 @@ import Photo from "@/components/Photo";
 import Route from "@/components/Route";
 import TownCarousel from "@/components/TownCarousel";
 import Rich from "@/components/Rich";
-import EventList from "@/components/booking/EventList";
-import { eventsOfKind } from "@/lib/events";
+import DateCards from "@/components/booking/DateCards";
+import { eventsOfKind, nextOfKind } from "@/lib/events";
+import { withBase } from "@/lib/basePath";
+import { features } from "@/lib/features";
 
 /* Photos for this page (in /public/images/pilgrimage/). The towns follow the order of the route, Spoleto to Assisi. */
 const townPhotos = [
@@ -24,7 +26,7 @@ const townPhotos = [
   "/images/pilgrimage/1-assisi.webp",
 ];
 /* Photos of Spoleto, where the retreat is based (one wide, or several in a grid). The section stays hidden while empty. */
-const spoletoPhotos: string[] = ["/images/pilgrimage/spoleto-street.webp"];
+const spoletoPhotos: string[] = ["/images/pilgrimage/spoleto-street.webp", "/images/pilgrimage/6-spoleto.webp"];
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -40,10 +42,13 @@ export default async function PilgrimagePage({ params }: Props) {
   if (!isLocale(locale)) notFound();
   const dict = await getDictionary(locale);
   const page = dict.pilgrimagePage;
+  // With booking on, only the next retreat shows here and the others are on the booking page; without it, all of them
+  const next = nextOfKind("retreat");
+  const retreats = features.booking ? (next ? [next] : []) : eventsOfKind("retreat");
 
   return (
-    <PageShell dict={dict} locale={locale} path="/pilgrimage/">
-      <PageHero eyebrow={page.eyebrow} title={page.title} intro={page.intro} wide />
+    <PageShell dict={dict} locale={locale} path="/pilgrimage/" redesigned>
+      <PageHero title={page.title} intro={page.intro} wide />
 
       <TownCarousel towns={page.stops} photos={townPhotos} labels={page.carousel} />
 
@@ -134,7 +139,7 @@ export default async function PilgrimagePage({ params }: Props) {
 
       <Divider />
 
-      {/* All retreats with dates, from src/content/events.json; the home page's "Retreats & walks" links here */}
+      {/* Retreats with dates, from src/content/events.json; the home page's "Retreats & walks" links here */}
       <section id="walks" className="section" aria-labelledby="walks-title">
         <div className="container">
           <div className="section-head">
@@ -145,7 +150,14 @@ export default async function PilgrimagePage({ params }: Props) {
               {page.walks.intro}
             </p>
           </div>
-          <EventList events={eventsOfKind("retreat")} locale={locale} booking={dict.booking} />
+          <DateCards events={retreats} locale={locale} booking={dict.booking} />
+          {features.booking && (
+            <p className="p-all">
+              <a href={withBase(`/${locale}/book/retreats/`)} className="h-link">
+                {dict.booking.back}
+              </a>
+            </p>
+          )}
         </div>
       </section>
 

@@ -140,6 +140,14 @@
   color: var(--a-muted);
 }
 
+/* Elena's portrait under the session text, in the arch of the home page */
+.b-portrait {
+  width: min(100%, 20rem);
+  aspect-ratio: 4 / 5;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  border-radius: 999px 999px var(--a-radius) var(--a-radius);
+}
+
 .b-buy:not(.b-buy--split) .b-buy-text {
   max-width: 46rem;
   margin-bottom: clamp(2rem, 4vw, 3rem);
@@ -294,48 +302,15 @@
   color: var(--a-muted);
 }
 
-/* Photos, no words: one large, the others around it */
-.b-gallery {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  grid-auto-rows: clamp(11rem, 19vw, 18rem);
-  gap: clamp(0.5rem, 1vw, 1rem);
-  padding-top: clamp(4rem, 8vw, 6.5rem);
-}
-
-.b-gallery-photo {
-  border-radius: var(--a-radius);
-}
-
-.b-gallery-photo:nth-child(1) {
-  grid-column: 1 / 8;
-  grid-row: span 2;
-}
-
-.b-gallery-photo:nth-child(2),
-.b-gallery-photo:nth-child(3) {
-  grid-column: 8 / 13;
-}
-
-.b-gallery--4 .b-gallery-photo:nth-child(4) {
-  grid-column: 1 / 13;
-}
-
-.b-gallery--5 .b-gallery-photo:nth-child(4) {
-  grid-column: 1 / 6;
-}
-
-.b-gallery--5 .b-gallery-photo:nth-child(5) {
-  grid-column: 6 / 13;
-}
-
 /* The details, in text, at the end */
 .b-details {
   display: grid;
   grid-template-columns: 5fr 7fr;
   gap: clamp(2rem, 5vw, 4.5rem);
   align-items: start;
-  padding-block: clamp(4rem, 8vw, 6.5rem);
+  padding-block: clamp(4rem, 8vw, 6.5rem) clamp(3rem, 6vw, 4.5rem);
+  margin-top: clamp(1rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--a-line);
 }
 
 .b-details > .h-h2 {
@@ -412,18 +387,21 @@
   margin: 0 0 0.5rem;
 }
 
-.b-others {
-  padding-block: clamp(3.5rem, 7vw, 5.5rem) clamp(3rem, 6vw, 5rem);
+/* Back to the four ways, at the end of a product page */
+.b-back {
+  padding-bottom: clamp(3rem, 6vw, 5rem);
 }
 
-.b-others .h-h2 {
-  margin: 0 0 clamp(1.5rem, 3vw, 2.25rem);
+.b-back .h-link {
+  font-family: var(--font-display);
+  font-size: calc(1.5rem * var(--display-scale));
+  font-weight: 500;
 }
 
 /* --------------------------------------------------------------------------
    Smaller screens
    -------------------------------------------------------------------------- */
-@media (max-width: 960px) {
+@media (max-width: 560px) {
   .b-buy--split,
   .b-details,
   .b-dates--single .b-date {
@@ -435,7 +413,7 @@
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 560px) {
   .b-tiles--big,
   .b-tiles--small {
     grid-template-columns: 1fr;
@@ -454,20 +432,6 @@
     grid-template-columns: 1fr;
   }
 
-  .b-gallery {
-    grid-template-columns: 1fr 1fr;
-    grid-auto-rows: clamp(9rem, 38vw, 14rem);
-  }
-
-  .b-gallery .b-gallery-photo:nth-child(n) {
-    grid-column: auto;
-    grid-row: auto;
-  }
-
-  .b-gallery .b-gallery-photo:nth-child(1),
-  .b-gallery--4 .b-gallery-photo:nth-child(4) {
-    grid-column: 1 / 3;
-  }
 
   .b-hero {
     height: 60svh;
@@ -483,5 +447,43 @@
   .b-tile:hover img,
   .b-date:hover .b-date-photo img {
     transform: none;
+  }
+}
+
+/* Tablets and small laptops: same layouts as on desktop, with smaller type (see home.css for the text sizes) */
+@media (min-width: 561px) and (max-width: 960px) {
+  .b-tile-name {
+    font-size: calc(clamp(1.35rem, 3.2vw, 2rem) * var(--display-scale));
+  }
+
+  .b-tiles--small .b-tile-name {
+    font-size: calc(clamp(1.1rem, 2.4vw, 1.5rem) * var(--display-scale));
+  }
+
+  .b-buy--split,
+  .b-details,
+  .b-dates--single .b-date {
+    gap: clamp(1.25rem, 3.5vw, 2.5rem);
+  }
+
+  .b-date-name {
+    font-size: calc(clamp(1.3rem, 2.8vw, 1.75rem) * var(--display-scale));
+  }
+
+  .b-date-price {
+    font-size: calc(1.4rem * var(--display-scale));
+  }
+
+  .b-date-buy .btn {
+    padding-inline: 1.1rem;
+    font-size: 0.875rem;
+  }
+
+  .b-facts {
+    font-size: calc(clamp(1.2rem, 2.6vw, 1.5rem) * var(--display-scale));
+  }
+
+  .b-ticket {
+    padding: clamp(1.1rem, 2.5vw, 1.75rem);
   }
 }

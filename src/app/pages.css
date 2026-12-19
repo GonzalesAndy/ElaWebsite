@@ -1,0 +1,385 @@
+/* ==========================================================================
+   Inner pages in the redesign (PageShell `redesigned`: main.page-main.a-main).
+   The older page components (page hero, split text, ledger, lists, booking form…) keep their markup;
+   here they take the redesign's palette, type, rounding and calm (see DESIGN.md and home.css).
+   ========================================================================== */
+
+/* The old tokens, mapped onto the redesign's, so every older component follows */
+body:has(.page-main.a-main) {
+  --cream: var(--a-paper);
+  --cream-2: var(--a-stone);
+  --paper: #fcfbf8;
+  --ink: var(--a-ink);
+  --ink-soft: var(--a-muted);
+  --olive: var(--a-olive);
+  --olive-deep: var(--a-olive-deep);
+  --sage: var(--a-olive);
+  --line: var(--a-line);
+  --field-border: var(--a-field);
+  --radius-card: var(--a-radius);
+}
+
+/* Nothing fades or rises in on these pages (the landing's opening is the one authored moment) */
+.page-main.a-main .rise {
+  animation: none;
+}
+
+.reveal-ready .page-main.a-main [data-reveal] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* --------------------------------------------------------------------------
+   Type
+   -------------------------------------------------------------------------- */
+.page-main.a-main .page-title {
+  font-weight: 400;
+  font-size: calc(clamp(2.6rem, 5.4vw, 4.75rem) * var(--display-scale));
+  line-height: 1.02;
+  letter-spacing: -0.012em;
+}
+
+.page-main.a-main .h2 {
+  font-weight: 400;
+  font-size: calc(clamp(2.3rem, 4.6vw, 3.9rem) * var(--display-scale));
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.page-main.a-main :is(.page-title, .h2, .list-title, .ledger-name) em {
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.06em;
+  color: var(--a-terracotta);
+}
+
+.page-main.a-main .lead {
+  font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+  line-height: 1.55;
+  color: var(--a-ink);
+}
+
+.page-main.a-main .page-intro,
+.page-main.a-main .page-subtitle {
+  color: var(--a-muted);
+}
+
+.page-main.a-main p {
+  text-wrap: pretty;
+}
+
+.page-main.a-main .list-title {
+  font-weight: 500;
+  font-size: calc(clamp(1.45rem, 2vw, 1.75rem) * var(--display-scale));
+}
+
+/* --------------------------------------------------------------------------
+   Buttons, photos, rhythm
+   -------------------------------------------------------------------------- */
+.page-main.a-main .btn--primary {
+  background: var(--a-olive);
+  color: var(--a-paper);
+}
+
+.page-main.a-main .btn--primary:hover {
+  background: var(--a-olive-deep);
+}
+
+.page-main.a-main .btn:hover {
+  transform: none;
+}
+
+.page-main.a-main .section {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+.page-main.a-main .wide-photo,
+.page-main.a-main .portrait {
+  box-shadow: none;
+}
+
+.page-main.a-main .wide-photo img {
+  filter: saturate(0.88) sepia(0.1) contrast(1.03);
+}
+
+/* A wide photo under the page title, set in from the edges like the home page's panels */
+.p-hero-photo {
+  height: min(62svh, 40rem);
+  min-height: 18rem;
+  margin: clamp(2.5rem, 5vw, 4rem) var(--frame) 0;
+  border-radius: var(--a-radius-section);
+}
+
+.page-hero:has(.p-hero-photo) {
+  padding-bottom: 0;
+}
+
+/* Elena's portrait in an arch, as on the home page */
+.p-portrait {
+  margin: 0 0 0 auto;
+  width: min(100%, 26rem);
+  aspect-ratio: 4 / 5;
+  border-radius: 999px 999px var(--a-radius) var(--a-radius);
+}
+
+/* --------------------------------------------------------------------------
+   Lists: hairlines instead of dots
+   -------------------------------------------------------------------------- */
+.page-main.a-main .plain-list {
+  gap: 0;
+  border-top: 1px solid var(--a-line);
+}
+
+.page-main.a-main .plain-list > li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--a-line);
+}
+
+.page-main.a-main .plain-list > li::before {
+  content: none;
+}
+
+.page-main.a-main .training .plain-list {
+  border-top: 0;
+}
+
+.page-main.a-main .ledger-row,
+.page-main.a-main .ledger-row:last-child,
+.page-main.a-main .offer {
+  border-color: var(--a-line);
+}
+
+.page-main.a-main .ledger-item-name {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 500;
+  font-size: calc(1.3rem * var(--display-scale));
+  color: var(--a-ink);
+}
+
+/* --------------------------------------------------------------------------
+   The closing invitation: one rounded stone panel, set in from the edges
+   -------------------------------------------------------------------------- */
+.page-main.a-main .page-cta {
+  margin: clamp(3rem, 6vw, 5rem) var(--frame) 0;
+  border-radius: var(--a-radius-section);
+  background: var(--a-stone);
+}
+
+.page-main.a-main .divider + .page-cta,
+.page-main.a-main .places-section + .page-cta {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+/* --------------------------------------------------------------------------
+   Pilgrimage
+   -------------------------------------------------------------------------- */
+.page-main.a-main .town-carousel {
+  width: auto;
+  margin-inline: var(--frame);
+  border-radius: var(--a-radius-section);
+}
+
+.page-main.a-main .town-carousel img {
+  filter: saturate(0.88) sepia(0.1) contrast(1.03);
+}
+
+.page-main.a-main .town-name {
+  font-style: normal;
+}
+
+.page-main.a-main .route-marker {
+  border-color: var(--a-olive);
+}
+
+.page-main.a-main .take-line {
+  font-style: normal;
+  color: var(--a-muted);
+}
+
+.page-main.a-main .take-line em {
+  font-style: italic;
+  color: var(--a-terracotta);
+}
+
+.page-main.a-main .spoleto-gallery {
+  grid-template-columns: 7fr 5fr;
+}
+
+.page-main.a-main .spoleto-gallery .wide-photo {
+  aspect-ratio: auto;
+  height: clamp(16rem, 34vw, 30rem);
+}
+
+/* --------------------------------------------------------------------------
+   Journey
+   -------------------------------------------------------------------------- */
+.page-main.a-main .place-inner {
+  border-radius: var(--a-radius);
+}
+
+.page-main.a-main .places-closing em {
+  color: var(--a-terracotta);
+}
+
+/* "All retreats" / "All workshops" under the next date */
+.p-all {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+/* Individual sessions on the journey page: one wide photo leading to their booking page */
+.p-session-tile .b-tiles--small {
+  grid-template-columns: 1fr;
+  grid-auto-rows: clamp(14rem, 24vw, 20rem);
+}
+
+/* --------------------------------------------------------------------------
+   Masterclass
+   -------------------------------------------------------------------------- */
+.page-main.a-main .mc-clearings .offer {
+  grid-row: span 4;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.mc-clearing-photo {
+  aspect-ratio: 4 / 5;
+  margin-bottom: 1.25rem;
+  border-radius: var(--a-radius);
+}
+
+.page-main.a-main .journey-question {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--a-olive);
+}
+
+.page-main.a-main .mc-essay-inner {
+  color: var(--a-ink);
+}
+
+.page-main.a-main .mc-essay-join .btn {
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.page-main.a-main .mc-facts li {
+  border-color: var(--a-line);
+  color: var(--a-muted);
+}
+
+.page-main.a-main .mc-facts li:last-child {
+  border-color: var(--a-olive);
+  color: var(--a-olive);
+}
+
+/* --------------------------------------------------------------------------
+   Booking form (/book/<event>/)
+   -------------------------------------------------------------------------- */
+.page-main.a-main .booking-summary {
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border-radius: var(--a-radius);
+  background: var(--a-stone);
+  box-shadow: none;
+}
+
+.page-main.a-main .choice input,
+.page-main.a-main input[type="checkbox"] {
+  accent-color: var(--a-olive);
+}
+
+.page-main.a-main .booking-sum-now {
+  color: var(--a-olive);
+}
+
+.page-main.a-main .choice {
+  border-radius: var(--a-radius-field);
+}
+
+.page-main.a-main .choice:has(input:checked) {
+  border-color: var(--a-olive);
+}
+
+.page-main.a-main .field input,
+.page-main.a-main .field select,
+.page-main.a-main .field textarea {
+  border-radius: var(--a-radius-field);
+}
+
+.page-main.a-main .field :is(input, select, textarea):focus-visible {
+  outline-color: var(--a-olive);
+  border-color: var(--a-olive);
+}
+
+/* --------------------------------------------------------------------------
+   Tablets and small laptops: keep the side-by-side layouts, with smaller type.
+   Only phones (560px and narrower) stack them.
+   -------------------------------------------------------------------------- */
+@media (min-width: 561px) and (max-width: 960px) {
+  .page-main.a-main .page-hero--split .page-hero-grid {
+    grid-template-columns: 1.2fr 1fr;
+  }
+
+  .page-main.a-main .split-text,
+  .page-main.a-main .ledger-row {
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(1.25rem, 3.5vw, 2.5rem);
+  }
+
+  .page-main.a-main .is-not-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .page-main.a-main .booking-grid {
+    grid-template-columns: 5fr 6fr;
+    gap: clamp(1.25rem, 3.5vw, 2.5rem);
+  }
+
+  .page-main.a-main .booking-summary {
+    position: sticky;
+  }
+
+  .page-main.a-main .page-title {
+    font-size: calc(clamp(2rem, 5.4vw, 3rem) * var(--display-scale));
+  }
+
+  .page-main.a-main .h2 {
+    font-size: calc(clamp(1.75rem, 4.6vw, 2.6rem) * var(--display-scale));
+  }
+
+  .page-main.a-main :is(.list-title, .ledger-name, .offer-name) {
+    font-size: calc(clamp(1.15rem, 2.4vw, 1.45rem) * var(--display-scale));
+  }
+
+  .page-main.a-main .lead {
+    font-size: clamp(0.95rem, 1.9vw, 1.0625rem);
+  }
+
+  .page-main.a-main .section {
+    font-size: clamp(0.8125rem, 1.7vw, 0.9375rem);
+  }
+}
+
+@media (max-width: 760px) {
+  .page-main.a-main .spoleto-gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .p-portrait {
+    margin: 0;
+  }
+
+  .page-main.a-main .spoleto-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .page-main.a-main .spoleto-gallery .wide-photo {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+}

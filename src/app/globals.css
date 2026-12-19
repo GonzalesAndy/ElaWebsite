@@ -645,6 +645,33 @@ section[id] {
   outline-color: currentColor;
 }
 
+/* The home page's sections, indented under "Home" behind a thin line */
+.morph-sub {
+  margin: 0.1rem 0 0.2rem 0.2rem;
+  padding: 0 0 0 0.9rem;
+  list-style: none;
+  border-left: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+}
+
+.morph-sub a {
+  padding: 0.28rem 0;
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+/* Between the home page and the other pages */
+.morph-list .morph-sep {
+  height: 1px;
+  margin: 0.7rem 0;
+  background: currentColor;
+  transform: none;
+}
+
+.morph.is-open .morph-list .morph-sep {
+  opacity: 0.22;
+  transform: none;
+}
+
 .morph-accent {
   color: var(--blush-light);
 }

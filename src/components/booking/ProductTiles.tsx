@@ -7,7 +7,7 @@ import { productPhotos, type Product } from "@/lib/products";
 type Props = {
   items: { product: Product; name: string }[];
   locale: Locale;
-  /** "big": the booking page, all four filling the screen; "small": the other ways, under a product page. */
+  /** "big": the booking page, all four filling the screen; "small": a smaller tile, e.g. sessions on the journey page. */
   size?: "big" | "small";
 };
 

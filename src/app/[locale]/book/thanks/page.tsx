@@ -22,7 +22,7 @@ export default async function ThanksPage({ params }: Props) {
   if (!isLocale(locale) || !features.booking) notFound();
   const dict = await getDictionary(locale);
   return (
-    <PageShell dict={dict} locale={locale} path="/book/thanks/">
+    <PageShell dict={dict} locale={locale} path="/book/thanks/" redesigned>
       <Suspense>
         <ThanksMessage thanks={dict.booking.thanks} locale={locale} />
       </Suspense>

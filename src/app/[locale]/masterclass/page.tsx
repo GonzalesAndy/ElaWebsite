@@ -8,10 +8,19 @@ import PageHero from "@/components/PageHero";
 import PageCta from "@/components/PageCta";
 import Divider from "@/components/Divider";
 import Rich from "@/components/Rich";
+import Photo from "@/components/Photo";
 import MasterclassCheckout from "@/components/booking/MasterclassCheckout";
 import { features } from "@/lib/features";
 
 type Props = { params: Promise<{ locale: string }> };
+
+/* One photo per Clearing (Space, Time, Relationships, Inner life), the same as on the home page. */
+const clearingPhotos = [
+  "/images/programs/program-1.webp",
+  "/images/programs/program-2.webp",
+  "/images/programs/relationships.webp",
+  "/images/programs/program-3.webp",
+];
 
 /** The booking texts the masterclass checkout shares with retreat bookings. */
 const pick = ({ sending, error, demoTitle, demoNote, demoPay }: Dictionary["booking"]) => ({
@@ -37,8 +46,8 @@ export default async function MasterclassPage({ params }: Props) {
   const page = dict.masterclassPage;
 
   return (
-    <PageShell dict={dict} locale={locale} path="/masterclass/">
-      <PageHero eyebrow={page.eyebrow} title={page.title} intro={page.intro} />
+    <PageShell dict={dict} locale={locale} path="/masterclass/" redesigned>
+      <PageHero title={page.title} intro={page.intro} photo={{ src: "/images/stock/masterclass-journal.webp", focus: "55% 45%" }} />
 
       {[page.why, page.how].map((block, b) => (
         <section key={b} className="section" aria-labelledby={`mc-text-${b}`}>
@@ -64,11 +73,14 @@ export default async function MasterclassPage({ params }: Props) {
           <h2 id="clearings-title" className="h2 offerings-title" data-reveal>
             <Rich text={page.clearings.title} />
           </h2>
-          <ul className="offer-list">
+          <ul className="offer-list mc-clearings">
             {dict.way.items.map((item, i) => {
               const clearing = page.clearings.items[i];
               return (
                 <li key={item.name} className="offer" data-reveal style={{ "--i": i } as React.CSSProperties}>
+                  <div className="mc-clearing-photo grade" aria-hidden="true">
+                    <Photo src={clearingPhotos[i]} sizes="(max-width: 560px) 100vw, (max-width: 760px) 50vw, 25vw" />
+                  </div>
                   <h3 className="offer-name">
                     {i + 1}. {item.name}
                   </h3>
@@ -134,9 +146,9 @@ export default async function MasterclassPage({ params }: Props) {
             </p>
           ))}
           {features.booking && (
-            <p className="mc-essay-join" data-reveal>
+            <div className="mc-essay-join" data-reveal>
               <MasterclassCheckout locale={locale} label={page.cta.button} labels={{ ...page.checkout, ...pick(dict.booking) }} />
-            </p>
+            </div>
           )}
         </div>
       </section>

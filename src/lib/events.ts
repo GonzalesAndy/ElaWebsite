@@ -60,3 +60,12 @@ export const money = (amount: number, locale: Locale) =>
 /** Fills "{name}" placeholders in a dictionary string. */
 export const fill = (text: string, values: Record<string, string | number>) =>
   text.replace(/\{(\w+)\}/g, (match, key) => (key in values ? String(values[key]) : match));
+
+/**
+ * The next retreat or workshop that has not ended yet, as of when the site was built (the site is rebuilt
+ * whenever Elena saves in the admin). Undefined when none is coming up.
+ */
+export const nextOfKind = (kind: BookableEvent["kind"]) => {
+  const today = new Date().toISOString().slice(0, 10);
+  return eventsOfKind(kind).find((event) => event.end >= today);
+};

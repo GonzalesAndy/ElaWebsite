@@ -503,7 +503,82 @@ body:has(.a-main) .site-footer a[aria-current] {
 /* --------------------------------------------------------------------------
    Smaller screens
    -------------------------------------------------------------------------- */
+/* Tablets and small laptops: the same side-by-side layouts as on desktop, with smaller type so they fit */
 @media (max-width: 960px) {
+  .h-h2 {
+    font-size: calc(clamp(1.75rem, 4.6vw, 2.6rem) * var(--display-scale));
+  }
+
+  .h-h3 {
+    font-size: calc(clamp(1.15rem, 2.4vw, 1.45rem) * var(--display-scale));
+  }
+
+  .h-lead,
+  .h-way-intro {
+    font-size: clamp(0.95rem, 1.9vw, 1.0625rem);
+  }
+
+  .h-about,
+  .h-way-body,
+  .h-offers,
+  .h-contact,
+  .b-buy,
+  .b-dates,
+  .b-details {
+    font-size: clamp(0.8125rem, 1.7vw, 0.9375rem);
+  }
+
+  .h-about-grid {
+    column-gap: clamp(1.25rem, 3.5vw, 2.5rem);
+  }
+
+  .h-about-photo {
+    min-height: 0;
+  }
+
+  .h-lead {
+    margin-bottom: 1.5rem;
+  }
+
+  .h-panel {
+    gap: 0.6rem;
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+  }
+
+  .h-way-body,
+  .h-contact-grid {
+    column-gap: clamp(1.25rem, 3.5vw, 2.5rem);
+  }
+
+  .h-clearing {
+    padding: 0.9rem 0 1rem;
+  }
+
+  .h-clearing-name {
+    font-size: calc(clamp(1.2rem, 2.6vw, 1.6rem) * var(--display-scale));
+  }
+
+  .h-clearing-photo {
+    top: 6rem;
+  }
+
+  .h-offer-name {
+    font-size: calc(clamp(1.1rem, 2.3vw, 1.5rem) * var(--display-scale));
+  }
+
+  .h-offer-list {
+    column-gap: clamp(0.75rem, 2vw, 1.5rem);
+  }
+}
+
+/* Four offers in a row get too narrow on small tablets: two by two */
+@media (max-width: 760px) {
+  .h-offer-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
   .h-about-grid {
     grid-template-columns: 1fr;
   }
@@ -516,10 +591,6 @@ body:has(.a-main) .site-footer a[aria-current] {
     width: min(100%, 26rem);
     min-height: 0;
     aspect-ratio: 4 / 5;
-  }
-
-  .h-offer-list {
-    grid-template-columns: repeat(2, 1fr);
   }
 
   .h-contact-grid {
@@ -543,7 +614,7 @@ body:has(.a-main) .site-footer a[aria-current] {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 560px) {
   .h-offer-list {
     grid-template-columns: 1fr;
   }

@@ -12,8 +12,8 @@
     "way": "Il cammino",
     "offers": "Lavora con me",
     "pilgrimage": "Pellegrinaggio",
+    "masterclass": "Masterclass Quattro radure",
     "journey": "Il mio viaggio",
-    "research": "Ricerca",
     "contact": "Contatti",
     "book": "Iniziamo a parlarne",
     "language": "Lingua"
@@ -352,43 +352,6 @@
       "intro": "Per le donne che hanno il coraggio di rallentare, approfondire il silenzio e concedersi tempo. Un piccolo gruppo. Cinque giorni. Un cammino condiviso."
     },
     "cta": "Chiedi del prossimo pellegrinaggio"
-  },
-  "researchPage": {
-    "meta": {
-      "title": "Ricerca · Aurea",
-      "description": "Donne sulla soglia: pellegrinaggio incarnato, devozione mariana e riorganizzazione della vita delle donne. Ricerca di Elena Repka."
-    },
-    "eyebrow": "Ricerca",
-    "title": "Donne sulla *soglia*",
-    "subtitle": "Pellegrinaggio incarnato, devozione mariana e riorganizzazione della vita delle donne",
-    "intro": "La mia ricerca nasce dalla mia stessa vita: anni di cammino, preghiera e studio delle tradizioni sacre in Europa e in India. Si chiede che cosa fa il pellegrinaggio alle donne, e che cosa fanno le donne del pellegrinaggio quando tornano a casa.",
-    "questionsTitle": "Domande di ricerca",
-    "questions": [
-      "Come negoziano le donne il confine tra la devozione cattolica tradizionale e le forme contemporanee di spiritualità?",
-      "Che cosa accade al significato del pellegrinaggio dopo il ritorno a casa?",
-      "Che cosa porta a casa una donna, e che cosa lascia indietro?"
-    ],
-    "fieldTitle": "Ricerca sul campo: Mariazell",
-    "field": "Ricerca etnografica tra le pellegrine dirette a Mariazell, il più importante santuario mariano d'Austria, e nelle comunità che invecchiano lungo i suoi cammini.",
-    "comparativeTitle": "Una prospettiva comparativa",
-    "comparative": "Un dialogo tra due tradizioni di trasformazione incarnata: il pellegrinaggio cristiano europeo, con il suo camminare, i suoi paesaggi sacri e il ritorno, e le tradizioni incarnate indiane, con la loro attenzione al corpo, alla coscienza, al rito e alla Śakti.",
-    "themesTitle": "Temi",
-    "themes": [
-      "Pellegrinaggio",
-      "Femminilità sacra",
-      "Incarnazione",
-      "Devozione mariana",
-      "Paesaggi sacri",
-      "Spiritualità contemporanea",
-      "Culture matrilineari",
-      "Śrīvidyā",
-      "Memoria culturale",
-      "Genere"
-    ],
-    "positionality": "Come ricercatrice e pellegrina rendo trasparente la mia posizione: si tratta di etnografia riflessiva, scritta dall'interno dell'esperienza che studia.",
-    "contactTitle": "Collaborazione di ricerca",
-    "contactText": "Per conferenze, scambi accademici e collaborazioni di ricerca, sarò lieta di ricevere un vostro messaggio.",
-    "contactButton": "Contattami"
   },
   "masterclassPage": {
     "meta": {
