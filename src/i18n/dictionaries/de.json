@@ -34,7 +34,7 @@
       "Die Frage ist aber, ob diese Veränderung in unserem jetzigen Leben überhaupt Platz hat.",
       "Die Ökologie der Klarheit ist meine Art, Raum, Zeit, Beziehungen, Rollen und innere Entscheidungen als ein Ganzes zu betrachten.",
       "Nicht mit dem Ziel, alles loszuwerden.\nSondern um zu sehen, was das Leben trägt, das du leben willst, und was ihm schon den Platz nimmt.",
-      "Die Ökologie der Klarheit bildet den philosophischen Rahmen. Sie sagt, dass Klarheit nicht entsteht, indem wir versuchen, die Welt um uns noch mehr zu kontrollieren. Sie entsteht, wenn wir beginnen, im Inneren Ordnung zu schaffen — in Raum, Zeit, Geist und Beziehungen."
+      "Die Ökologie der Klarheit bildet den philosophischen Rahmen. Sie sagt, dass Klarheit nicht entsteht, indem wir versuchen, die Welt um uns noch mehr zu kontrollieren. Sie entsteht, wenn wir beginnen, im Inneren Ordnung zu schaffen: in Raum, Zeit, Geist und Beziehungen."
     ],
     "more": "Lerne Ela kennen: mein Weg"
   },
@@ -369,7 +369,7 @@
         "Nicht, damit du alles änderst.\nSondern damit du genauer wählen kannst, was weitergehen soll.",
         "Die vier Lichtungen sind vier Schritte zu einem Leben, in dem du dich mehr wie du selbst fühlst.",
         "Sie helfen dir, loszulassen, was dich bremst, deine Energie zu erneuern, dir Fürsorge zu schenken und Gewohnheiten aufzubauen, die dir guttun.",
-        "Nicht, damit du noch mehr schaffst. Sondern damit du besser leben kannst – im Einklang mit deinem Körper, deinen Bedürfnissen und dem, was dir wirklich wichtig ist."
+        "Nicht, damit du noch mehr schaffst. Sondern damit du besser leben kannst, im Einklang mit deinem Körper, deinen Bedürfnissen und dem, was dir wirklich wichtig ist."
       ]
     },
     "how": {
@@ -400,7 +400,7 @@
           "prompts": [
             "Welche Beziehungen fühlen sich gegenseitig und lebendig an?",
             "Wer bin ich, wenn ich nicht mehr alles für alle sein muss?",
-            "Wo helfe ich — und wo rette ich schon?",
+            "Wo helfe ich, und wo rette ich schon?",
             "Wo habe ich Freundlichkeit mit Pflicht verwechselt?"
           ]
         },
@@ -417,9 +417,9 @@
           "text": "In vier Wochen lernst du Praktiken, mit denen du deinen eigenen Rhythmus schaffst, sodass du:",
           "items": [
             "dein unmittelbares Umfeld klärst, damit dein Alltagsraum dich nicht überfordert, sondern deinen Fokus unterstützt;",
-            "den mentalen Lärm verringerst — du lernst, offene Kleinigkeiten abzuschließen, das Tempo zu drosseln und zu unterscheiden, wofür du verantwortlich bist und was nicht mehr in deinen Händen liegt;",
+            "den mentalen Lärm verringerst: du lernst, offene Kleinigkeiten abzuschließen, das Tempo zu drosseln und zu unterscheiden, wofür du verantwortlich bist und was nicht mehr in deinen Händen liegt;",
             "Zeit und Aufmerksamkeit zurückgewinnst, indem du echte Prioritäten von alten Gewohnheiten und fremden Erwartungen unterscheidest;",
-            "deinen eigenen Halt stärkst — du entscheidest ruhiger, mit weniger Bedürfnis nach Bestätigung von außen;",
+            "deinen eigenen Halt stärkst: du entscheidest ruhiger, mit weniger Bedürfnis nach Bestätigung von außen;",
             "mit einem konkreten Plan für die nächsten Schritte gehst, der auf der Realität deines Tages beruht, nicht auf unrealistischen Versprechen."
           ]
         },
@@ -527,6 +527,7 @@
     },
     "example": "Beispiel",
     "backWorkshops": "Alle Workshops",
+    "nothingYet": "Hier gibt es noch nichts zu buchen.",
     "balance": {
       "meta": {
         "title": "Der Rest deiner Buchung · Aurea",

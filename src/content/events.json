@@ -19,15 +19,15 @@
       },
       "text": {
         "en": "In March 2027 I invite you to enchanting Orvieto, in the heart of Italy's Umbria.\n\nA women's retreat of peace and joy awaits us.\n\nAll at the time when Orvieto celebrates its patron saint, Saint Joseph. Music, traditions, scents and an authentic Italian atmosphere fill the streets.",
-        "de": "Im März 2027 lade ich dich ins zauberhafte Orvieto ein, ins Herz des italienischen Umbriens.\n\nUns erwartet ein Frauen-Retreat der Ruhe und Freude.\n\nUnd das alles zu der Zeit, in der Orvieto seinen Schutzpatron feiert – den heiligen Josef. Musik, Traditionen, Düfte und echte italienische Atmosphäre erfüllen die Straßen.",
-        "sk": "V marci 2027 ťa pozývam do čarovného Orvieta, do srdca talianskej Umbrie.\n\nČaká nás ženský retreat pokoja a radosti.\n\nA to všetko v čase, keď Orvieto oslavuje svojho patróna – svätého Jozefa. Ulice naplní hudba, tradície, vône a autentická talianska atmosféra.",
+        "de": "Im März 2027 lade ich dich ins zauberhafte Orvieto ein, ins Herz des italienischen Umbriens.\n\nUns erwartet ein Frauen-Retreat der Ruhe und Freude.\n\nUnd das alles zu der Zeit, in der Orvieto seinen Schutzpatron feiert, den heiligen Josef. Musik, Traditionen, Düfte und echte italienische Atmosphäre erfüllen die Straßen.",
+        "sk": "V marci 2027 ťa pozývam do čarovného Orvieta, do srdca talianskej Umbrie.\n\nČaká nás ženský retreat pokoja a radosti.\n\nA to všetko v čase, keď Orvieto oslavuje svojho patróna, svätého Jozefa. Ulice naplní hudba, tradície, vône a autentická talianska atmosféra.",
         "it": "Nel marzo 2027 ti invito nell'incantevole Orvieto, nel cuore dell'Umbria.\n\nCi aspetta un ritiro per donne all'insegna della pace e della gioia.\n\nProprio nei giorni in cui Orvieto festeggia il suo patrono, San Giuseppe. Musica, tradizioni, profumi e un'autentica atmosfera italiana riempiono le strade."
       },
       "dates": {
-        "en": "18–21 March 2027",
-        "de": "18.–21. März 2027",
-        "sk": "18. – 21. marca 2027",
-        "it": "18–21 marzo 2027"
+        "en": "18-21 March 2027",
+        "de": "18.-21. März 2027",
+        "sk": "18.-21. marca 2027",
+        "it": "18-21 marzo 2027"
       },
       "start": "2027-03-18",
       "end": "2027-03-21",
@@ -86,10 +86,10 @@
         "it": "La Via del Cuore, da Spoleto ad Assisi"
       },
       "dates": {
-        "en": "15–19 April 2027",
-        "de": "15.–19. April 2027",
-        "sk": "15. – 19. apríla 2027",
-        "it": "15–19 aprile 2027"
+        "en": "15-19 April 2027",
+        "de": "15.-19. April 2027",
+        "sk": "15.-19. apríla 2027",
+        "it": "15-19 aprile 2027"
       },
       "start": "2027-04-15",
       "end": "2027-04-19",
@@ -179,10 +179,10 @@
         "it": "La Via del Cuore, da Spoleto ad Assisi"
       },
       "dates": {
-        "en": "12–17 May 2027",
-        "de": "12.–17. Mai 2027",
-        "sk": "12. – 17. mája 2027",
-        "it": "12–17 maggio 2027"
+        "en": "12-17 May 2027",
+        "de": "12.-17. Mai 2027",
+        "sk": "12.-17. mája 2027",
+        "it": "12-17 maggio 2027"
       },
       "start": "2027-05-12",
       "end": "2027-05-17",
@@ -272,10 +272,10 @@
         "it": "Aix-en-Provence, Saint-Maximin-la-Sainte-Baume e la valle del Verdon"
       },
       "dates": {
-        "en": "16–20 June 2027",
-        "de": "16.–20. Juni 2027",
-        "sk": "16. – 20. júna 2027",
-        "it": "16–20 giugno 2027"
+        "en": "16-20 June 2027",
+        "de": "16.-20. Juni 2027",
+        "sk": "16.-20. júna 2027",
+        "it": "16-20 giugno 2027"
       },
       "start": "2027-06-16",
       "end": "2027-06-20",
@@ -335,10 +335,10 @@
         "it": "WORKSHOP DI ESEMPIO: un sabato di Bharatanatyam e Hatha Yoga. Movimento, respiro e ritmo, poi tè e conversazione."
       },
       "dates": {
-        "en": "Saturday 20 February 2027, 10:00–16:00",
-        "de": "Samstag, 20. Februar 2027, 10–16 Uhr",
-        "sk": "Sobota 20. februára 2027, 10:00 – 16:00",
-        "it": "Sabato 20 febbraio 2027, 10:00–16:00"
+        "en": "Saturday 20 February 2027, 10:00-16:00",
+        "de": "Samstag, 20. Februar 2027, 10-16 Uhr",
+        "sk": "Sobota 20. februára 2027, 10:00-16:00",
+        "it": "Sabato 20 febbraio 2027, 10:00-16:00"
       },
       "start": "2027-02-20",
       "end": "2027-02-20",
@@ -347,6 +347,98 @@
       "places": 12,
       "image": "/images/stock/workshops-ankle-bells.webp",
       "options": []
+    },
+    {
+      "kind": "retreat",
+      "slug": "la-torre-colombaia-2027",
+      "mode": "book",
+      "live": true,
+      "region": {
+        "en": "La Torre Colombaia, Spoleto",
+        "de": "La Torre Colombaia, Spoleto",
+        "sk": "La Torre Colombaia, Spoleto",
+        "it": "La Torre Colombaia, Spoleto"
+      },
+      "text": {
+        "en": "A retreat at La Torre Colombaia, a house in the hills 5 km from Spoleto",
+        "de": "Ein Retreat in La Torre Colombaia, einem Haus in den Hügeln, 5 km von Spoleto",
+        "sk": "Retreat v La Torre Colombaia, v dome v kopcoch 5 km od Spoleta",
+        "it": "Un ritiro alla Torre Colombaia, una casa sulle colline a 5 km da Spoleto"
+      },
+      "dates": {
+        "en": "9-13 September 2027",
+        "de": "9.-13. September 2027",
+        "sk": "9.-13. septembra 2027",
+        "it": "9-13 settembre 2027"
+      },
+      "start": "2027-09-09",
+      "end": "2027-09-13",
+      "price": 1290,
+      "deposit": 300,
+      "places": 6,
+      "image": "/images/retreats/la-torre-colombaia/spoleto-rocca.webp",
+      "gallery": [
+        {
+          "src": "/images/retreats/la-torre-colombaia/terrace.webp"
+        },
+        {
+          "src": "/images/retreats/la-torre-colombaia/house.webp"
+        },
+        {
+          "src": "/images/retreats/la-torre-colombaia/living-room.webp"
+        },
+        {
+          "src": "/images/retreats/la-torre-colombaia/canopy-bedroom.webp"
+        },
+        {
+          "src": "/images/retreats/la-torre-colombaia/kitchen.webp"
+        },
+        {
+          "src": "/images/retreats/la-torre-colombaia/twin-bedroom.webp"
+        },
+        {
+          "src": "/images/retreats/la-torre-colombaia/double-bedroom.webp"
+        },
+        {
+          "src": "/images/retreats/la-torre-colombaia/sunset.webp"
+        },
+        {
+          "src": "/images/retreats/la-torre-colombaia/spoleto-hills.webp"
+        }
+      ],
+      "options": [
+        {
+          "id": "room",
+          "label": {
+            "en": "Room",
+            "de": "Zimmer",
+            "sk": "Izba",
+            "it": "Camera"
+          },
+          "choices": [
+            {
+              "id": "shared",
+              "label": {
+                "en": "Shared room",
+                "de": "Doppelzimmer (geteilt)",
+                "sk": "Zdieľaná izba",
+                "it": "Camera condivisa"
+              },
+              "extra": 0
+            },
+            {
+              "id": "single",
+              "label": {
+                "en": "Single room",
+                "de": "Einzelzimmer",
+                "sk": "Jednolôžková izba",
+                "it": "Camera singola"
+              },
+              "extra": 240
+            }
+          ]
+        }
+      ]
     }
   ]
 }

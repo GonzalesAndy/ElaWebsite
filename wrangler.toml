@@ -19,8 +19,15 @@ run_worker_first = ["/", "/api/*"]    # language redirect + contact form; files 
 name = "MAIL"
 destination_address = "erepka.er@gmail.com"
 
+# Bookings (cloudflare/booking.js). New tables: npx wrangler d1 migrations apply elarepka-bookings --remote
+[[d1_databases]]
+binding = "DB"
+database_name = "elarepka-bookings"
+database_id = "cd38497f-8ea8-4ca5-8162-ce7ea1415214"
+migrations_dir = "cloudflare/migrations"
+
 [vars]
 CONTACT_TO = "erepka.er@gmail.com"
-# Secrets (npx wrangler secret put <NAME>): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, and for the bookings page
+# Secrets (npx wrangler secret put <NAME>): STRIPE_SECRET_KEY, STRIPE_PUBLISHABLE_KEY, STRIPE_WEBHOOK_SECRET, and for the bookings page
 # BOOKINGS_KEY (the key in Elena's private link), CAL_API_KEY and LINK_SECRET (payment links for the rest of a
 # deposit booking). See README "Bookings page".

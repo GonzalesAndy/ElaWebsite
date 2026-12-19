@@ -34,7 +34,7 @@
       "Otázka však je, či má táto zmena v našom súčasnom živote vôbec kam vstúpiť.",
       "Ekológia jasnosti je môj spôsob, ako sa pozerať na priestor, čas, vzťahy, roly a vnútorné rozhodnutia ako na jeden celok.",
       "Nie s cieľom všetko odstrániť.\nS cieľom uvidieť, čo podporuje život, ktorý chceš žiť, a čo mu už zaberá miesto.",
-      "Ekológia jasnosti tvorí filozofický rámec. Hovorí o tom, že jasnosť nevzniká tým, že sa snažíme ešte viac kontrolovať svet okolo seba. Vzniká vtedy, keď začneme vytvárať poriadok vnútri — v priestore, čase, mysli a vzťahoch."
+      "Ekológia jasnosti tvorí filozofický rámec. Hovorí o tom, že jasnosť nevzniká tým, že sa snažíme ešte viac kontrolovať svet okolo seba. Vzniká vtedy, keď začneme vytvárať poriadok vnútri: v priestore, čase, mysli a vzťahoch."
     ],
     "more": "Spoznaj Elu: moja cesta"
   },
@@ -369,7 +369,7 @@
         "Nie preto, aby si všetko zmenila.\nAby si vedela presnejšie vybrať, čo má pokračovať.",
         "4 čistinky sú štyri kroky k životu, v ktorom sa cítiš viac sama sebou.",
         "Pomôžu ti uvoľniť to, čo ťa brzdí, obnoviť energiu, dopriať si starostlivosť a vytvoriť návyky, ktoré ti robia dobre.",
-        "Nie preto, aby si toho zvládla ešte viac. Ale aby si mohla žiť lepšie – v súlade so svojím telom, potrebami a tým, na čom ti skutočne záleží."
+        "Nie preto, aby si toho zvládla ešte viac. Ale aby si mohla žiť lepšie, v súlade so svojím telom, potrebami a tým, na čom ti skutočne záleží."
       ]
     },
     "how": {
@@ -400,7 +400,7 @@
           "prompts": [
             "Ktoré vzťahy sú vzájomné a živé?",
             "Kto som, keď už nemusím byť všetkým pre všetkých?",
-            "Kde pomáham — a kde už zachraňujem?",
+            "Kde pomáham a kde už zachraňujem?",
             "Kde som si pomýlila láskavosť s povinnosťou?"
           ]
         },
@@ -417,9 +417,9 @@
           "text": "Počas štyroch týždňov sa naučíš praktiky, pomocou ktorých si vytvoríš vlastný rytmus, vďaka tomu:",
           "items": [
             "prečistíš svoje bezprostredné okolie tak, aby ťa každodenný priestor nezahlcoval, ale podporoval tvoj focus;",
-            "znížiš mentálny hluk — naučíš sa dokončovať otvorené drobnosti, spomaliť tempo a rozlišovať medzi tým, za čo nesieš zodpovednosť ty a čo už nie je v tvojich rukách;",
+            "znížiš mentálny hluk: naučíš sa dokončovať otvorené drobnosti, spomaliť tempo a rozlišovať medzi tým, za čo nesieš zodpovednosť ty a čo už nie je v tvojich rukách;",
             "získaš späť čas a pozornosť tým, že odlíšiš skutočné priority od starých návykov a cudzích očakávaní;",
-            "posilníš vlastnú oporu — budeš sa rozhodovať pokojnejšie, s menšou potrebou potvrdenia zvonka;",
+            "posilníš vlastnú oporu: budeš sa rozhodovať pokojnejšie, s menšou potrebou potvrdenia zvonka;",
             "odídeš s konkrétnym plánom ďalších krokov, ktorý je postavený na realite tvojho dňa, nie na nereálnych sľuboch."
           ]
         },
@@ -527,6 +527,7 @@
     },
     "example": "Ukážka",
     "backWorkshops": "Všetky workshopy",
+    "nothingYet": "Zatiaľ tu nie je čo rezervovať.",
     "balance": {
       "meta": {
         "title": "Doplatok tvojej rezervácie · Aurea",

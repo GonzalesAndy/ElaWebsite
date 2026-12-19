@@ -487,3 +487,25 @@
     padding: clamp(1.1rem, 2.5vw, 1.75rem);
   }
 }
+
+/* Nothing open for booking yet (sessions, masterclass, workshops): a quiet panel with a way to write instead */
+.b-none {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  border-radius: var(--a-radius);
+  background: var(--a-stone);
+}
+
+.b-none p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: calc(clamp(1.4rem, 2.2vw, 1.85rem) * var(--display-scale));
+  line-height: 1.25;
+}
+
+.b-ticket .b-none {
+  padding: 0;
+  background: none;
+}

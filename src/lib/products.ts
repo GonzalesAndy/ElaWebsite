@@ -4,7 +4,14 @@
  * the dictionaries (offers.items, in this order); here are only their addresses and cover photos.
  * Stock photos are listed in src/content/image-sources.md.
  */
+import shop from "@/content/shop.json";
+import { features } from "@/lib/features";
+
 export const products = ["sessions", "masterclass", "workshops", "retreats"] as const;
+
+/** The session calendar and the masterclass checkout, each switched on in the admin (always on in the preview). */
+export const sessionsOpen = features.preview || shop.sessions?.open === true;
+export const masterclassOpen = features.preview || shop.masterclass.open === true;
 export type Product = (typeof products)[number];
 
 export type ProductPhoto = { src: string; focus?: string };

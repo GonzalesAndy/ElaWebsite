@@ -70,12 +70,12 @@ export function PrivacyDe() {
       <h2>Ihre Rechte</h2>
       <p>
         Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,
-        Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO). Schreiben Sie dazu einfach an <Email />.
+        Datenübertragbarkeit und Widerspruch (Art. 15-21 DSGVO). Schreiben Sie dazu einfach an <Email />.
       </p>
       <p>
         Wenn Sie meinen, dass die Verarbeitung Ihrer Daten gegen das Datenschutzrecht verstößt, können Sie
         sich bei einer Aufsichtsbehörde beschweren. In Österreich ist das die Datenschutzbehörde,
-        Barichgasse 40–42, 1030 Wien, www.dsb.gv.at; in Deutschland die Datenschutzbehörde Ihres
+        Barichgasse 40-42, 1030 Wien, www.dsb.gv.at; in Deutschland die Datenschutzbehörde Ihres
         Bundeslandes.
       </p>
 
@@ -149,11 +149,11 @@ export function PrivacyEn() {
       <h2>Your rights</h2>
       <p>
         You have the right of access, rectification, erasure, restriction of processing, data portability and
-        objection (Art. 15–21 GDPR). Just write to <Email />.
+        objection (Art. 15-21 GDPR). Just write to <Email />.
       </p>
       <p>
         If you believe the processing of your data breaks data protection law, you can complain to a
-        supervisory authority. In Austria this is the Datenschutzbehörde, Barichgasse 40–42, 1030 Vienna,
+        supervisory authority. In Austria this is the Datenschutzbehörde, Barichgasse 40-42, 1030 Vienna,
         www.dsb.gv.at; in other EU countries, the authority where you live.
       </p>
 

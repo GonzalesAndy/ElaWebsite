@@ -61,7 +61,7 @@ async function contact(request, env) {
   const text = [
     message,
     "",
-    "—",
+    "-----",
     `Name: ${name}`,
     `Email: ${email}`,
     `Interest: ${interest}`,

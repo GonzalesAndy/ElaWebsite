@@ -3166,3 +3166,40 @@ html:not([data-fonts="fraunces"]) .page-title em {
     translate: none;
   }
 }
+
+/* Photos of a retreat's house and area, under the booking form: the first large, the rest in a grid of four */
+.booking-gallery-section {
+  padding-top: 0;
+}
+
+.booking-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(0.5rem, 1.2vw, 0.9rem);
+}
+
+.booking-gallery-item {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--a-radius, 0.5rem);
+  background: var(--a-stone, #ecebe4);
+}
+
+.booking-gallery-item--large {
+  grid-column: span 2;
+  grid-row: span 2;
+  aspect-ratio: auto;
+}
+
+@media (max-width: 560px) {
+  .booking-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .booking-gallery-item--large {
+    grid-row: span 1;
+    aspect-ratio: 4 / 3;
+  }
+}

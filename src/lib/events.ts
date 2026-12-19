@@ -5,6 +5,7 @@
  */
 import data from "@/content/events.json";
 import type { Locale } from "@/i18n/config";
+import { features } from "@/lib/features";
 
 export type Translated = Partial<Record<Locale, string>> & { en: string };
 
@@ -23,6 +24,8 @@ export type BookableEvent = {
   example?: boolean;
   /** Hidden from the site when true (kept in the admin for later). */
   hidden?: boolean;
+  /** Open for booking on the live site. The others only show in the preview and demo (and the worker won't book them). */
+  live?: boolean;
   region: Translated;
   text: Translated;
   dates: Translated;
@@ -34,10 +37,12 @@ export type BookableEvent = {
   places: number;
   /** Photo shown with the date on the booking page (path under /public). */
   image?: string;
+  /** More photos (the house, the rooms, the area), in a grid under the booking form. The first one is shown large. */
+  gallery?: { src: string; focus?: string }[];
   options: EventOption[];
 };
 
-export const events = (data.events as BookableEvent[]).filter((event) => !event.hidden);
+export const events = (data.events as BookableEvent[]).filter((event) => !event.hidden && (features.preview || event.live));
 export const bookingTerms = data.terms as Translated;
 
 export const eventsOfKind = (kind: BookableEvent["kind"]) =>

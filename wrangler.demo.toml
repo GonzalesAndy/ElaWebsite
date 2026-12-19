@@ -1,0 +1,26 @@
+# Demo of the site WITH booking switched on, to show it before it goes live: npm run deploy:demo
+# Separate worker on a workers.dev address (printed after deploying). elarepka.com is not touched.
+# No money is ever taken: without a Stripe key it shows a stand-in payment step (BOOKING_DEMO).
+# To show the real Stripe form in test mode instead (card 4242 4242 4242 4242), add the TEST keys once:
+#   npx wrangler secret put STRIPE_SECRET_KEY -c wrangler.demo.toml        (sk_test_…, never sk_live_…)
+#   npx wrangler secret put STRIPE_PUBLISHABLE_KEY -c wrangler.demo.toml   (pk_test_…)
+# Booking requests from the demo are emailed to Elena like real ones.
+name = "elarepka-demo"
+main = "cloudflare/site-worker.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+
+[assets]
+directory = "./out"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+run_worker_first = ["/", "/api/*"]
+
+[[send_email]]
+name = "MAIL"
+destination_address = "erepka.er@gmail.com"
+
+[vars]
+CONTACT_TO = "erepka.er@gmail.com"
+BOOKING_DEMO = "true"

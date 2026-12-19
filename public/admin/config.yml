@@ -60,6 +60,14 @@ collections:
               - { name: deposit, label: Deposit (€), hint: "0 = full payment only", widget: number, value_type: int, min: 0, default: 0 }
               - { name: places, label: Number of places, widget: number, value_type: int, min: 1 }
               - { name: image, label: Photo, hint: "Shown with the date on the booking page. A wide (landscape) photo works best.", widget: image, required: false }
+              - name: gallery
+                label: More photos
+                label_singular: Photo
+                hint: "The house, the rooms, the area: shown in a grid under the booking form. The first one is shown large. Nine photos fill the grid exactly."
+                widget: list
+                required: false
+                fields:
+                  - { name: src, label: Photo, widget: image }
               - name: options
                 label: Choices for guests (room, walk…)
                 label_singular: Choice
@@ -80,6 +88,7 @@ collections:
                       - { name: extra, label: Extra cost (€), widget: number, value_type: int, min: 0, default: 0 }
               - { name: example, label: Mark as example, widget: boolean, required: false, default: false }
               - { name: hidden, label: Hide from the site, widget: boolean, required: false, default: false }
+              - { name: live, label: Open for booking, hint: "Shows on the site and takes bookings and payments. Leave off while dates or prices are not final.", widget: boolean, required: false, default: false }
 
       - name: shop
         label: Sessions & masterclass
@@ -91,11 +100,18 @@ collections:
             hint: "The part after cal.com/, e.g. elena-repka/intro. Empty shows a placeholder."
             widget: string
             required: false
+          - name: sessions
+            label: Individual sessions
+            widget: object
+            collapsed: false
+            fields:
+              - { name: open, label: Open for booking, hint: "Shows the Cal.com calendar on the sessions booking page. Off: it says there is nothing to book yet.", widget: boolean, required: false, default: false }
           - name: masterclass
             label: Four Clearings masterclass
             widget: object
             collapsed: false
             fields:
+              - { name: open, label: Open for booking, hint: "Shows the Join button with payment on the masterclass pages. Off: the button leads to the contact form instead.", widget: boolean, required: false, default: false }
               - name: price
                 label: Price (€)
                 hint: "What buyers pay through Stripe. The texts on the masterclass page mention €89: change them too if the price changes."

@@ -7,7 +7,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
 import { eventsOfKind } from "@/lib/events";
 import { withBase } from "@/lib/basePath";
-import { productPhotos, products, type Product } from "@/lib/products";
+import { masterclassOpen, productPhotos, products, sessionsOpen, type Product } from "@/lib/products";
 import shop from "@/content/shop.json";
 
 type Props = { product: Product; dict: Dictionary; locale: Locale };
@@ -62,9 +62,13 @@ function Buy({ product, dict, locale }: Props) {
             <Photo src="/images/portrait.jpg" focus="50% 30%" sizes="(max-width: 560px) 100vw, 30vw" />
           </figure>
         </div>
-        <div className="b-cal">
-          <CalEmbed calLink={shop.calLink} placeholder={sessions.placeholder} />
-        </div>
+        {sessionsOpen ? (
+          <div className="b-cal">
+            <CalEmbed calLink={shop.calLink} placeholder={sessions.placeholder} />
+          </div>
+        ) : (
+          <NothingYet dict={dict} locale={locale} />
+        )}
       </section>
     );
   }
@@ -86,12 +90,16 @@ function Buy({ product, dict, locale }: Props) {
               <li key={fact}>{fact}</li>
             ))}
           </ul>
-          <MasterclassCheckout
-            locale={locale}
-            label={page.cta.button}
-            labels={{ ...page.checkout, sending, error, demoTitle, demoNote, demoPay }}
-            buttonClassName="btn btn--olive"
-          />
+          {masterclassOpen ? (
+            <MasterclassCheckout
+              locale={locale}
+              label={page.cta.button}
+              labels={{ ...page.checkout, sending, error, demoTitle, demoNote, demoPay }}
+              buttonClassName="btn btn--olive"
+            />
+          ) : (
+            <NothingYet dict={dict} locale={locale} />
+          )}
           <a href={withBase(`/${locale}/masterclass/`)} className="h-link">
             {dict.offers.items[1].link}
           </a>
@@ -102,7 +110,6 @@ function Buy({ product, dict, locale }: Props) {
 
   const kind = product === "workshops" ? "workshop" : "retreat";
   const events = eventsOfKind(kind);
-  if (events.length === 0) return null;
   const walks = dict.pilgrimagePage.walks;
   return (
     <section className="container b-buy" aria-labelledby="buy-title">
@@ -112,8 +119,24 @@ function Buy({ product, dict, locale }: Props) {
         </h2>
         {kind === "retreat" && <p className="h-lead">{walks.intro}</p>}
       </div>
-      <DateCards events={events} locale={locale} booking={booking} />
+      {events.length > 0 ? (
+        <DateCards events={events} locale={locale} booking={booking} />
+      ) : (
+        <NothingYet dict={dict} locale={locale} />
+      )}
     </section>
+  );
+}
+
+/** In place of the calendar, checkout or dates while nothing is open for booking: a way to write to Elena instead. */
+function NothingYet({ dict, locale }: { dict: Dictionary; locale: Locale }) {
+  return (
+    <div className="b-none">
+      <p>{dict.booking.nothingYet}</p>
+      <a href={withBase(`/${locale}/#contact`)} className="h-link">
+        {dict.nav.book}
+      </a>
+    </div>
   );
 }
 

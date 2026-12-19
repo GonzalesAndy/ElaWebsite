@@ -117,7 +117,7 @@ function Row({ session, group }: { session: Session; group: Group }) {
       <div className="cal-when">
         <span className="cal-date">{weekday(session.start)}</span>
         <span className="cal-time">
-          {time(session.start)} – {time(session.end)}
+          {time(session.start)} - {time(session.end)}
         </span>
         {session.meetingUrl && group !== "cancelled" && group !== "past" && (
           <a className="cal-join" href={session.meetingUrl} target="_blank" rel="noreferrer">

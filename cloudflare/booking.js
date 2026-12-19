@@ -18,7 +18,9 @@
  *   STRIPE_SECRET_KEY      secret: sk_test_… or sk_live_…
  *   STRIPE_PUBLISHABLE_KEY var:    pk_test_… or pk_live_…
  *   STRIPE_WEBHOOK_SECRET  secret: whsec_… from the webhook endpoint in the Stripe dashboard
- *   BOOKING_DEMO           var:    "true" shows a stand-in payment step and takes no money (preview only)
+ *   BOOKING_DEMO           var:    "true" shows a stand-in payment step and takes no money (preview only); also
+ *                                  opens every event and the masterclass, where the live site books only what is
+ *                                  open for booking in the admin
  *   LINK_SECRET            secret: signs the personal payment links for the rest of a booking (long and random;
  *                                  a new one makes links already sent stop working)
  */
@@ -34,6 +36,12 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const json = (data, status = 200) => Response.json(data, { status });
 const events = content.events.filter((event) => !event.hidden);
 const findEvent = (slug) => events.find((event) => event.slug === slug);
+/**
+ * On the live site only what is open for booking in the admin can be paid for: events marked "live" and the
+ * masterclass once shop.json has masterclass.open. BOOKING_DEMO (preview and demo) opens everything.
+ */
+const bookable = (env, event) => env.BOOKING_DEMO === "true" || event.live === true;
+const masterclassOpen = (env) => env.BOOKING_DEMO === "true" || shop.masterclass.open === true;
 
 /** Places taken per event: paid bookings (and preview bookings in demo mode). */
 async function placesTaken(env) {
@@ -79,7 +87,7 @@ export async function book(request, env, url) {
   const notes = field("notes", 5000);
   const locale = field("locale", 5);
   const type = ["book", "apply", "waitlist"].includes(input.type) ? input.type : null;
-  if (!event || !type || !name || !emailPattern.test(email) || /[\r\n]/.test(email)) {
+  if (!event || !bookable(env, event) || !type || !name || !emailPattern.test(email) || /[\r\n]/.test(email)) {
     return json({ error: "invalid" }, 400);
   }
   if (type === "book" && (event.mode !== "book" || input.acceptTerms !== true)) return json({ error: "invalid" }, 400);
@@ -146,6 +154,7 @@ export async function buy(request, env, url) {
   if (request.method !== "POST") return json({ error: "method not allowed" }, 405);
   const input = await request.json().catch(() => null);
   if (!input || input.product !== "masterclass") return json({ error: "invalid" }, 400);
+  if (!masterclassOpen(env)) return json({ error: "not available" }, 404);
   const locale = ["en", "de", "sk", "it"].includes(input.locale) ? input.locale : "en";
   const price = Number(shop.masterclass.price);
   const purchase = {
@@ -268,7 +277,8 @@ function notifyElena(env, title, b, heading) {
     "Reply to this email to answer directly.",
   ].filter((line) => line !== null);
   return sendToElena(env, {
-    subject: `Aurea: ${heading} · ${title.split(",")[0]} · ${b.name || b.email}`,
+    // Stripe test keys: no real money moved, so say so where Elena sees it first
+    subject: `Aurea: ${env.STRIPE_SECRET_KEY?.startsWith("sk_test_") ? "TEST · " : ""}${heading} · ${title.split(",")[0]} · ${b.name || b.email}`,
     text: lines.join("\n"),
     replyName: b.name,
     replyEmail: b.email,

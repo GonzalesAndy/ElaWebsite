@@ -4,6 +4,7 @@ import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
 import PageShell from "@/components/PageShell";
 import PageHero from "@/components/PageHero";
+import Photo from "@/components/Photo";
 import Rich from "@/components/Rich";
 import BookingForm from "@/components/booking/BookingForm";
 import PlacesLeft from "@/components/booking/PlacesLeft";
@@ -80,6 +81,22 @@ export default async function BookPage({ params }: Props) {
           <BookingForm event={event} locale={locale} labels={booking} terms={t(bookingTerms, locale)} />
         </div>
       </section>
+
+      {event.gallery && event.gallery.length > 0 && (
+        <section className="section booking-gallery-section" aria-label={t(event.region, locale)}>
+          <div className="container booking-gallery">
+            {event.gallery.map((photo, i) => (
+              <figure key={photo.src} className={`booking-gallery-item${i === 0 ? " booking-gallery-item--large" : ""}`}>
+                <Photo
+                  src={photo.src}
+                  focus={photo.focus}
+                  sizes={i === 0 ? "(max-width: 560px) 100vw, 50vw" : "(max-width: 560px) 50vw, 25vw"}
+                />
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
     </PageShell>
   );
 }

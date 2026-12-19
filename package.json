@@ -8,7 +8,8 @@
     "start": "next start",
     "comments": "node scripts/pull-comments.mjs",
     "deploy": "next build && npx wrangler deploy && npx wrangler deploy -c cloudflare/www-redirect.toml",
-    "preview:booking": "NEXT_PUBLIC_BOOKING=on next build && npx wrangler d1 migrations apply elarepka-bookings --local -c wrangler.preview.toml && npx wrangler dev -c wrangler.preview.toml"
+    "preview:booking": "NEXT_PUBLIC_BOOKING=on next build && npx wrangler d1 migrations apply elarepka-bookings --local -c wrangler.preview.toml && npx wrangler dev -c wrangler.preview.toml",
+    "deploy:demo": "NEXT_PUBLIC_BOOKING=on next build && printf \"/*\\n  X-Robots-Tag: noindex\\n\" > out/_headers && npx wrangler deploy -c wrangler.demo.toml"
   },
   "dependencies": {
     "next": "^16.4.3",

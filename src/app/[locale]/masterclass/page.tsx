@@ -10,7 +10,7 @@ import Divider from "@/components/Divider";
 import Rich from "@/components/Rich";
 import Photo from "@/components/Photo";
 import MasterclassCheckout from "@/components/booking/MasterclassCheckout";
-import { features } from "@/lib/features";
+import { masterclassOpen } from "@/lib/products";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -112,7 +112,7 @@ export default async function MasterclassPage({ params }: Props) {
                 <li key={fact}>{fact}</li>
               ))}
             </ul>
-            {features.booking && (
+            {masterclassOpen && (
               <MasterclassCheckout locale={locale} label={page.cta.button} labels={{ ...page.checkout, ...pick(dict.booking) }} />
             )}
           </div>
@@ -145,7 +145,7 @@ export default async function MasterclassPage({ params }: Props) {
               <Rich text={paragraph} />
             </p>
           ))}
-          {features.booking && (
+          {masterclassOpen && (
             <div className="mc-essay-join" data-reveal>
               <MasterclassCheckout locale={locale} label={page.cta.button} labels={{ ...page.checkout, ...pick(dict.booking) }} />
             </div>
@@ -154,7 +154,7 @@ export default async function MasterclassPage({ params }: Props) {
       </section>
 
       {/* Without online checkout, the "Join" button leads to the contact form */}
-      <PageCta cta={dict.pageCta} locale={locale} button={features.booking ? undefined : page.cta.button} />
+      <PageCta cta={dict.pageCta} locale={locale} button={masterclassOpen ? undefined : page.cta.button} />
     </PageShell>
   );
 }

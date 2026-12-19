@@ -1,6 +1,10 @@
 {
   "calLink": "ela-repka-aurea",
+  "sessions": {
+    "open": false
+  },
   "masterclass": {
-    "price": 89
+    "price": 89,
+    "open": false
   }
 }
