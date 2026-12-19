@@ -9,6 +9,11 @@ import PageCta from "@/components/PageCta";
 import PlacesMosaic from "@/components/PlacesMosaic";
 import Divider from "@/components/Divider";
 import Rich from "@/components/Rich";
+import EventList from "@/components/booking/EventList";
+import CalEmbed from "@/components/booking/CalEmbed";
+import { eventsOfKind } from "@/lib/events";
+import shop from "@/content/shop.json";
+import { features } from "@/lib/features";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -24,9 +29,15 @@ export default async function JourneyPage({ params }: Props) {
   if (!isLocale(locale)) notFound();
   const dict = await getDictionary(locale);
   const page = dict.journeyPage;
+  const workshops = features.booking ? eventsOfKind("workshop") : [];
 
   return (
-    <PageShell dict={dict} locale={locale} path="/journey/">
+    <PageShell
+      dict={dict}
+      locale={locale}
+      path="/journey/"
+      headerCta={{ label: page.headerCta, href: "#offerings" }}
+    >
       <PageHero
         eyebrow={page.eyebrow}
         title={page.title}
@@ -34,7 +45,6 @@ export default async function JourneyPage({ params }: Props) {
         aside={
           <div className="about-visual" data-reveal>
             <span className="about-arch" aria-hidden="true" />
-            <span className="about-branch" aria-hidden="true" />
             <div className="portrait" role="img" aria-label="Portrait of Elena Repka" />
           </div>
         }
@@ -66,7 +76,7 @@ export default async function JourneyPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="section offerings" aria-labelledby="offerings-title">
+      <section id="offerings" className="section offerings" aria-labelledby="offerings-title">
         <div className="container">
           <h2 id="offerings-title" className="h2 offerings-title" data-reveal>
             <Rich text={page.offerings.title} />
@@ -86,13 +96,45 @@ export default async function JourneyPage({ params }: Props) {
                     ))}
                   </ul>
                 ) : (
-                  <p className="ledger-text">{group.text}</p>
+                  <p className="ledger-text">
+                    <Rich text={group.text} />
+                  </p>
                 )}
               </li>
             ))}
           </ul>
         </div>
       </section>
+
+      {workshops.length > 0 && (
+        <section className="section" aria-labelledby="workshops-title">
+          <div className="container">
+            <h2 id="workshops-title" className="h2 offerings-title" data-reveal>
+              {page.upcomingWorkshops}
+            </h2>
+            <EventList events={workshops} locale={locale} booking={dict.booking} />
+          </div>
+        </section>
+      )}
+
+      {/* Individual sessions: Elena's booking calendar */}
+      {features.booking && (
+        <section id="sessions" className="section" aria-labelledby="sessions-title">
+          <div className="container split-text">
+            <div>
+              <h2 id="sessions-title" className="h2" data-reveal>
+                <Rich text={page.sessions.title} />
+              </h2>
+              <p className="lead" data-reveal>
+                {page.sessions.intro}
+              </p>
+            </div>
+            <div data-reveal>
+              <CalEmbed calLink={shop.calLink} placeholder={page.sessions.placeholder} />
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="section" aria-labelledby="education-title">
         <div className="container">

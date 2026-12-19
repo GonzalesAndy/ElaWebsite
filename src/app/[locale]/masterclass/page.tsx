@@ -1,15 +1,26 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/config";
-import { getDictionary } from "@/i18n/getDictionary";
+import { getDictionary, type Dictionary } from "@/i18n/getDictionary";
 import { pageMetadata } from "@/lib/seo";
 import PageShell from "@/components/PageShell";
 import PageHero from "@/components/PageHero";
 import PageCta from "@/components/PageCta";
 import Divider from "@/components/Divider";
 import Rich from "@/components/Rich";
+import MasterclassCheckout from "@/components/booking/MasterclassCheckout";
+import { features } from "@/lib/features";
 
 type Props = { params: Promise<{ locale: string }> };
+
+/** The booking texts the masterclass checkout shares with retreat bookings. */
+const pick = ({ sending, error, demoTitle, demoNote, demoPay }: Dictionary["booking"]) => ({
+  sending,
+  error,
+  demoTitle,
+  demoNote,
+  demoPay,
+});
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -38,7 +49,7 @@ export default async function MasterclassPage({ params }: Props) {
             <div className="split-text-body">
               {block.paragraphs.map((paragraph, i) => (
                 <p key={i} className={b === 0 && i === 0 ? "lead" : undefined} data-reveal>
-                  {paragraph}
+                  <Rich text={paragraph} />
                 </p>
               ))}
             </div>
@@ -54,19 +65,26 @@ export default async function MasterclassPage({ params }: Props) {
             <Rich text={page.clearings.title} />
           </h2>
           <ul className="offer-list">
-            {dict.way.items.map((item, i) => (
-              <li key={item.name} className="offer" data-reveal style={{ "--i": i } as React.CSSProperties}>
-                <h3 className="offer-name">
-                  {i + 1}. {item.name}
-                </h3>
-                <p className="journey-question">{item.question}</p>
-                <ul className="plain-list plain-list--yes clearing-prompts">
-                  {page.clearings.prompts[i].map((prompt) => (
-                    <li key={prompt}>{prompt}</li>
-                  ))}
-                </ul>
-              </li>
-            ))}
+            {dict.way.items.map((item, i) => {
+              const clearing = page.clearings.items[i];
+              return (
+                <li key={item.name} className="offer" data-reveal style={{ "--i": i } as React.CSSProperties}>
+                  <h3 className="offer-name">
+                    {i + 1}. {item.name}
+                  </h3>
+                  <p className="journey-question">{clearing.question ?? item.question}</p>
+                  {clearing.prompts ? (
+                    <ul className="plain-list plain-list--yes clearing-prompts">
+                      {clearing.prompts.map((prompt) => (
+                        <li key={prompt}>{prompt}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="clearing-prompts">{clearing.text}</p>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>
@@ -82,22 +100,49 @@ export default async function MasterclassPage({ params }: Props) {
                 <li key={fact}>{fact}</li>
               ))}
             </ul>
+            {features.booking && (
+              <MasterclassCheckout locale={locale} label={page.cta.button} labels={{ ...page.checkout, ...pick(dict.booking) }} />
+            )}
           </div>
           <ul className="plain-list plain-list--yes mc-receive" data-reveal>
-            {page.receive.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
+            {page.receive.items.map((item) =>
+              typeof item === "string" ? (
+                <li key={item}>{item}</li>
+              ) : (
+                <li key={item.text}>
+                  {item.text}
+                  <ul className="mc-outcomes">
+                    {item.items.map((outcome) => (
+                      <li key={outcome}>{outcome}</li>
+                    ))}
+                  </ul>
+                </li>
+              ),
+            )}
           </ul>
         </div>
       </section>
 
       <Divider />
-      <PageCta
-        cta={{ ...dict.pageCta, title: page.cta.title }}
-        locale={locale}
-        button={page.cta.button}
-        note={page.cta.note}
-      />
+
+      {/* A short personal essay leading into the invitation */}
+      <section className="section mc-essay">
+        <div className="container mc-essay-inner">
+          {page.cta.essay.map((paragraph, i) => (
+            <p key={i} data-reveal>
+              <Rich text={paragraph} />
+            </p>
+          ))}
+          {features.booking && (
+            <p className="mc-essay-join" data-reveal>
+              <MasterclassCheckout locale={locale} label={page.cta.button} labels={{ ...page.checkout, ...pick(dict.booking) }} />
+            </p>
+          )}
+        </div>
+      </section>
+
+      {/* Without online checkout, the "Join" button leads to the contact form */}
+      <PageCta cta={dict.pageCta} locale={locale} button={features.booking ? undefined : page.cta.button} />
     </PageShell>
   );
 }

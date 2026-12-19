@@ -1,0 +1,27 @@
+# Local preview of the booking system: npm run preview:booking (builds with booking on, then runs this on localhost:8787).
+# Uses a local D1 database and BOOKING_DEMO, so no Stripe account is needed and no money is ever taken.
+# Not for deploying: the live site uses wrangler.toml.
+name = "elarepka-preview"
+main = "cloudflare/site-worker.js"
+compatibility_date = "2026-10-01"
+
+[assets]
+directory = "./out"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+run_worker_first = ["/", "/api/*"]
+
+[[send_email]]
+name = "MAIL"
+destination_address = "erepka.er@gmail.com"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "elarepka-bookings"
+database_id = "local-preview"
+migrations_dir = "cloudflare/migrations"
+
+[vars]
+CONTACT_TO = "erepka.er@gmail.com"
+BOOKING_DEMO = "true"

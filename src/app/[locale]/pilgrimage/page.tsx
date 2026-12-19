@@ -11,6 +11,8 @@ import Photo from "@/components/Photo";
 import Route from "@/components/Route";
 import TownCarousel from "@/components/TownCarousel";
 import Rich from "@/components/Rich";
+import EventList from "@/components/booking/EventList";
+import { eventsOfKind } from "@/lib/events";
 
 /* Photos for this page (in /public/images/pilgrimage/). The towns follow the order of the route, Spoleto to Assisi. */
 const townPhotos = [
@@ -132,7 +134,7 @@ export default async function PilgrimagePage({ params }: Props) {
 
       <Divider />
 
-      {/* All guided walks with dates; the home page's "Retreats & walks" links here */}
+      {/* All retreats with dates, from src/content/events.json; the home page's "Retreats & walks" links here */}
       <section id="walks" className="section" aria-labelledby="walks-title">
         <div className="container">
           <div className="section-head">
@@ -143,17 +145,7 @@ export default async function PilgrimagePage({ params }: Props) {
               {page.walks.intro}
             </p>
           </div>
-          <ul className="ledger">
-            {page.walks.items.map((walk) => (
-              <li key={walk.route} className="ledger-row" data-reveal>
-                <h3 className="ledger-name">{walk.region}</h3>
-                <div>
-                  <p className="walk-route">{walk.route}</p>
-                  <p className="walk-dates">{walk.dates}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <EventList events={eventsOfKind("retreat")} locale={locale} booking={dict.booking} />
         </div>
       </section>
 

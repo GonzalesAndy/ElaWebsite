@@ -1,0 +1,82 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { isLocale, locales } from "@/i18n/config";
+import { getDictionary } from "@/i18n/getDictionary";
+import PageShell from "@/components/PageShell";
+import PageHero from "@/components/PageHero";
+import Rich from "@/components/Rich";
+import BookingForm from "@/components/booking/BookingForm";
+import PlacesLeft from "@/components/booking/PlacesLeft";
+import { bookingTerms, events, findEvent, money, t } from "@/lib/events";
+import { withBase } from "@/lib/basePath";
+import { features } from "@/lib/features";
+
+type Props = { params: Promise<{ locale: string; slug: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return locales.flatMap((locale) => events.map((event) => ({ locale, slug: event.slug })));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const event = findEvent(slug);
+  if (!isLocale(locale) || !event) return {};
+  const { booking } = await getDictionary(locale);
+  return {
+    title: `${t(event.region, locale)} · ${t(event.dates, locale)} · ${booking.meta.title}`,
+    description: booking.meta.description,
+    robots: { index: false },
+  };
+}
+
+/** One retreat or workshop: what it is, its price and places, and the booking form. */
+export default async function BookPage({ params }: Props) {
+  const { locale, slug } = await params;
+  const event = findEvent(slug);
+  if (!isLocale(locale) || !event || !features.booking) notFound();
+  const dict = await getDictionary(locale);
+  const { booking } = dict;
+  const back =
+    event.kind === "retreat"
+      ? { href: `/${locale}/pilgrimage/#walks`, label: booking.back }
+      : { href: `/${locale}/journey/#offering-3`, label: booking.backWorkshops };
+
+  return (
+    <PageShell dict={dict} locale={locale} path={`/book/${slug}/`}>
+      <PageHero eyebrow={`${booking.kinds[event.kind]} · ${booking.eyebrow}`} title={t(event.region, locale)} />
+
+      <section className="section booking-section" aria-label={booking.eyebrow}>
+        <div className="container booking-grid">
+          <aside className="booking-summary">
+            {event.example && <span className="example-badge">{booking.example}</span>}
+            <p className="walk-dates">{t(event.dates, locale)}</p>
+            <p className="walk-route">
+              <Rich text={t(event.text, locale)} />
+            </p>
+            <dl className="booking-facts">
+              <div>
+                <dt>{booking.price}</dt>
+                <dd>{money(event.price, locale)}</dd>
+              </div>
+              {event.deposit > 0 && (
+                <div>
+                  <dt>{booking.deposit}</dt>
+                  <dd>{money(event.deposit, locale)}</dd>
+                </div>
+              )}
+            </dl>
+            <PlacesLeft slug={event.slug} labels={booking} />
+            <p>
+              <a href={withBase(back.href)} className="booking-back">
+                ← {back.label}
+              </a>
+            </p>
+          </aside>
+          <BookingForm event={event} locale={locale} labels={booking} terms={t(bookingTerms, locale)} />
+        </div>
+      </section>
+    </PageShell>
+  );
+}

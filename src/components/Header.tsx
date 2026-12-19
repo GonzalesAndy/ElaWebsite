@@ -14,14 +14,17 @@ type Props = {
   locale: Locale;
   /** True on the landing page, where the header floats over the hero video until you scroll. */
   overlay?: boolean;
+  /** Replaces the "Start a conversation" button, e.g. on the journey page. */
+  cta?: { label: string; href: string };
 };
 
-export default function Header({ nav, locale, overlay = false }: Props) {
+export default function Header({ nav, locale, overlay = false, cta }: Props) {
   const [solid, setSolid] = useState(!overlay);
   const pathname = usePathname();
   // The current page without its locale, so switching language keeps you on the same page
   const subpath = pathname.replace(/^\/[a-z]{2}(?=\/|$)/, "");
   const home = withBase(`/${locale}/`); // trailing slash: pages are exported as folder/index.html
+  const book = cta ?? { label: nav.book, href: `${home}#contact` };
 
   useEffect(() => {
     if (!overlay) return;
@@ -71,8 +74,8 @@ export default function Header({ nav, locale, overlay = false }: Props) {
                   </li>
                 ))}
                 <li className="show-sm" style={{ "--i": links.length } as React.CSSProperties}>
-                  <a href={`${home}#contact`} className="morph-accent" onClick={close}>
-                    {nav.book} <span aria-hidden="true">+</span>
+                  <a href={book.href} className="morph-accent" onClick={close}>
+                    {book.label} <span aria-hidden="true">+</span>
                   </a>
                 </li>
               </ul>
@@ -113,8 +116,8 @@ export default function Header({ nav, locale, overlay = false }: Props) {
             </ul>
           )}
         </MorphMenu>
-        <a href={`${home}#contact`} className="pill pill--accent hide-sm">
-          {nav.book}
+        <a href={book.href} className="pill pill--accent hide-sm">
+          {book.label}
           <span aria-hidden="true">+</span>
         </a>
       </div>

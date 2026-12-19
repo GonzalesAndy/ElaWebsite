@@ -979,13 +979,6 @@ section[id] {
   text-wrap: pretty; /* no lonely words on the last line */
 }
 
-/* The intro breaks into two set lines on desktop only */
-@media (max-width: 960px) {
-  .programs .section-intro br {
-    display: none;
-  }
-}
-
 .programs .journey {
   margin-top: 0; /* centred on the photo */
 }
@@ -1235,11 +1228,25 @@ section[id] {
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: var(--display-tracking);
+  align-self: end; /* a one-line name sits just above its text, level with the wrapped ones */
 }
 
 .offer-line {
   margin: 0.75rem 0 1.5rem;
   color: var(--ink-soft);
+}
+
+/* Home page offers: name, two paragraphs and link each get their own row */
+.offers .offer {
+  grid-row: span 4;
+}
+
+.offers .offer-line {
+  margin-bottom: 0;
+}
+
+.offers .offer-line + .offer-line {
+  margin: 1lh 0 1.5rem;
 }
 
 .offer .text-link {
@@ -2079,6 +2086,383 @@ html:not([data-fonts="fraunces"]) .page-title em {
 
 .mc-receive {
   font-size: 1.0625rem;
+}
+
+/* What you'll be able to do: a quieter list inside the first "receive" item */
+.mc-outcomes {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.mc-outcomes li::before {
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--olive);
+  background: transparent;
+}
+
+/* Personal essay before the closing invitation */
+.mc-essay-inner {
+  max-width: 38rem;
+  margin-inline: auto;
+  font-family: var(--font-display);
+  font-size: calc(clamp(1.2rem, 1.8vw, 1.4rem) * var(--display-scale));
+  line-height: 1.45;
+}
+
+.mc-essay-inner > * + * {
+  margin-top: 1.4em;
+}
+
+/* Booking: retreats and workshops (src/components/booking) */
+.event-book {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.event-price {
+  font-family: var(--font-display);
+  font-size: calc(1.5rem * var(--display-scale));
+}
+
+.event-book-btn {
+  margin-left: auto;
+}
+
+.places-left {
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--olive);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  color: var(--olive);
+}
+
+.places-left--few {
+  border-color: var(--clay);
+  color: var(--clay);
+}
+
+.places-left--full {
+  border-color: var(--field-border);
+  color: var(--ink-soft);
+}
+
+.example-badge {
+  display: inline-block;
+  margin-left: 0.75rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--cream-2);
+  font-family: var(--font-body, inherit);
+  font-size: 0.75rem;
+  font-style: normal;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  color: var(--ink-soft);
+}
+
+.booking-section {
+  padding-top: 0;
+}
+
+.booking-grid {
+  display: grid;
+  grid-template-columns: 4fr 7fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.booking-summary {
+  position: sticky;
+  top: 6rem;
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+.booking-summary .example-badge {
+  margin-left: 0;
+}
+
+.booking-facts {
+  display: flex;
+  gap: 2rem;
+  margin: 0.5rem 0 0;
+}
+
+.booking-facts dt {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.booking-facts dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: calc(1.6rem * var(--display-scale));
+}
+
+.booking-back {
+  color: var(--ink-soft);
+  text-underline-offset: 0.2em;
+}
+
+.booking-intro {
+  margin-bottom: 1.5rem;
+  color: var(--ink-soft);
+}
+
+.booking-fieldset {
+  display: grid;
+  gap: 2rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.booking-fieldset:disabled {
+  opacity: 0.6;
+}
+
+.booking-group {
+  display: grid;
+  gap: 1rem;
+}
+
+.booking-group .list-title {
+  margin-bottom: 0;
+  font-size: calc(1.5rem * var(--display-scale));
+}
+
+.booking-option {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.booking-option-label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line, var(--field-border));
+  border-radius: 0.85rem;
+  background: var(--paper);
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.choice:has(input:checked) {
+  border-color: var(--clay);
+}
+
+.choice input {
+  margin-top: 0.3rem;
+  accent-color: var(--clay);
+}
+
+.choice-extra {
+  margin-left: auto;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+
+.booking-sum {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.5rem 0 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--field-border);
+}
+
+.booking-sum div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.booking-sum dd {
+  margin: 0;
+}
+
+.booking-sum-now {
+  font-family: var(--font-display);
+  font-size: calc(1.4rem * var(--display-scale));
+  color: var(--clay);
+}
+
+.booking-terms summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.booking-terms p {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.booking-change {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--clay);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.booking-checkout {
+  margin-top: 1.5rem;
+  border-radius: 1.5rem;
+  background: #fff;
+  overflow: hidden;
+}
+
+.booking-demo {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  justify-items: start;
+}
+
+.booking-demo-note {
+  color: var(--ink-soft);
+}
+
+.demo-card {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 1.5rem;
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--field-border);
+  border-radius: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.checkout-dialog {
+  width: min(40rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 0;
+  border-radius: 1.5rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.checkout-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.checkout-dialog-head .list-title {
+  margin: 0;
+}
+
+.checkout-dialog-close {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cream-2);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.checkout-dialog-note {
+  margin-top: 1.5rem;
+  color: var(--ink-soft);
+}
+
+.checkout-dialog .booking-demo {
+  padding: 1.5rem 0 0;
+}
+
+.checkout-dialog::backdrop {
+  background: rgba(46, 38, 34, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+.mc-facts + .btn {
+  margin-top: 1.5rem;
+}
+
+.mc-essay-join {
+  text-align: center;
+}
+
+.booking-thanks {
+  padding-top: 0;
+}
+
+/* Individual sessions: Cal.com calendar */
+.cal-embed {
+  min-height: 34rem;
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.cal-placeholder {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  border: 1px dashed var(--field-border);
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  color: var(--ink-soft);
+}
+
+.cal-placeholder-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.45rem;
+  max-width: 15rem;
+}
+
+.cal-placeholder-grid span {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--cream-2);
+}
+
+.cal-placeholder-grid .is-open {
+  background: var(--clay);
+  opacity: 0.75;
+}
+
+@media (max-width: 960px) {
+  .booking-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-summary {
+    position: static;
+  }
+
+  .event-book-btn {
+    margin-left: 0;
+  }
 }
 
 /* Education & training */

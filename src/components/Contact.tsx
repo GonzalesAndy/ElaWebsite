@@ -62,7 +62,7 @@ export default function Contact({ contact, locale }: { contact: Dictionary["cont
             <Rich text={contact.title} />
           </h2>
           <p className="lead" data-reveal>
-            {contact.intro}
+            <Rich text={contact.intro} />
           </p>
         </div>
 

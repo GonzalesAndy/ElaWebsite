@@ -1,0 +1,101 @@
+# Elena's admin page (/admin/): retreats, workshops, the session calendar and the masterclass price.
+# Saving commits the change to GitHub; the site is rebuilt from there.
+# Locally (Chrome or Edge on localhost), choose "Work with Local Repository" and pick this project folder.
+backend:
+  name: github
+  repo: GonzalesAndy/ElaWebsite
+  branch: main
+  # base_url: https://<auth worker>.workers.dev   # GitHub sign-in for Elena; set up before going live
+
+media_folder: public/images/events
+public_folder: /images/events
+site_url: https://elarepka.com
+display_url: https://elarepka.com
+
+# Texts come in all four languages. English is required; a missing translation shows the English text.
+
+collections:
+  - name: booking
+    label: Bookings
+    icon: event
+    files:
+      - name: events
+        label: Retreats & workshops
+        file: src/content/events.json
+        format: json
+        fields:
+          - { name: currency, widget: hidden, default: eur }
+          - { name: terms, label: Booking terms (shown before payment), widget: object, collapsed: false, fields: [{ name: en, label: English, widget: text }, { name: de, label: Deutsch, widget: text, required: false }, { name: sk, label: Slovenčina, widget: text, required: false }, { name: it, label: Italiano, widget: text, required: false }] }
+          - name: events
+            label: Retreats & workshops
+            label_singular: Event
+            widget: list
+            summary: "{{fields.region.en}} · {{fields.dates.en}}"
+            fields:
+              - name: kind
+                label: Type
+                widget: select
+                options:
+                  - { label: Retreat (pilgrimage page), value: retreat }
+                  - { label: Workshop or group session (journey page), value: workshop }
+              - name: slug
+                label: Web address
+                hint: "Lowercase words joined by dashes, unique, e.g. spoleto-april-2027. Don't change it once people have booked."
+                widget: string
+                pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Lowercase letters, numbers and dashes only"]
+              - name: mode
+                label: How people sign up
+                widget: select
+                options:
+                  - { label: Book and pay straight away, value: book }
+                  - { label: Apply first (I reply and arrange payment), value: apply }
+              - { name: region, label: Place (title), widget: object, collapsed: false, fields: [{ name: en, label: English, widget: string }, { name: de, label: Deutsch, widget: string, required: false }, { name: sk, label: Slovenčina, widget: string, required: false }, { name: it, label: Italiano, widget: string, required: false }] }
+              - { name: text, label: Description, widget: object, collapsed: false, fields: [{ name: en, label: English, widget: text }, { name: de, label: Deutsch, widget: text, required: false }, { name: sk, label: Slovenčina, widget: text, required: false }, { name: it, label: Italiano, widget: text, required: false }] }
+              - { name: dates, label: Dates (as shown on the site), widget: object, collapsed: false, fields: [{ name: en, label: English, widget: string }, { name: de, label: Deutsch, widget: string, required: false }, { name: sk, label: Slovenčina, widget: string, required: false }, { name: it, label: Italiano, widget: string, required: false }] }
+              - { name: start, label: First day, widget: datetime, time_format: false, format: YYYY-MM-DD }
+              - { name: end, label: Last day, widget: datetime, time_format: false, format: YYYY-MM-DD }
+              - { name: price, label: Price (€), widget: number, value_type: int, min: 0 }
+              - { name: deposit, label: Deposit (€), hint: "0 = full payment only", widget: number, value_type: int, min: 0, default: 0 }
+              - { name: places, label: Number of places, widget: number, value_type: int, min: 1 }
+              - name: options
+                label: Choices for guests (room, walk…)
+                label_singular: Choice
+                widget: list
+                required: false
+                summary: "{{fields.label.en}}"
+                fields:
+                  - { name: id, label: Short name (no spaces), widget: string }
+                  - { name: label, label: Question, widget: object, collapsed: false, fields: [{ name: en, label: English, widget: string }, { name: de, label: Deutsch, widget: string, required: false }, { name: sk, label: Slovenčina, widget: string, required: false }, { name: it, label: Italiano, widget: string, required: false }] }
+                  - name: choices
+                    label: Answers
+                    label_singular: Answer
+                    widget: list
+                    summary: "{{fields.label.en}} (+€{{fields.extra}})"
+                    fields:
+                      - { name: id, label: Short name (no spaces), widget: string }
+                      - { name: label, label: Answer, widget: object, collapsed: false, fields: [{ name: en, label: English, widget: string }, { name: de, label: Deutsch, widget: string, required: false }, { name: sk, label: Slovenčina, widget: string, required: false }, { name: it, label: Italiano, widget: string, required: false }] }
+                      - { name: extra, label: Extra cost (€), widget: number, value_type: int, min: 0, default: 0 }
+              - { name: example, label: Mark as example, widget: boolean, required: false, default: false }
+              - { name: hidden, label: Hide from the site, widget: boolean, required: false, default: false }
+
+      - name: shop
+        label: Sessions & masterclass
+        file: src/content/shop.json
+        format: json
+        fields:
+          - name: calLink
+            label: Cal.com booking page for sessions
+            hint: "The part after cal.com/, e.g. elena-repka/intro. Empty shows a placeholder."
+            widget: string
+            required: false
+          - name: masterclass
+            label: Four Clearings masterclass
+            widget: object
+            collapsed: false
+            fields:
+              - name: price
+                label: Price (€)
+                hint: "What buyers pay through Stripe. The texts on the masterclass page mention €89: change them too if the price changes."
+                widget: number
+                value_type: int
+                min: 1

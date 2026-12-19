@@ -2,11 +2,12 @@
  * Runs only for the paths in run_worker_first (wrangler.toml); every other request is a static file.
  *   /             → redirect to the visitor's language (a real redirect, so search engines see it too)
  *   /api/contact  → the contact form: emails the message to Elena through Cloudflare Email Routing
+ *   /api/availability, /api/book, /api/buy, /api/booking-confirm, /api/stripe-webhook → retreat and workshop bookings (booking.js)
  */
-import { EmailMessage } from "cloudflare:email";
+import { availability, book, buy, confirmBooking, stripeWebhook } from "./booking.js";
+import { sendToElena } from "./mail.js";
 
 const LOCALES = ["en", "de", "sk", "it"];
-const FROM = "website@elarepka.com";
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default {
@@ -14,6 +15,11 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/") return languageRedirect(request, url);
     if (url.pathname === "/api/contact") return contact(request, env);
+    if (url.pathname === "/api/availability") return availability(env);
+    if (url.pathname === "/api/book") return book(request, env, url);
+    if (url.pathname === "/api/buy") return buy(request, env, url);
+    if (url.pathname === "/api/stripe-webhook") return stripeWebhook(request, env);
+    if (url.pathname === "/api/booking-confirm") return confirmBooking(request, env);
     return env.ASSETS.fetch(request);
   },
 };
@@ -59,42 +65,11 @@ async function contact(request, env) {
     "Reply to this email to answer directly.",
   ].join("\n");
 
-  const raw = [
-    `From: "Aurea website" <${FROM}>`,
-    `To: ${env.CONTACT_TO}`,
-    `Reply-To: ${displayName(name)} <${email}>`,
-    `Subject: ${encodeWord(`Aurea: ${name} · ${interest}`)}`,
-    `Date: ${new Date().toUTCString()}`,
-    `Message-ID: <${crypto.randomUUID()}@elarepka.com>`,
-    "MIME-Version: 1.0",
-    "Content-Type: text/plain; charset=utf-8",
-    "Content-Transfer-Encoding: base64",
-    "",
-    base64(text).replace(/.{76}/g, "$&\r\n"),
-  ].join("\r\n");
-
   try {
-    await env.MAIL.send(new EmailMessage(FROM, env.CONTACT_TO, raw));
+    await sendToElena(env, { subject: `Aurea: ${name} · ${interest}`, text, replyName: name, replyEmail: email });
     return json({ ok: true });
   } catch (error) {
     console.error("contact form send failed", error);
     return json({ error: "send failed" }, 502);
   }
-}
-
-function base64(text) {
-  let binary = "";
-  for (const byte of new TextEncoder().encode(text)) binary += String.fromCharCode(byte);
-  return btoa(binary);
-}
-
-const ascii = (text) => /^[\x20-\x7e]*$/.test(text);
-
-/** RFC 2047 header encoding, so subjects and names with accents survive. */
-function encodeWord(text) {
-  return ascii(text) ? text : `=?UTF-8?B?${base64(text)}?=`;
-}
-
-function displayName(text) {
-  return ascii(text) ? `"${text.replace(/["\\]/g, "")}"` : encodeWord(text);
 }

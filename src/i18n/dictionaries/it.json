@@ -15,31 +15,33 @@
     "journey": "Il mio viaggio",
     "research": "Ricerca",
     "contact": "Contatti",
-    "book": "Fai il primo passo",
+    "book": "Iniziamo a parlarne",
     "language": "Lingua"
   },
   "hero": {
-    "eyebrow": "Coaching e pellegrinaggi per donne",
-    "title": "Ritorno alla *chiarezza* interiore\nin un mondo frenetico",
+    "eyebrow": "Percorsi individuali e ritiri per donne in un momento di cambiamento",
+    "title": "Di tutto ciò che porti oggi,\nche cosa è ancora *davvero tuo*?",
     "subtitle": "Coaching e pellegrinaggi a piedi per donne pronte a lasciare ciò che non è più loro.",
-    "cta": "Fai il primo passo"
+    "cta": "Iniziamo a parlarne"
   },
   "about": {
     "eyebrow": "Cosa offro",
     "title": "Ecologia della *chiarezza*",
-    "p1": "Una completa ricalibrazione del tuo mondo interiore ed esteriore, liberando il tuo spazio, il tuo tempo e le tue relazioni.",
-    "bubbleTitle": "Creare spazio per ciò che *conta davvero*.",
+    "p1": "Lavoro con donne che hanno già realizzato molto e ora vogliono decidere consapevolmente a che cosa dedicare d'ora in poi il loro tempo, la loro energia e la loro attenzione.",
+    "bubbleTitle": "Possiamo parlare del desiderio di *cambiamento*.",
     "bubble": [
-      "Una trasformazione delicata ma profonda della tua vita, che parte dalla tua casa, dal tuo tempo e dalle tue relazioni.",
-      "Insieme eliminiamo ciò che non ti serve più, semplifichiamo ciò che ti sopraffà e facciamo spazio a ciò che ti porta pace, senso e gioia.",
-      "Perché quando il tuo mondo esteriore diventa più chiaro, anche il tuo mondo interiore può respirare."
+      "Più tempo. Un altro lavoro. Confini migliori. Più spazio per noi stesse.",
+      "Ma la domanda è se quel cambiamento abbia un posto da cui entrare nella nostra vita così com'è adesso.",
+      "L'Ecologia della chiarezza è il mio modo di guardare allo spazio, al tempo, alle relazioni, ai ruoli e alle decisioni interiori come a un tutto.",
+      "Non per liberarsi di tutto.\nMa per vedere che cosa sostiene la vita che vuoi vivere, e che cosa ne sta già occupando lo spazio.",
+      "L'Ecologia della chiarezza è un quadro filosofico. Dice che la chiarezza non nasce dal cercare di controllare ancora di più il mondo intorno a noi. Arriva quando iniziamo a fare ordine dentro di noi: nel nostro spazio, nel tempo, nella mente e nelle relazioni."
     ],
     "more": "Conosci Ela: il mio percorso"
   },
   "way": {
     "eyebrow": "Il cammino",
     "title": "Libera il tuo spazio. Riprenditi il tuo tempo. Vivi in modo *autentico*.",
-    "intro": "Immagina una casa che ti sostiene invece di sopraffarti, abitudini che ti danno struttura senza toglierti la libertà, e relazioni che ti nutrono invece di svuotarti. Il risultato è più di una casa in ordine. È una vita che senti di nuovo tua. Meno affanno, più chiarezza, più vita.",
+    "intro": "Quando una donna dice di aver bisogno di un cambiamento, spesso guarda subito alle grandi decisioni.\nIl lavoro. Una relazione. Il luogo in cui vive. Un nuovo progetto.\n\nIo preferisco guardare prima a dove, oggi, le sfuggono spazio, tempo e attenzione.\n\nPer questo lavoro con le Quattro radure.\nNon come un manuale per una vita perfetta.\nMa come un luogo in cui iniziare a guardare più da vicino.",
     "items": [
       {
         "name": "Spazio",
@@ -70,25 +72,25 @@
     "items": [
       {
         "name": "Sessioni individuali",
-        "line": "Accompagnamento personale con life coaching, yoga e lavoro terapeutico o creativo.",
+        "line": "Uno spazio per i momenti in cui sai che qualcosa deve cambiare, ma non ti è ancora chiaro che cosa esattamente.\n\nAttraverso domande, riflessione e rispecchiamento esploriamo che cosa è tuo, che cosa porti per abitudine o lealtà, e quale passo successivo ha senso per te.",
         "link": "Scopri di più",
         "href": "/journey/#offering-1"
       },
       {
         "name": "Masterclass Quattro radure",
-        "line": "Un percorso guidato di 4 settimane attraverso spazio, tempo, relazioni e vita interiore. 89 €.",
+        "line": "Un percorso guidato di 4 settimane attraverso spazio, tempo, relazioni e vita interiore.\n\nUno spazio di cambiamento in cui ritrovi te stessa.",
         "link": "Scopri la masterclass",
         "href": "/masterclass/"
       },
       {
         "name": "Workshop e gruppi",
-        "line": "Esperienze condivise che uniscono movimento, riflessione, creatività e conversazione.",
+        "line": "Danza classica indiana Bharatanatyam, Hatha Yoga, arteterapia, meditazione...\n\nEsperienze condivise che uniscono movimento, riflessione, creatività e conversazione.",
         "link": "Scopri di più",
         "href": "/journey/#offering-3"
       },
       {
-        "name": "Ritiri e cammini",
-        "line": "Tempo per il cambiamento, il riposo e la consapevolezza corporea, anche con cammini guidati in Umbria, Lazio e Provenza.",
+        "name": "Ritiri\ne cammini",
+        "line": "Qualche giorno lontano dalla solita routine crea distanza da ruoli, doveri e reazioni automatiche.\n\nUn ritiro è uno spazio in cui esplorare le stesse domande più lentamente, attraverso il luogo, il movimento, la riflessione e l'esperienza condivisa.",
         "link": "Vedi le date",
         "href": "/pilgrimage/#walks"
       }
@@ -128,7 +130,7 @@
     "error": "Qualcosa è andato storto. Riprova o scrivi a hello@elarepka.com",
     "privacy": "I tuoi dati verranno usati solo per risponderti.",
     "title": "Il tuo primo passo può essere *una conversazione*",
-    "intro": "Raccontami qualcosa di dove ti trovi adesso: ti risponderò entro due giorni lavorativi per fissare una chiamata gratuita di 20 minuti.",
+    "intro": "Non serve che tu abbia già chiaro di che cosa hai bisogno.\nScrivimi che cosa sta cambiando adesso nella tua vita o nel tuo lavoro, e dove senti il bisogno di fermarti.\nTi risponderò e fisseremo una breve conversazione conoscitiva.\nDopo saprai se il mio modo di lavorare fa per te.",
     "interest": "Che cosa ti incuriosisce?",
     "interestOptions": [
       "Non lo so ancora",
@@ -148,7 +150,7 @@
   "pageCta": {
     "eyebrow": "Parliamone",
     "title": "Il tuo primo passo può essere *una conversazione*",
-    "button": "Fai il primo passo"
+    "button": "Iniziamo a parlarne"
   },
   "journeyPage": {
     "meta": {
@@ -156,8 +158,9 @@
       "description": "Filosofia, tutela del patrimonio, studi di genere, danza classica indiana, Vedānta, preghiera contemplativa, pellegrinaggio e maternità: il viaggio di Elena Repka."
     },
     "eyebrow": "Il mio viaggio",
-    "title": "Una vita oltre i *confini*",
-    "intro": "Moda, reti di donne, lavoro culturale, danza e ritiri: il mio percorso è stato ampio. Questi sono i luoghi che lo hanno formato.",
+    "title": "Chi *sono*",
+    "intro": "Ciao, sono Elena.\n\nPer molto tempo sono stata quella che agisce, organizza, si assume la responsabilità e trova una soluzione.\nQuesta capacità mi ha aperto molte porte. Mi ha anche insegnato che non tutto ciò che siamo in grado di portare deve essere portato per sempre.\n\nOggi lavoro con donne che hanno già realizzato molto, ma non vogliono costruire il prossimo capitolo della loro vita su altra prestazione.\nInsieme esploriamo che cosa appartiene ancora a loro, che cosa non più, e quale decisione può nascere da lì.",
+    "headerCta": "Scopri come lavorare insieme",
     "closing": "Non una collezione di luoghi, ma una domanda: come vivere una vita *intera*.",
     "places": [
       {
@@ -230,7 +233,7 @@
         },
         {
           "name": "Ritiri e cammini",
-          "text": "Ritiri e cammini guidati offrono tempo lontano dalla routine, in Umbria, Lazio e Provenza. Camminando lentamente in questi paesaggi si trova spazio per riposare, riflettere e ascoltare più a fondo."
+          "text": "Qualche giorno lontano dalla solita routine crea distanza da ruoli, doveri e reazioni automatiche.\n\nUn ritiro è uno spazio in cui esplorare le stesse domande più lentamente, attraverso il luogo, il movimento, la riflessione e l'esperienza condivisa."
         }
       ]
     },
@@ -280,7 +283,13 @@
         "La mia esperienza professionale spazia dalla curatela e dall'educazione artistica all'arteterapia, dal turismo alla moda di alta gamma. Ho curato moda slovacca, ho lavorato in reti di donne imprenditrici e associazioni culturali, ho fondato e diretto un gruppo di danza popolare a Vienna e ho organizzato ritiri e workshop in Slovacchia e in Italia.",
         "Così ho imparato a creare spazi di bellezza, fiducia, movimento e riflessione. Oggi porto tutto questo nel mio lavoro con donne pronte a entrare nel prossimo capitolo della loro vita con più chiarezza, vitalità e presenza."
       ]
-    }
+    },
+    "sessions": {
+      "title": "Prenota una *sessione*",
+      "intro": "Scegli l'orario che preferisci. Il primo colloquio è gratuito e dura circa 20 minuti.",
+      "placeholder": "Qui, su questa pagina, compare il calendario di prenotazione di Elena (Cal.com): si sceglie un orario e, per le sessioni a pagamento, si paga nello stesso passaggio."
+    },
+    "upcomingWorkshops": "Prossimi workshop"
   },
   "pilgrimagePage": {
     "meta": {
@@ -340,24 +349,7 @@
     "galleryTitle": "Spoleto",
     "walks": {
       "title": "Camminiamo *insieme*",
-      "intro": "Per le donne che hanno il coraggio di rallentare, approfondire il silenzio e concedersi tempo. Un piccolo gruppo. Cinque giorni. Un cammino condiviso.",
-      "items": [
-        {
-          "region": "Umbria · Lazio",
-          "route": "Da Orvieto al lago di Bolsena, con la Domenica delle Palme a Roma",
-          "dates": "18–21 marzo 2027"
-        },
-        {
-          "region": "Umbria",
-          "route": "La Via del Cuore, da Spoleto ad Assisi",
-          "dates": "15–19 aprile e 12–17 maggio 2027"
-        },
-        {
-          "region": "Provenza",
-          "route": "Aix-en-Provence, Saint-Maximin-la-Sainte-Baume e la valle del Verdon",
-          "dates": "16–20 giugno 2027"
-        }
-      ]
+      "intro": "Per le donne che hanno il coraggio di rallentare, approfondire il silenzio e concedersi tempo. Un piccolo gruppo. Cinque giorni. Un cammino condiviso."
     },
     "cta": "Chiedi del prossimo pellegrinaggio"
   },
@@ -404,13 +396,17 @@
       "description": "Una masterclass guidata di 4 settimane per donne nella mezza età: fai spazio nella casa, nel tempo, nelle relazioni e nella vita interiore. 89 €."
     },
     "eyebrow": "Masterclass · 4 settimane · 89 €",
-    "title": "Quattro radure per fare *spazio* alla tua vita",
-    "intro": "Una masterclass guidata per donne nella mezza età che hanno portato molti ruoli e si sono prese cura di molte persone, e ora si sentono pronte per più spazio, chiarezza e vitalità nella propria vita.",
+    "title": "Lasciare andare. Rinnovare. Sostenere. *Fiorire*.",
+    "intro": "Uno spazio di cambiamento in cui ritrovi te stessa.",
     "why": {
       "title": "Perché *ora*",
       "paragraphs": [
-        "Intorno ai cinquant'anni sai che una vita è più di un titolo di lavoro, di uno stato civile o di un elenco di traguardi. Forse sei stata la donna che voleva appartenere, che cercava di fare tutto bene, che si prendeva cura degli altri, che inseguiva il successo.",
-        "Ora arrivano domande più silenziose. Che cosa è davvero mio? Che cosa vuole prendere vita attraverso di me adesso? Questa masterclass non serve a diventare un'altra donna, né una minimalista. Serve a tornare a una vita che sostiene chi sei oggi."
+        "Non tutto ciò che oggi ha un posto nella tua vita deve conservarlo anche domani.",
+        "Le Quattro radure sono un modo di guardare al tuo spazio, al tuo tempo, alle tue relazioni e alla tua vita interiore, e di notare dove spendi attenzione in automatico, ti assumi responsabilità o vai avanti per abitudine.",
+        "Non per cambiare tutto.\nMa per scegliere con più precisione che cosa deve continuare.",
+        "Le quattro radure sono quattro passi verso una vita in cui ti senti più te stessa.",
+        "Ti aiutano a lasciare andare ciò che ti trattiene, a rinnovare la tua energia, a prenderti cura di te e a costruire abitudini che ti fanno bene.",
+        "Non per riuscire a gestire ancora di più. Ma per vivere meglio, in sintonia con il tuo corpo, i tuoi bisogni e ciò che conta davvero per te."
       ]
     },
     "how": {
@@ -422,29 +418,48 @@
     },
     "clearings": {
       "title": "Le quattro *radure*",
-      "prompts": [
-        [
-          "Che cosa nel mio spazio sostiene la donna che sto diventando?",
-          "Che cosa tengo per abitudine, senso di colpa o una vecchia identità?"
-        ],
-        [
-          "Che cosa mi prende tempo senza nutrire la mia vita?",
-          "Quali impegni appartengono a una versione più vecchia di me?"
-        ],
-        [
-          "Quali relazioni sono reciproche e vive?",
-          "Chi sono quando non devo più essere tutto per tutti?"
-        ],
-        [
-          "Che cosa conta per me adesso?",
-          "Che cosa ho rimandato troppo a lungo?"
-        ]
+      "items": [
+        {
+          "prompts": [
+            "Che cosa, nel mio ambiente, mi toglie ancora la pace?",
+            "Che atmosfera c'è intorno a me quando non riesco a decidere?",
+            "Che cosa tengo per abitudine, senso di colpa o una vecchia identità?"
+          ]
+        },
+        {
+          "prompts": [
+            "Che cosa mi prende tempo senza nutrire la mia vita?",
+            "Quali impegni appartengono a una versione più vecchia di me?",
+            "Quale ritmo mi aiuterebbe a pensare con più calma?"
+          ]
+        },
+        {
+          "prompts": [
+            "Quali relazioni sono reciproche e vive?",
+            "Chi sono quando non devo più essere tutto per tutti?",
+            "Dove sto aiutando, e dove sto già salvando?",
+            "Dove ho scambiato la gentilezza per un dovere?"
+          ]
+        },
+        {
+          "question": "Quali decisioni sono davvero mie?",
+          "text": "I valori, i bisogni, i desideri e le convinzioni che guidano le tue decisioni. Anche quelli che forse hai preso dalla tua famiglia, dal tuo lavoro o dalle persone intorno a te."
+        }
       ]
     },
     "receive": {
       "title": "Che cosa *ricevi*",
       "items": [
-        "Quattro settimane di accompagnamento attraverso le quattro radure",
+        {
+          "text": "In quattro settimane impari pratiche che ti aiutano a creare il tuo ritmo, così da:",
+          "items": [
+            "fare ordine nel tuo ambiente più vicino, perché lo spazio di ogni giorno sostenga la tua concentrazione invece di sopraffarti;",
+            "ridurre il rumore mentale: impari a chiudere le piccole cose in sospeso, a rallentare e a distinguere ciò di cui sei responsabile da ciò che non è più nelle tue mani;",
+            "riconquistare tempo e attenzione, separando le vere priorità dalle vecchie abitudini e dalle aspettative altrui;",
+            "rafforzare il tuo radicamento: prendi decisioni con più calma, con meno bisogno di approvazione dall'esterno;",
+            "uscirne con un piano concreto per i prossimi passi, costruito sulla realtà delle tue giornate e non su promesse irrealistiche."
+          ]
+        },
         "Un protocollo ayurvedico a sostegno del percorso",
         "Spunti di riflessione ed esercizi pratici per ogni settimana",
         "Spazio per lavorare al tuo ritmo"
@@ -456,9 +471,94 @@
       "89 €"
     ],
     "cta": {
-      "title": "Un cassetto. Un'ora. Un confine. Una *verità*.",
-      "note": "Da lì una vita può cominciare a cambiare.",
+      "essay": [
+        "Da fuori non ti manca niente.\nIl lavoro va bene.\nLa famiglia va bene.\nTieni il passo con i tuoi doveri.\nGli altri possono contare su di te.",
+        "Ed è proprio per questo che a volte è così difficile ammettere che tu, così, non vuoi più vivere.",
+        "Non perché sei ingrata.\nForse hai semplicemente portato troppo a lungo una vita costruita a poco a poco da decisioni, aspettative, bisogni altrui e frasi come devo, dovrei, ce la faccio ancora.",
+        "E poi arriva uno strano momento.\nTutto è al suo posto, ma tu non ti senti del tutto al tuo posto nella tua stessa vita.",
+        "È allora che non mi affretterei a rispondere alla domanda:\nChe cosa dovrei fare?",
+        "Comincerei in modo più semplice.\n*Di tutto ciò che porto oggi, che cosa è ancora davvero mio?*",
+        "Non ogni cambiamento ha bisogno di una rivoluzione.\nA volte ha bisogno di essere nominato con precisione."
+      ],
       "button": "Partecipa per 89 €"
+    },
+    "checkout": {
+      "title": "Masterclass Quattro radure",
+      "close": "Chiudi"
     }
+  },
+  "booking": {
+    "meta": {
+      "title": "Prenota il tuo posto · Aurea",
+      "description": "Prenota il tuo posto in un ritiro per donne e in un cammino guidato con Elena Repka."
+    },
+    "eyebrow": "Prenota il tuo posto",
+    "back": "Tutti i ritiri",
+    "price": "Prezzo",
+    "deposit": "Acconto",
+    "placesLeft": "Ancora {n} posti",
+    "onePlaceLeft": "Ultimo posto",
+    "full": "Completo",
+    "book": "Prenota il tuo posto",
+    "apply": "Candidati per un posto",
+    "waitlist": "Entra in lista d'attesa",
+    "applyIntro": "Per questo ritiro vorrei prima parlare con te. Inviami la tua candidatura e ti contatterò per fissare una breve chiamata. Paghi solo quando avremo deciso insieme che fa per te.",
+    "waitlistIntro": "Questo ritiro è al completo. Lasciami i tuoi dati e ti scriverò se si libera un posto.",
+    "choicesTitle": "Le tue scelte",
+    "extra": "+{amount}",
+    "detailsTitle": "I tuoi dati",
+    "name": "Nome",
+    "email": "Email",
+    "phone": "Telefono",
+    "notes": "Esigenze alimentari, salute o qualsiasi cosa dovrei sapere",
+    "paymentTitle": "Pagamento",
+    "payDeposit": "Versa ora un acconto di {deposit} e i restanti {rest} 30 giorni prima del ritiro",
+    "payFull": "Paga ora l'intero importo di {total}",
+    "total": "Totale",
+    "dueNow": "Da pagare ora",
+    "termsTitle": "Condizioni di prenotazione",
+    "acceptTerms": "Ho letto e accetto le condizioni di prenotazione.",
+    "privacy": "Come vengono usati i tuoi dati",
+    "continue": "Procedi al pagamento",
+    "sendApplication": "Invia la mia candidatura",
+    "sendWaitlist": "Mettimi in lista d'attesa",
+    "sending": "Un momento…",
+    "error": "Qualcosa è andato storto. Riprova o scrivi a hello@elarepka.com",
+    "fullError": "Mi dispiace, questo ritiro è appena andato al completo.",
+    "changeDetails": "Modifica i miei dati",
+    "demoTitle": "Pagamento (anteprima)",
+    "demoNote": "Nella versione definitiva qui, su questa pagina, compare il modulo di pagamento sicuro di Stripe. In questa anteprima non viene addebitato nulla.",
+    "demoPay": "Paga {amount} (anteprima)",
+    "thanks": {
+      "meta": {
+        "title": "Grazie · Aurea",
+        "description": "La tua prenotazione con Aurea."
+      },
+      "eyebrow": "Grazie",
+      "paid": {
+        "title": "Il tuo posto è *riservato*",
+        "text": "A breve riceverai via email la ricevuta del pagamento. Ti scriverò personalmente tutto ciò che devi sapere prima della partenza."
+      },
+      "applied": {
+        "title": "Grazie per la tua *candidatura*",
+        "text": "Ti contatterò entro pochi giorni per fissare una breve chiamata."
+      },
+      "waitlist": {
+        "title": "Sei in *lista d'attesa*",
+        "text": "Ti scriverò non appena si libera un posto."
+      },
+      "back": "Torna ai ritiri",
+      "masterclass": {
+        "title": "Benvenuta in *Quattro radure*",
+        "text": "Il tuo pagamento è arrivato e a breve riceverai la ricevuta via email. Ti scriverò personalmente tutto ciò che ti serve per la prima settimana."
+      },
+      "backMasterclass": "Torna alla masterclass"
+    },
+    "kinds": {
+      "retreat": "Ritiro",
+      "workshop": "Workshop"
+    },
+    "example": "Esempio",
+    "backWorkshops": "Tutti i workshop"
   }
 }

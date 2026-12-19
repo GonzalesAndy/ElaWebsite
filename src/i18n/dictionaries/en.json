@@ -15,31 +15,33 @@
     "journey": "My journey",
     "research": "Research",
     "contact": "Contact",
-    "book": "Take the first step",
+    "book": "Start a conversation",
     "language": "Language"
   },
   "hero": {
-    "eyebrow": "Coaching & pilgrimage for women",
-    "title": "Back to inner *clarity*\nin a hurried world",
+    "eyebrow": "One-to-one work and retreats for women in a time of life change",
+    "title": "Of all you carry today,\nwhat is still *truly yours*?",
     "subtitle": "Coaching and walking pilgrimages for women who are ready to put down what is no longer theirs.",
-    "cta": "Take the first step"
+    "cta": "Start a conversation"
   },
   "about": {
     "eyebrow": "What I offer",
     "title": "Ecology of *Clarity*",
-    "p1": "A complete recalibration of your inner and outer world, by clearing your space, your time and your relationships.",
-    "bubbleTitle": "Creating space for what *truly matters*.",
+    "p1": "I work with women who have already achieved a great deal and now want to decide consciously what they will give their time, energy and attention to next.",
+    "bubbleTitle": "We can talk about wanting *change*.",
     "bubble": [
-      "A gentle yet profound transformation of your life, starting with your home, your time and your relationships.",
-      "Together, we clear away what no longer serves you, simplify what feels overwhelming and make room for what brings you peace, meaning and joy.",
-      "Because when your outer world becomes clearer, your inner world can breathe, too."
+      "More time. A different job. Better boundaries. More space for ourselves.",
+      "But the question is whether that change has anywhere to enter our life as it is now.",
+      "Ecology of Clarity is my way of looking at space, time, relationships, roles and inner decisions as one whole.",
+      "Not in order to get rid of everything.\nIn order to see what supports the life you want to live, and what is already taking up its room.",
+      "Ecology of Clarity is a philosophical framework. It says that clarity does not come from trying to control the world around us even more. It comes when we begin to create order within — in our space, time, mind and relationships."
     ],
     "more": "Meet Ela: read my journey"
   },
   "way": {
     "eyebrow": "The way",
     "title": "Clear your space. Reclaim your time. Live *authentically*.",
-    "intro": "Imagine a home that supports you instead of overwhelming you, routines that give you structure without taking your freedom, and relationships that nourish rather than drain you. The result is more than a tidy home. It is a life that feels like your own again. Less overwhelm, more clarity, more life.",
+    "intro": "When a woman says she needs a change, she often looks straight at the big decisions.\nWork. A relationship. Where she lives. A new project.\n\nI like to look first at where her space, time and attention are slipping away today.\n\nThat is why I work with the Four Clearings.\nNot as a manual for a perfect life.\nAs a place where you can begin to look more closely.",
     "items": [
       {
         "name": "Space",
@@ -70,25 +72,25 @@
     "items": [
       {
         "name": "Individual sessions",
-        "line": "Personal guidance through life coaching, yoga, and therapeutic or creative work.",
+        "line": "A space for times when you know something needs to change, but you are not yet clear what exactly.\n\nThrough questions, reflection and mirroring, we explore what is yours, what you carry out of habit or loyalty, and which next step makes sense for you.",
         "link": "Learn more",
         "href": "/journey/#offering-1"
       },
       {
         "name": "Four Clearings Masterclass",
-        "line": "A 4-week guided journey through your space, time, relationships and inner life. €89.",
+        "line": "A 4-week guided journey through your space, time, relationships and inner life.\n\nA space for change in which you find yourself again.",
         "link": "Discover the masterclass",
         "href": "/masterclass/"
       },
       {
         "name": "Workshops & group sessions",
-        "line": "Shared experiences combining movement, reflection, creativity and conversation.",
+        "line": "Indian classical dance Bharatanatyam, Hatha Yoga, art therapy, meditation...\n\nShared experiences combining movement, reflection, creativity and conversation.",
         "link": "Learn more",
         "href": "/journey/#offering-3"
       },
       {
-        "name": "Retreats & walks",
-        "line": "Time for change, rest and embodied awareness, including guided walks in Umbria, Lazio and Provence.",
+        "name": "Retreats\n& walks",
+        "line": "A few days away from your usual routine create distance from roles, duties and automatic reactions.\n\nA retreat is a space where you can explore the same questions more slowly, through place, movement, reflection and shared experience.",
         "link": "See the dates",
         "href": "/pilgrimage/#walks"
       }
@@ -120,7 +122,7 @@
   "contact": {
     "eyebrow": "Let's talk",
     "title": "Your first step can be *one conversation*",
-    "intro": "Tell me a little about where you are right now, and I'll reply within two working days to arrange a free 20-minute call.",
+    "intro": "You don't need to be clear about exactly what you need.\nWrite to me about what is changing in your life or work right now, and where you need to pause.\nI'll get back to you and we'll arrange a short introductory conversation.\nAfterwards you'll know whether my way of working is right for you.",
     "name": "Name",
     "email": "Email",
     "interest": "What are you curious about?",
@@ -148,7 +150,7 @@
   "pageCta": {
     "eyebrow": "Let's talk",
     "title": "Your first step can be *one conversation*",
-    "button": "Take the first step"
+    "button": "Start a conversation"
   },
   "journeyPage": {
     "meta": {
@@ -156,8 +158,9 @@
       "description": "Philosophy, heritage, gender studies, Indian classical dance, Vedānta, contemplative prayer, pilgrimage and motherhood: the journey of Elena Repka."
     },
     "eyebrow": "My journey",
-    "title": "A life of crossing *boundaries*",
-    "intro": "Fashion, women's networks, cultural work, dance and retreats: my path has been a wide one. These are the places that shaped it.",
+    "title": "About *me*",
+    "intro": "Hello, I'm Elena.\n\nFor a long time I was the one who acts, organises, takes responsibility and finds a solution.\nThat ability opened many doors for me. It also taught me that not everything we are able to carry must be carried forever.\n\nToday I work with women who have already achieved a great deal, but don't want to build the next chapter of their life on yet more performance.\nTogether we explore what still belongs to them, what no longer does, and what decision can grow from that.",
+    "headerCta": "See ways to work together",
     "closing": "Not a collection of places, but one question: how to live a *whole* life.",
     "places": [
       {
@@ -230,7 +233,7 @@
         },
         {
           "name": "Retreats & Walks",
-          "text": "Retreats and guided walks offer time away from everyday routines, in Umbria, Lazio and Provence. Walking slowly through these landscapes leaves room to rest, reflect and listen more deeply."
+          "text": "A few days away from your usual routine create distance from roles, duties and automatic reactions.\n\nA retreat is a space where you can explore the same questions more slowly, through place, movement, reflection and shared experience."
         }
       ]
     },
@@ -280,7 +283,13 @@
         "My professional experience spans art curation and education, art therapy, tourism and high-end fashion. I curated Slovak fashion, worked in women's business networks and cultural associations, founded and led a folk dance ensemble in Vienna, and organised retreats and workshops across Slovakia and Italy.",
         "All of this taught me how to create spaces of beauty, trust, movement and reflection. Today I bring it into my work with women who are ready to step into the next chapter of their lives with more clarity, vitality and presence."
       ]
-    }
+    },
+    "sessions": {
+      "title": "Book a *session*",
+      "intro": "Choose a time that suits you. The first conversation is free and lasts about 20 minutes.",
+      "placeholder": "Elena's booking calendar (Cal.com) appears here, on this page: visitors choose a time and, for paid sessions, pay in the same step."
+    },
+    "upcomingWorkshops": "Upcoming workshops"
   },
   "pilgrimagePage": {
     "meta": {
@@ -340,24 +349,7 @@
     "galleryTitle": "Spoleto",
     "walks": {
       "title": "Let's walk *together*",
-      "intro": "For women who have the courage to slow down, deepen the silence and give themselves time. A small group. Five days. One shared path.",
-      "items": [
-        {
-          "region": "Umbria · Lazio",
-          "route": "Orvieto to Lake Bolsena, ending in Rome on Palm Sunday",
-          "dates": "18–21 March 2027"
-        },
-        {
-          "region": "Umbria",
-          "route": "La Via del Cuore, from Spoleto to Assisi",
-          "dates": "15–19 April and 12–17 May 2027"
-        },
-        {
-          "region": "Provence",
-          "route": "Aix-en-Provence, Saint-Maximin-la-Sainte-Baume and the Verdon Valley",
-          "dates": "16–20 June 2027"
-        }
-      ]
+      "intro": "For women who have the courage to slow down, deepen the silence and give themselves time. A small group. Five days. One shared path."
     },
     "cta": "Ask about the next pilgrimage"
   },
@@ -404,13 +396,17 @@
       "description": "A 4-week guided masterclass for women at midlife: make room in your space, time, relationships and inner life. €89."
     },
     "eyebrow": "Masterclass · 4 weeks · €89",
-    "title": "Four Clearings to make *room* for your life",
-    "intro": "A guided masterclass for women at midlife who have carried many roles and cared for many people, and now feel ready for more space, clarity and vitality in their own lives.",
+    "title": "Release. Renew. Support. *Flourish*.",
+    "intro": "A space for change in which you find yourself again.",
     "why": {
       "title": "Why *now*",
       "paragraphs": [
-        "Around fifty, you know that a life is more than a job title, a relationship status or a list of achievements. You may have been the woman who wanted to belong, who tried to get everything right, who cared for others, who chased success.",
-        "Now quieter questions arrive. What is truly mine? What wants to come alive through me now? This masterclass is not about becoming a different woman, or a minimalist. It is about returning to a life that supports who you are today."
+        "Not everything that has a place in your life today has to keep it tomorrow.",
+        "The Four Clearings are a way of looking at your space, time, relationships and inner life, and noticing where you automatically spend attention, take on responsibility or carry on out of habit.",
+        "Not so that you change everything.\nSo that you can choose more precisely what should continue.",
+        "The four clearings are four steps towards a life in which you feel more like yourself.",
+        "They help you release what holds you back, renew your energy, give yourself care and build habits that do you good.",
+        "Not so that you can manage even more. But so that you can live better – in tune with your body, your needs and what truly matters to you."
       ]
     },
     "how": {
@@ -422,29 +418,48 @@
     },
     "clearings": {
       "title": "The four *clearings*",
-      "prompts": [
-        [
-          "What in my space supports the woman I am becoming?",
-          "What am I keeping out of habit, guilt or an old identity?"
-        ],
-        [
-          "What takes my time without nourishing my life?",
-          "Which commitments belong to an older version of me?"
-        ],
-        [
-          "Which relationships feel mutual and alive?",
-          "Who am I when I no longer need to be everything for everyone?"
-        ],
-        [
-          "What matters to me now?",
-          "What have I postponed for too long?"
-        ]
+      "items": [
+        {
+          "prompts": [
+            "What in my surroundings still takes away my peace?",
+            "What is the atmosphere around me when I can't decide?",
+            "What am I keeping out of habit, guilt or an old identity?"
+          ]
+        },
+        {
+          "prompts": [
+            "What takes my time without nourishing my life?",
+            "Which commitments belong to an older version of me?",
+            "What rhythm would help me think more calmly?"
+          ]
+        },
+        {
+          "prompts": [
+            "Which relationships feel mutual and alive?",
+            "Who am I when I no longer need to be everything for everyone?",
+            "Where am I helping — and where am I already rescuing?",
+            "Where have I mistaken kindness for duty?"
+          ]
+        },
+        {
+          "question": "Which decisions are truly mine?",
+          "text": "The values, needs, desires and beliefs that guide your decisions. Including those you may have taken on from your family, your work or the people around you."
+        }
       ]
     },
     "receive": {
       "title": "What you *receive*",
       "items": [
-        "Four weeks of guidance through the four clearings",
+        {
+          "text": "Over four weeks you learn practices that help you create your own rhythm, so that you:",
+          "items": [
+            "clear your immediate surroundings, so that your everyday space supports your focus instead of overwhelming you;",
+            "reduce mental noise — you learn to finish small open tasks, slow down, and tell apart what you are responsible for and what is no longer in your hands;",
+            "win back time and attention by separating real priorities from old habits and other people's expectations;",
+            "strengthen your own footing — you make decisions more calmly, with less need for approval from outside;",
+            "leave with a concrete plan for your next steps, built on the reality of your day, not on unrealistic promises."
+          ]
+        },
         "An Ayurvedic protocol to support the process",
         "Reflection prompts and practical exercises for each week",
         "Space to work at your own pace"
@@ -456,9 +471,94 @@
       "€89"
     ],
     "cta": {
-      "title": "One drawer. One hour. One boundary. One *truth*.",
-      "note": "A life can begin to change from there.",
+      "essay": [
+        "From the outside, you lack nothing.\nWork is going well.\nFamily is going well.\nYou keep on top of your duties.\nPeople can rely on you.",
+        "And that is exactly why it is sometimes so hard to admit that you yourself no longer want to live like this.",
+        "Not because you are ungrateful.\nPerhaps you have simply carried, for too long, a life that was slowly built from decisions, expectations, other people's needs and sentences like I must, I should, I can still manage this.",
+        "And then comes a strange moment.\nEverything is in its place, but you don't quite feel in your place in your own life.",
+        "That is when I would not rush to answer the question:\nWhat should I do?",
+        "I would start more simply.\n*Of all I carry today, what is still truly mine?*",
+        "Not every change needs a revolution.\nSometimes it needs to be named precisely."
+      ],
       "button": "Join Four Clearings for €89"
+    },
+    "checkout": {
+      "title": "Four Clearings Masterclass",
+      "close": "Close"
     }
+  },
+  "booking": {
+    "meta": {
+      "title": "Book your place · Aurea",
+      "description": "Book your place on a women's retreat and guided walk with Elena Repka."
+    },
+    "eyebrow": "Book your place",
+    "back": "All retreats",
+    "price": "Price",
+    "deposit": "Deposit",
+    "placesLeft": "{n} places left",
+    "onePlaceLeft": "1 place left",
+    "full": "Fully booked",
+    "book": "Book your place",
+    "apply": "Apply for a place",
+    "waitlist": "Join the waiting list",
+    "applyIntro": "For this retreat I'd like to speak with you first. Send your application and I'll get in touch to arrange a short call. You only pay once we have both decided it's right.",
+    "waitlistIntro": "This retreat is fully booked. Leave your details and I'll write to you if a place opens up.",
+    "choicesTitle": "Your choices",
+    "extra": "+{amount}",
+    "detailsTitle": "Your details",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "notes": "Dietary needs, health notes, or anything I should know",
+    "paymentTitle": "Payment",
+    "payDeposit": "Pay a deposit of {deposit} now, and the remaining {rest} 30 days before the retreat",
+    "payFull": "Pay the full amount of {total} now",
+    "total": "Total",
+    "dueNow": "Due now",
+    "termsTitle": "Booking terms",
+    "acceptTerms": "I have read and accept the booking terms.",
+    "privacy": "How your details are used",
+    "continue": "Continue to payment",
+    "sendApplication": "Send my application",
+    "sendWaitlist": "Put me on the waiting list",
+    "sending": "One moment…",
+    "error": "Something went wrong. Please try again, or write to hello@elarepka.com",
+    "fullError": "Sorry, this retreat has just been fully booked.",
+    "changeDetails": "Change my details",
+    "demoTitle": "Payment (preview)",
+    "demoNote": "In the live version, Stripe's secure card form appears here, on this page. No money is taken in this preview.",
+    "demoPay": "Pay {amount} (preview)",
+    "thanks": {
+      "meta": {
+        "title": "Thank you · Aurea",
+        "description": "Your booking with Aurea."
+      },
+      "eyebrow": "Thank you",
+      "paid": {
+        "title": "Your place is *reserved*",
+        "text": "You'll receive a payment receipt by email shortly. I'll write to you personally with everything you need to know before we set off."
+      },
+      "applied": {
+        "title": "Thank you for your *application*",
+        "text": "I'll be in touch within a few days to arrange a short call."
+      },
+      "waitlist": {
+        "title": "You're on the *waiting list*",
+        "text": "I'll write to you as soon as a place opens up."
+      },
+      "back": "Back to the retreats",
+      "masterclass": {
+        "title": "Welcome to *Four Clearings*",
+        "text": "Your payment has arrived and you'll receive a receipt by email shortly. I'll write to you personally with everything you need for the first week."
+      },
+      "backMasterclass": "Back to the masterclass"
+    },
+    "kinds": {
+      "retreat": "Retreat",
+      "workshop": "Workshop"
+    },
+    "example": "Example",
+    "backWorkshops": "All workshops"
   }
 }

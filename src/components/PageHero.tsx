@@ -33,7 +33,7 @@ export default function PageHero({ eyebrow, title, subtitle, intro, aside, wide 
           )}
           {intro && (
             <p className="lead page-intro rise" style={{ "--i": 3 } as React.CSSProperties}>
-              {intro}
+              <Rich text={intro} />
             </p>
           )}
         </div>

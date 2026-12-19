@@ -20,8 +20,15 @@ export default function Offers({ offers, locale }: { offers: Dictionary["offers"
         <ul className="offer-list">
           {offers.items.map((offer, i) => (
             <li key={offer.name} className="offer" data-reveal style={{ "--i": i } as React.CSSProperties}>
-              <h3 className="offer-name">{offer.name}</h3>
-              <p className="offer-line">{offer.line}</p>
+              <h3 className="offer-name">
+                <Rich text={offer.name} />
+              </h3>
+              {/* Always two paragraphs, each in its own row, so the second ones line up across the cards */}
+              {offer.line.split("\n\n").map((paragraph, p) => (
+                <p key={p} className="offer-line">
+                  <Rich text={paragraph} />
+                </p>
+              ))}
               <a href={offer.href.startsWith("#") ? offer.href : withBase(`/${locale}${offer.href}`)} className="text-link">
                 {offer.link}
                 <span aria-hidden="true">→</span>

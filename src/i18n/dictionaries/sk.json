@@ -15,31 +15,33 @@
     "journey": "Môj príbeh",
     "research": "Výskum",
     "contact": "Kontakt",
-    "book": "Urob prvý krok",
+    "book": "Začať rozhovor",
     "language": "Jazyk"
   },
   "hero": {
-    "eyebrow": "Koučing a púte pre ženy",
-    "title": "Púť k vnútornej *jasnosti*\nv uponáhľanom svete",
+    "eyebrow": "Individuálna práca a retreaty pre ženy v období životnej zmeny",
+    "title": "Čo z toho, čo dnes nesieš,\nje ešte *naozaj tvoje*?",
     "subtitle": "Koučing a pešie púte pre ženy, ktoré sú pripravené odložiť to, čo už nie je ich.",
-    "cta": "Urob prvý krok"
+    "cta": "Začať rozhovor"
   },
   "about": {
     "eyebrow": "Čo ponúkam",
     "title": "Ekológia *jasnosti*",
-    "p1": "Úplné nové nastavenie tvojho vnútorného aj vonkajšieho prostredia, cez upratanie tvojho priestoru, času a vzťahov.",
-    "bubbleTitle": "Vytváram priestor pre to, na čom *naozaj záleží*.",
+    "p1": "Pracujem so ženami, ktoré už veľa dokázali a teraz chcú vedome rozhodnúť, čomu budú ďalej dávať svoj čas, energiu a pozornosť.",
+    "bubbleTitle": "Môžeme hovoriť o tom, že chceme *zmenu*.",
     "bubble": [
-      "Jemná, no hlboká premena tvojho života, ktorá začína tvojím domovom, tvojím časom a tvojimi vzťahmi.",
-      "Spoločne odstránime, čo ti už neslúži, zjednodušíme, čo ťa zahlcuje, a urobíme miesto pre to, čo ti prináša pokoj, zmysel a radosť.",
-      "Pretože keď sa tvoj vonkajší svet vyjasní, aj tvoj vnútorný svet si môže vydýchnuť."
+      "Viac času. Inú prácu. Lepšie hranice. Viac priestoru pre seba.",
+      "Otázka však je, či má táto zmena v našom súčasnom živote vôbec kam vstúpiť.",
+      "Ekológia jasnosti je môj spôsob, ako sa pozerať na priestor, čas, vzťahy, roly a vnútorné rozhodnutia ako na jeden celok.",
+      "Nie s cieľom všetko odstrániť.\nS cieľom uvidieť, čo podporuje život, ktorý chceš žiť, a čo mu už zaberá miesto.",
+      "Ekológia jasnosti tvorí filozofický rámec. Hovorí o tom, že jasnosť nevzniká tým, že sa snažíme ešte viac kontrolovať svet okolo seba. Vzniká vtedy, keď začneme vytvárať poriadok vnútri — v priestore, čase, mysli a vzťahoch."
     ],
     "more": "Spoznaj Elu: moja cesta"
   },
   "way": {
     "eyebrow": "Cesta",
     "title": "Uvoľni svoj priestor. Získaj späť svoj čas. Ži *autenticky*.",
-    "intro": "Predstav si domov, ktorý ťa podporuje namiesto toho, aby ťa zahlcoval, rutiny, ktoré ti dávajú štruktúru bez toho, aby ti brali slobodu, a vzťahy, ktoré ťa vyživujú namiesto toho, aby ťa vyčerpávali. Výsledkom nie je len uprataný domov. Je to život, ktorý je znovu tvoj. Menej zahltenia, viac jasnosti, viac života.",
+    "intro": "Keď žena povie, že potrebuje zmenu, často sa okamžite pozerá na veľké rozhodnutia.\nPrácu. Vzťah. Bývanie. Nový projekt.\n\nJa sa rada najprv pozriem na to, kde jej dnes uniká priestor, čas a pozornosť.\n\nPreto pracujem so Štyrmi čistinkami.\nNie ako s návodom na dokonalý život.\nAko s miestom, kde sa dá začať pozerať presnejšie.",
     "items": [
       {
         "name": "Priestor",
@@ -70,25 +72,25 @@
     "items": [
       {
         "name": "Individuálne stretnutia",
-        "line": "Osobné sprevádzanie cez life koučing, jogu a terapeutickú či tvorivú prácu.",
+        "line": "Priestor pre situácie, v ktorých vieš, že niečo potrebuje zmenu, ale ešte nemáš jasno v tom, čo presne.\n\nCez otázky, reflexiu a zrkadlenie skúmame, čo je tvoje, čo nesieš zo zvyku alebo lojality a aký ďalší krok dáva zmysel práve tebe.",
         "link": "Zistiť viac",
         "href": "/journey/#offering-1"
       },
       {
         "name": "Masterclass Štyri čistinky",
-        "line": "Štvortýždňová sprevádzaná cesta priestorom, časom, vzťahmi a vnútorným životom. 89 €.",
+        "line": "Štvortýždňová sprevádzaná cesta priestorom, časom, vzťahmi a vnútorným životom.\n\nPriestor pre zmenu, v ktorej sa znovu nájdeš.",
         "link": "Spoznať masterclass",
         "href": "/masterclass/"
       },
       {
         "name": "Workshopy a skupiny",
-        "line": "Spoločné zážitky, ktoré spájajú pohyb, reflexiu, tvorivosť a rozhovor.",
+        "line": "Indický klasický tanec Bharatanatyam, Hatha Yoga, Terapia umením, Meditácie...\n\nSpoločné zážitky, ktoré spájajú pohyb, reflexiu, tvorivosť a rozhovor.",
         "link": "Zistiť viac",
         "href": "/journey/#offering-3"
       },
       {
-        "name": "Retreaty a púte",
-        "line": "Čas na zmenu, oddych a telesné uvedomenie, aj na sprevádzaných cestách v Umbrii, Laciu a Provensalsku.",
+        "name": "Retreaty\na púte",
+        "line": "Niekoľko dní mimo bežnej rutiny vytvára odstup od rolí, povinností a automatických reakcií.\n\nRetreat je priestor, kde môžeš rovnaké otázky skúmať pomalšie, cez prostredie, pohyb, reflexiu a spoločnú skúsenosť.",
         "link": "Pozrieť termíny",
         "href": "/pilgrimage/#walks"
       }
@@ -128,7 +130,7 @@
     "error": "Niečo sa pokazilo. Skús to znova alebo napíš na hello@elarepka.com",
     "privacy": "Tvoje údaje použijem len na to, aby som ti odpovedala.",
     "title": "Tvoj prvý krok môže byť *jeden rozhovor*",
-    "intro": "Napíš mi niečo o tom, kde sa práve nachádzaš. Ozvem sa do dvoch pracovných dní a dohodneme si bezplatný 20-minútový hovor.",
+    "intro": "Nemusíš mať jasno v tom, čo presne potrebuješ.\nNapíš mi, čo sa v tvojom živote alebo práci práve mení a pri čom sa potrebuješ zastaviť.\nOzvem sa ti a dohodneme si krátky úvodný rozhovor.\nPo ňom budeš vedieť, či je môj spôsob práce pre teba vhodný.",
     "interest": "Čo ťa zaujíma?",
     "interestOptions": [
       "Ešte neviem",
@@ -148,7 +150,7 @@
   "pageCta": {
     "eyebrow": "Porozprávajme sa",
     "title": "Tvoj prvý krok môže byť *jeden rozhovor*",
-    "button": "Urob prvý krok"
+    "button": "Začať rozhovor"
   },
   "journeyPage": {
     "meta": {
@@ -156,8 +158,9 @@
       "description": "Filozofia, ochrana pamiatok, rodové štúdiá, indický klasický tanec, védánta, kontemplatívna modlitba, púte a materstvo: príbeh Eleny Repka."
     },
     "eyebrow": "Môj príbeh",
-    "title": "Život cez *hranice*",
-    "intro": "Móda, ženské siete, kultúrna práca, tanec a retreaty: moja cesta bola široká. Tieto miesta ju formovali.",
+    "title": "O *mne*",
+    "intro": "Ahoj, som Elena.\n\nDlho som bola človek, ktorý koná, organizuje, preberá zodpovednosť a nájde riešenie.\nTáto schopnosť mi v živote otvorila veľa možností. Zároveň ma naučila, že nie všetko, čo dokážeme niesť, musíme niesť navždy.\n\nDnes pracujem so ženami, ktoré už veľa dokázali, ale nechcú ďalšiu kapitolu svojho života postaviť iba na ďalšom výkone.\nSpoločne skúmame, čo im stále patrí, čo už nie a aké rozhodnutie z toho môže vzniknúť.",
+    "headerCta": "Pozrieť sa na možnosti spolupráce",
     "closing": "Nie zbierka miest, ale jedna otázka: ako žiť *celistvý* život.",
     "places": [
       {
@@ -230,7 +233,7 @@
         },
         {
           "name": "Retreaty a púte",
-          "text": "Retreaty a sprevádzané cesty ponúkajú čas mimo každodennej rutiny, v Umbrii, Laciu a Provensalsku. Pri pomalej chôdzi krajinou vzniká priestor na oddych, premýšľanie a hlbšie počúvanie."
+          "text": "Niekoľko dní mimo bežnej rutiny vytvára odstup od rolí, povinností a automatických reakcií.\n\nRetreat je priestor, kde môžeš rovnaké otázky skúmať pomalšie, cez prostredie, pohyb, reflexiu a spoločnú skúsenosť."
         }
       ]
     },
@@ -280,7 +283,13 @@
         "Moja profesijná skúsenosť zahŕňa kurátorstvo a vzdelávanie v umení, arteterapiu, cestovný ruch a módu vysokej kvality. Kurátorovala som slovenskú módu, pôsobila v ženských podnikateľských sieťach a kultúrnych spolkoch, vo Viedni som založila a viedla folklórny súbor a organizovala retreaty a workshopy na Slovensku a v Taliansku.",
         "Naučila som sa tak vytvárať priestory krásy, dôvery, pohybu a reflexie. Dnes to prinášam do práce so ženami, ktoré sú pripravené vstúpiť do ďalšej kapitoly života s väčšou jasnosťou, vitalitou a prítomnosťou."
       ]
-    }
+    },
+    "sessions": {
+      "title": "Rezervuj si *stretnutie*",
+      "intro": "Vyber si čas, ktorý ti vyhovuje. Prvý rozhovor je zadarmo a trvá asi 20 minút.",
+      "placeholder": "Tu, priamo na tejto stránke, sa zobrazí Elenin rezervačný kalendár (Cal.com): návštevníčky si vyberú termín a pri platených stretnutiach rovno aj zaplatia."
+    },
+    "upcomingWorkshops": "Najbližšie workshopy"
   },
   "pilgrimagePage": {
     "meta": {
@@ -340,24 +349,7 @@
     "galleryTitle": "Spoleto",
     "walks": {
       "title": "Kráčajme *spolu*",
-      "intro": "Pozývam ženy, ktoré majú odvahu spomaliť, prehĺbiť ticho a dopriať si čas pre seba. Malá skupina. Päť dní. Spoločná cesta.",
-      "items": [
-        {
-          "region": "Umbria · Lazio",
-          "route": "Z Orvieta k jazeru Bolsena, na záver Kvetná nedeľa v Ríme",
-          "dates": "18. – 21. marca 2027"
-        },
-        {
-          "region": "Umbria",
-          "route": "La Via del Cuore, zo Spoleta do Assisi",
-          "dates": "15. – 19. apríla a 12. – 17. mája 2027"
-        },
-        {
-          "region": "Provensalsko",
-          "route": "Aix-en-Provence, Saint-Maximin-la-Sainte-Baume a údolie Verdon",
-          "dates": "16. – 20. júna 2027"
-        }
-      ]
+      "intro": "Pozývam ženy, ktoré majú odvahu spomaliť, prehĺbiť ticho a dopriať si čas pre seba. Malá skupina. Päť dní. Spoločná cesta."
     },
     "cta": "Opýtaj sa na ďalšiu púť"
   },
@@ -404,13 +396,17 @@
       "description": "Štvortýždňová sprevádzaná masterclass pre ženy v strednom veku: urob miesto vo svojom priestore, čase, vzťahoch a vnútornom živote. 89 €."
     },
     "eyebrow": "Masterclass · 4 týždne · 89 €",
-    "title": "Štyri čistinky pre viac *priestoru* v tvojom živote",
-    "intro": "Sprevádzaná masterclass pre ženy v strednom veku, ktoré niesli veľa rolí a starali sa o mnohých ľudí a teraz sú pripravené na viac priestoru, jasnosti a vitality vo vlastnom živote.",
+    "title": "Uvoľniť. Obnoviť. Podporiť. *Rozkvitnúť*.",
+    "intro": "Priestor pre zmenu, v ktorej sa znovu nájdeš.",
     "why": {
       "title": "Prečo *teraz*",
       "paragraphs": [
-        "Okolo päťdesiatky vieš, že život je viac než pracovná pozícia, rodinný stav či zoznam úspechov. Možno si bola ženou, ktorá chcela niekam patriť, ktorá sa snažila robiť všetko správne, ktorá sa starala o druhých, ktorá sa hnala za úspechom.",
-        "Teraz prichádzajú tichšie otázky. Čo je naozaj moje? Čo chce cezo mňa teraz ožiť? Táto masterclass nie je o tom stať sa inou ženou ani minimalistkou. Je o návrate k životu, ktorý podporuje to, kým si dnes."
+        "Nie všetko, čo má miesto v tvojom živote dnes, ho musí mať aj zajtra.",
+        "Štyri čistiny sú spôsob, ako sa pozrieť na priestor, čas, vzťahy a vnútorný život a všimnúť si, kde automaticky míňaš pozornosť, preberáš zodpovednosť alebo pokračuješ zo zvyku.",
+        "Nie preto, aby si všetko zmenila.\nAby si vedela presnejšie vybrať, čo má pokračovať.",
+        "4 čistinky sú štyri kroky k životu, v ktorom sa cítiš viac sama sebou.",
+        "Pomôžu ti uvoľniť to, čo ťa brzdí, obnoviť energiu, dopriať si starostlivosť a vytvoriť návyky, ktoré ti robia dobre.",
+        "Nie preto, aby si toho zvládla ešte viac. Ale aby si mohla žiť lepšie – v súlade so svojím telom, potrebami a tým, na čom ti skutočne záleží."
       ]
     },
     "how": {
@@ -422,29 +418,48 @@
     },
     "clearings": {
       "title": "Štyri *čistinky*",
-      "prompts": [
-        [
-          "Čo v mojom priestore podporuje ženu, ktorou sa stávam?",
-          "Čo si nechávam zo zvyku, z pocitu viny alebo zo starej identity?"
-        ],
-        [
-          "Čo mi berie čas bez toho, aby to živilo môj život?",
-          "Ktoré záväzky patria staršej verzii mňa?"
-        ],
-        [
-          "Ktoré vzťahy sú vzájomné a živé?",
-          "Kto som, keď už nemusím byť všetkým pre všetkých?"
-        ],
-        [
-          "Čo je pre mňa teraz dôležité?",
-          "Čo som príliš dlho odkladala?"
-        ]
+      "items": [
+        {
+          "prompts": [
+            "Čo v mojom prostredí mi stále berie pokoj?",
+            "Aká atmosféra je okolo mňa, keď sa neviem rozhodnúť?",
+            "Čo si nechávam zo zvyku, z pocitu viny alebo zo starej identity?"
+          ]
+        },
+        {
+          "prompts": [
+            "Čo mi berie čas bez toho, aby to živilo môj život?",
+            "Ktoré záväzky patria staršej verzii mňa?",
+            "Aký rytmus by mi pomohol myslieť pokojnejšie?"
+          ]
+        },
+        {
+          "prompts": [
+            "Ktoré vzťahy sú vzájomné a živé?",
+            "Kto som, keď už nemusím byť všetkým pre všetkých?",
+            "Kde pomáham — a kde už zachraňujem?",
+            "Kde som si pomýlila láskavosť s povinnosťou?"
+          ]
+        },
+        {
+          "question": "Ktoré rozhodnutia sú naozaj moje?",
+          "text": "Hodnoty, potreby, túžby a presvedčenia, podľa ktorých sa rozhoduješ. Aj tie, ktoré si možno prevzala od rodiny, práce alebo svojho okolia."
+        }
       ]
     },
     "receive": {
       "title": "Čo *dostaneš*",
       "items": [
-        "Štyri týždne sprevádzania štyrmi čistinkami",
+        {
+          "text": "Počas štyroch týždňov sa naučíš praktiky, pomocou ktorých si vytvoríš vlastný rytmus, vďaka tomu:",
+          "items": [
+            "prečistíš svoje bezprostredné okolie tak, aby ťa každodenný priestor nezahlcoval, ale podporoval tvoj focus;",
+            "znížiš mentálny hluk — naučíš sa dokončovať otvorené drobnosti, spomaliť tempo a rozlišovať medzi tým, za čo nesieš zodpovednosť ty a čo už nie je v tvojich rukách;",
+            "získaš späť čas a pozornosť tým, že odlíšiš skutočné priority od starých návykov a cudzích očakávaní;",
+            "posilníš vlastnú oporu — budeš sa rozhodovať pokojnejšie, s menšou potrebou potvrdenia zvonka;",
+            "odídeš s konkrétnym plánom ďalších krokov, ktorý je postavený na realite tvojho dňa, nie na nereálnych sľuboch."
+          ]
+        },
         "Ájurvédsky protokol, ktorý podporuje celý proces",
         "Otázky na reflexiu a praktické cvičenia na každý týždeň",
         "Priestor pracovať vlastným tempom"
@@ -456,9 +471,94 @@
       "89 €"
     ],
     "cta": {
-      "title": "Jedna zásuvka. Jedna hodina. Jedna hranica. Jedna *pravda*.",
-      "note": "Odtiaľ sa môže začať meniť celý život.",
+      "essay": [
+        "Navonok ti nič nechýba.\nPráca funguje.\nRodina funguje.\nPovinnosti zvládaš.\nĽudia sa na teba môžu spoľahnúť.",
+        "A práve preto si niekedy tak ťažko priznáš, že ty sama už takto fungovať nechceš.",
+        "Nie preto, že si nevďačná.\nMožno si len príliš dlho niesla život, ktorý sa postupne skladal z rozhodnutí, očakávaní, potrieb druhých a viet typu musím, mala by som, ešte toto zvládnem.",
+        "A potom príde zvláštny moment.\nVšetko je na svojom mieste, ale ty sa vo vlastnom živote necítiš celkom na svojom mieste.",
+        "Vtedy by som sa neponáhľala hľadať odpoveď na otázku:\nČo mám urobiť?",
+        "Začala by som jednoduchšie.\n*Čo z toho, čo dnes nesiem, je ešte naozaj moje?*",
+        "Nie každá zmena potrebuje revolúciu.\nNiekedy potrebuje presné pomenovanie."
+      ],
       "button": "Pridaj sa za 89 €"
+    },
+    "checkout": {
+      "title": "Masterclass Štyri čistinky",
+      "close": "Zavrieť"
     }
+  },
+  "booking": {
+    "meta": {
+      "title": "Rezervuj si miesto · Aurea",
+      "description": "Rezervuj si miesto na ženskom retreate a púti s Elenou Repkovou."
+    },
+    "eyebrow": "Rezervuj si miesto",
+    "back": "Všetky retreaty",
+    "price": "Cena",
+    "deposit": "Záloha",
+    "placesLeft": "Voľné miesta: {n}",
+    "onePlaceLeft": "Posledné voľné miesto",
+    "full": "Obsadené",
+    "book": "Rezervovať miesto",
+    "apply": "Prihlásiť sa",
+    "waitlist": "Zapísať sa na čakaciu listinu",
+    "applyIntro": "Pri tomto retreate sa s tebou chcem najprv porozprávať. Pošli mi prihlášku a ozvem sa ti, aby sme si dohodli krátky rozhovor. Platíš, až keď sa obe rozhodneme, že je to pre teba to pravé.",
+    "waitlistIntro": "Tento retreat je obsadený. Zanechaj mi kontakt a napíšem ti, ak sa uvoľní miesto.",
+    "choicesTitle": "Tvoj výber",
+    "extra": "+{amount}",
+    "detailsTitle": "Tvoje údaje",
+    "name": "Meno",
+    "email": "E-mail",
+    "phone": "Telefón",
+    "notes": "Stravovanie, zdravie alebo čokoľvek, čo by som mala vedieť",
+    "paymentTitle": "Platba",
+    "payDeposit": "Teraz zaplatiť zálohu {deposit}, zvyšných {rest} 30 dní pred retreatom",
+    "payFull": "Teraz zaplatiť celú sumu {total}",
+    "total": "Spolu",
+    "dueNow": "Na zaplatenie teraz",
+    "termsTitle": "Rezervačné podmienky",
+    "acceptTerms": "Prečítala som si rezervačné podmienky a súhlasím s nimi.",
+    "privacy": "Ako sa použijú tvoje údaje",
+    "continue": "Pokračovať na platbu",
+    "sendApplication": "Poslať prihlášku",
+    "sendWaitlist": "Zapísať ma na čakaciu listinu",
+    "sending": "Moment…",
+    "error": "Niečo sa pokazilo. Skús to znova alebo napíš na hello@elarepka.com",
+    "fullError": "Ľutujem, tento retreat sa práve obsadil.",
+    "changeDetails": "Zmeniť údaje",
+    "demoTitle": "Platba (ukážka)",
+    "demoNote": "V ostrej verzii sa tu, priamo na tejto stránke, zobrazí zabezpečený platobný formulár Stripe. V tejto ukážke sa nič nestrhne.",
+    "demoPay": "Zaplatiť {amount} (ukážka)",
+    "thanks": {
+      "meta": {
+        "title": "Ďakujem · Aurea",
+        "description": "Tvoja rezervácia v Aurea."
+      },
+      "eyebrow": "Ďakujem",
+      "paid": {
+        "title": "Tvoje miesto je *rezervované*",
+        "text": "Čoskoro ti príde potvrdenie o platbe e-mailom. Osobne ti napíšem všetko, čo potrebuješ vedieť pred cestou."
+      },
+      "applied": {
+        "title": "Ďakujem za tvoju *prihlášku*",
+        "text": "V priebehu niekoľkých dní sa ti ozvem a dohodneme si krátky rozhovor."
+      },
+      "waitlist": {
+        "title": "Si na *čakacej listine*",
+        "text": "Napíšem ti hneď, ako sa uvoľní miesto."
+      },
+      "back": "Späť na retreaty",
+      "masterclass": {
+        "title": "Vitaj v *Štyroch čistinkách*",
+        "text": "Tvoja platba prišla a čoskoro ti príde potvrdenie e-mailom. Osobne ti napíšem všetko, čo potrebuješ na prvý týždeň."
+      },
+      "backMasterclass": "Späť na masterclass"
+    },
+    "kinds": {
+      "retreat": "Retreat",
+      "workshop": "Workshop"
+    },
+    "example": "Ukážka",
+    "backWorkshops": "Všetky workshopy"
   }
 }

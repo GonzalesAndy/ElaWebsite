@@ -543,5 +543,549 @@
       "w": 1318,
       "h": 723
     }
+  },
+  {
+    "id": "0cbab35a",
+    "createdAt": "2026-11-23T11:45:13.296Z",
+    "status": "open",
+    "text": "Individuálna práca a retreaty pre ženy v období životnej zmeny",
+    "locale": "sk",
+    "page": "/",
+    "url": "https://elarepka.com/sk/",
+    "selector": "#top > div > div:nth-of-type(2) > p",
+    "tag": "p",
+    "snippet": "KOUČING A PÚTE PRE ŽENY",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "32734e91",
+    "createdAt": "2026-11-23T11:45:27.182Z",
+    "status": "open",
+    "text": "Čo z toho, čo dnes nesieš, je ešte naozaj tvoje?",
+    "locale": "sk",
+    "page": "/",
+    "url": "https://elarepka.com/sk/",
+    "selector": "#hero-title",
+    "tag": "h1",
+    "snippet": "Púť k vnútornej jasnosti v uponáhľanom svete",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "bda4c546",
+    "createdAt": "2026-11-23T11:48:51.604Z",
+    "status": "open",
+    "text": "Please remove the olive branch",
+    "locale": "sk",
+    "page": "/journey/",
+    "url": "https://elarepka.com/sk/journey/",
+    "selector": "#main > section:nth-of-type(1) > div > div:nth-of-type(2) > div > span:nth-of-type(2)",
+    "tag": "span",
+    "snippet": "",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "7b40aaea",
+    "createdAt": "2026-11-23T11:50:22.480Z",
+    "status": "open",
+    "text": "This remove and just write O mne",
+    "locale": "sk",
+    "page": "/journey/",
+    "url": "https://elarepka.com/sk/journey/",
+    "selector": "#page-title",
+    "tag": "h1",
+    "snippet": "Život cez hranice",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "d648444a",
+    "createdAt": "2026-11-23T11:50:36.219Z",
+    "status": "open",
+    "text": "Ahoj, som Elena.\nDlho som bola človek, ktorý koná, organizuje, preberá zodpovednosť a nájde riešenie.\nTáto schopnosť mi v živote otvorila veľa možností. Zároveň ma naučila, že nie všetko, čo dokážeme niesť, musíme niesť navždy.\nDnes pracujem so ženami, ktoré už veľa dokázali, ale nechcú ďalšiu kapitolu svojho života postaviť iba na ďalšom výkone.\nSpoločne skúmame, čo im stále patrí, čo už nie a aké rozhodnutie z toho môže vzniknúť.",
+    "locale": "sk",
+    "page": "/journey/",
+    "url": "https://elarepka.com/sk/journey/",
+    "selector": "#main > section:nth-of-type(1) > div > div:nth-of-type(1) > p:nth-of-type(2)",
+    "tag": "p",
+    "snippet": "Móda, ženské siete, kultúrna práca, tanec a retreaty: moja cesta bola široká. Tieto miesta ju formovali.",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "c09f4673",
+    "createdAt": "2026-11-23T11:53:34.961Z",
+    "status": "resolved",
+    "text": "Replace with this: Môžeme hovoriť o tom, že chceme zmenu.\nViac času.\nInú prácu.\nLepšie hranice.\nViac priestoru pre seba.\nOtázka však je, či má táto zmena v našom súčasnom živote vôbec kam vstúpiť.\nEkológia jasnosti je môj spôsob, ako sa pozerať na priestor, čas, vzťahy, roly a vnútorné rozhodnutia ako na jeden celok.\nNie s cieľom všetko odstrániť.\nS cieľom uvidieť, čo podporuje život, ktorý chceš žiť, a čo mu už zaberá miesto.",
+    "locale": "sk",
+    "page": "/",
+    "url": "https://elarepka.com/sk/#about",
+    "selector": "#about > div > div:nth-of-type(2) > div",
+    "tag": "div",
+    "snippet": "Vytváram priestor pre to, na čom naozaj záleží. Jemná, no hlboká premena tvojho života, ktorá začína tvojím domovom, tvojím časom a tvojimi vzťahmi. Spoločne odstránime, čo ti už neslúži, zjednodušíme, čo ťa zahlcuje, a urobíme miesto pre to, čo ti prináša pokoj, zmysel a radosť. Pretože keď sa tvoj",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "286283cf",
+    "createdAt": "2026-11-23T11:57:30.709Z",
+    "status": "open",
+    "text": "This can be removed",
+    "locale": "sk",
+    "page": "/",
+    "url": "https://elarepka.com/sk/#about",
+    "selector": "#about > div > div:nth-of-type(2) > p:nth-of-type(2)",
+    "tag": "p",
+    "snippet": "Úplné nové nastavenie tvojho vnútorného aj vonkajšieho prostredia, cez upratanie tvojho priestoru, času a vzťahov.",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "255ab618",
+    "createdAt": "2026-11-23T11:58:23.398Z",
+    "status": "open",
+    "text": "Nie všetko, čo má miesto v tvojom živote dnes, ho musí mať aj zajtra.\nŠtyri čistiny sú spôsob, ako sa pozrieť na priestor, čas, vzťahy a vnútorný život a všimnúť si, kde automaticky míňaš pozornosť, preberáš zodpovednosť alebo pokračuješ zo zvyku.\nNie preto, aby si všetko zmenila.\nAby si vedela presnejšie vybrať, čo má pokračovať.",
+    "locale": "sk",
+    "page": "/masterclass/",
+    "url": "https://elarepka.com/sk/masterclass/",
+    "selector": "#main > section:nth-of-type(2) > div > div > p:nth-of-type(1)",
+    "tag": "p",
+    "snippet": "Okolo päťdesiatky vieš, že život je viac než pracovná pozícia, rodinný stav či zoznam úspechov. Možno si bola ženou, ktorá chcela niekam patriť, ktorá sa snažila robiť všetko správne, ktorá sa starala o druhých, ktorá sa hnala za úspechom.",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "e51b5bb7",
+    "createdAt": "2026-11-23T12:00:06.763Z",
+    "status": "open",
+    "text": "4. Vnútorný život\nKtoré rozhodnutia sú naozaj moje?\nHodnoty, potreby, túžby a presvedčenia, podľa ktorých sa rozhoduješ. Aj tie, ktoré si možno prevzala od rodiny, práce alebo svojho okolia.",
+    "locale": "sk",
+    "page": "/masterclass/",
+    "url": "https://elarepka.com/sk/masterclass/",
+    "selector": "#main > section:nth-of-type(4) > div > ul > li:nth-of-type(4)",
+    "tag": "li",
+    "snippet": "4. Vnútorný život Čomu som oddaná? Čo je pre mňa teraz dôležité? Čo som príliš dlho odkladala?",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "f961c4c3",
+    "createdAt": "2026-11-23T12:07:55.976Z",
+    "status": "open",
+    "text": "Uvoľniť. Obnoviť. Vyživiť. Rozkvitnúť.\n\nPriestor pre zmenu, v ktorej sa znovu nájdeš.",
+    "locale": "sk",
+    "page": "/masterclass/",
+    "url": "https://elarepka.com/sk/masterclass/",
+    "selector": "#main > section:nth-of-type(1) > div > div > p:nth-of-type(2)",
+    "tag": "p",
+    "snippet": "Sprevádzaná masterclass pre ženy v strednom veku, ktoré niesli veľa rolí a starali sa o mnohých ľudí a teraz sú pripravené na viac priestoru, jasnosti a vitality vo vlastnom živote.",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "983cfe67",
+    "createdAt": "2026-11-23T12:09:56.679Z",
+    "status": "open",
+    "text": "4 čistinky sú štyri kroky k životu, v ktorom sa cítiš viac sama sebou.\n\nPomôžu ti uvoľniť to, čo ťa brzdí, obnoviť energiu, dopriať si starostlivosť a vytvoriť návyky, ktoré ti robia dobre.\n\nNie preto, aby si toho zvládla ešte viac. Ale aby si mohla žiť lepšie – v súlade so svojím telom, potrebami a tým, na čom ti skutočne záleží.",
+    "locale": "sk",
+    "page": "/masterclass/",
+    "url": "https://elarepka.com/sk/masterclass/",
+    "selector": "#main > section:nth-of-type(2) > div > div > p:nth-of-type(2)",
+    "tag": "p",
+    "snippet": "Teraz prichádzajú tichšie otázky. Čo je naozaj moje? Čo chce cezo mňa teraz ožiť? Táto masterclass nie je o tom stať sa inou ženou ani minimalistkou. Je o návrate k životu, ktorý podporuje to, kým si dnes.",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "5a97802b",
+    "createdAt": "2026-11-23T12:14:28.693Z",
+    "status": "open",
+    "text": "Please add: Počas štyroch týždňov si vytvoríš vlastný rytmus, vďaka ktorému:\n* prečistíš svoje bezprostredné okolie tak, aby ťa každodenný priestor nezahlcoval, ale podporoval tvoje sústredenie;\n* znížiš mentálny hluk — naučíš sa dokončovať otvorené drobnosti, spomaliť tempo a rozlišovať medzi tým, za čo nesieš zodpovednosť ty a čo už nie je v tvojich rukách;\n* získaš späť čas a pozornosť tým, že odlíšiš skutočné priority od starých návykov a cudzích očakávaní;\n* posilníš vlastnú oporu — budeš sa rozhodovať pokojnejšie, s menšou potrebou potvrdenia zvonka;\n* odídeš s konkrétnym plánom ďalších krokov, ktorý je postavený na realite tvojho dňa, nie na nereálnych sľuboch.",
+    "locale": "sk",
+    "page": "/masterclass/",
+    "url": "https://elarepka.com/sk/masterclass/",
+    "selector": "#main > section:nth-of-type(3) > div > div > p:nth-of-type(1)",
+    "tag": "p",
+    "snippet": "Každý týždeň sa láskavo a presne pozrieme na jednu oblasť tvojho života. Nič sa neuponáhľa a nič z tvojej minulosti nemusíš vyhodiť. Všímaš si, čo podporuje tvoju ďalšiu kapitolu, čo ti berie energiu a čo už k tebe nepatrí.",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "af70cf32",
+    "createdAt": "2026-11-23T12:16:46.545Z",
+    "status": "open",
+    "text": "* Čo v mojom prostredí mi stále berie pokoj?\n* Aká atmosféra je okolo mňa, keď sa neviem rozhodnúť?",
+    "locale": "sk",
+    "page": "/masterclass/",
+    "url": "https://elarepka.com/sk/masterclass/",
+    "selector": "#main > section:nth-of-type(4) > div > ul > li:nth-of-type(1) > ul > li:nth-of-type(1)",
+    "tag": "li",
+    "snippet": "Čo v mojom priestore podporuje ženu, ktorou sa stávam?",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "6ca040cf",
+    "createdAt": "2026-11-23T12:18:09.440Z",
+    "status": "open",
+    "text": "Add * Aký rytmus by mi pomohol myslieť pokojnejšie?",
+    "locale": "sk",
+    "page": "/masterclass/",
+    "url": "https://elarepka.com/sk/masterclass/",
+    "selector": "#main > section:nth-of-type(4) > div > ul > li:nth-of-type(2) > ul > li:nth-of-type(2)",
+    "tag": "li",
+    "snippet": "Ktoré záväzky patria staršej verzii mňa?",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "034f98b4",
+    "createdAt": "2026-11-23T12:19:48.841Z",
+    "status": "open",
+    "text": "Add * Kde pomáham — a kde už zachraňujem?\n* Kde som si pomýlila láskavosť s povinnosťou?",
+    "locale": "sk",
+    "page": "/masterclass/",
+    "url": "https://elarepka.com/sk/masterclass/",
+    "selector": "#main > section:nth-of-type(4) > div > ul > li:nth-of-type(3) > ul > li:nth-of-type(2)",
+    "tag": "li",
+    "snippet": "Kto som, keď už nemusím byť všetkým pre všetkých?",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "0022c6d3",
+    "createdAt": "2026-11-23T12:22:39.921Z",
+    "status": "open",
+    "text": "This write as a tagline: Uvoľniť. Obnoviť. Podporiť. Rozkvitnúť.",
+    "locale": "sk",
+    "page": "/masterclass/",
+    "url": "https://elarepka.com/sk/masterclass/",
+    "selector": "#page-title",
+    "tag": "h1",
+    "snippet": "Štyri čistinky pre viac priestoru v tvojom živote",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "42a21c8f",
+    "createdAt": "2026-11-23T12:28:16.409Z",
+    "status": "open",
+    "text": "Počas štyroch týždňov sa naučíš praktiky, pomocou ktorych si vytvoríš vlastný rytmus, vďaka tomu:\n* prečistíš svoje bezprostredné okolie tak, aby ťa každodenný priestor nezahlcoval, ale podporoval tvoj focus;\n* znížiš mentálny hluk — naučíš sa dokončovať otvorené drobnosti, spomaliť tempo a rozlišovať medzi tým, za čo nesieš zodpovednosť ty a čo už nie je v tvojich rukách;\n* získaš späť čas a pozornosť tým, že odlíšiš skutočné priority od starých návykov a cudzích očakávaní;\n* posilníš vlastnú oporu — budeš sa rozhodovať pokojnejšie, s menšou potrebou potvrdenia zvonka;\n* odídeš s konkrétnym plánom ďalších krokov, ktorý je postavený na realite tvojho dňa, nie na nereálnych sľuboch.",
+    "locale": "sk",
+    "page": "/masterclass/",
+    "url": "https://elarepka.com/sk/masterclass/",
+    "selector": "#main > section:nth-of-type(5) > div > ul > li:nth-of-type(1)",
+    "tag": "li",
+    "snippet": "Štyri týždne sprevádzania štyrmi čistinkami",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "1af87090",
+    "createdAt": "2026-11-23T12:29:49.394Z",
+    "status": "open",
+    "text": "Here I would give a personal essej...\nNavonok ti nič nechýba.\nPráca funguje.\nRodina funguje.\nPovinnosti zvládaš.\nĽudia sa na teba môžu spoľahnúť.\nA práve preto si niekedy tak ťažko priznáš, že ty sama už takto fungovať nechceš.\nNie preto, že si nevďačná.\nMožno si len príliš dlho niesla život, ktorý sa postupne skladal z rozhodnutí, očakávaní, potrieb druhých a viet typu musím, mala by som, ešte toto zvládnem.\nA potom príde zvláštny moment.\nVšetko je na svojom mieste, ale ty sa vo vlastnom živote necítiš celkom na svojom mieste.\nVtedy by som sa neponáhľala hľadať odpoveď na otázku:\nČo mám urobiť?\nZačala by som jednoduchšie.\nČo z toho, čo dnes nesiem, je ešte naozaj moje?\nNie každá zmena potrebuje revolúciu.\nNiekedy potrebuje presné pomenovanie.",
+    "locale": "sk",
+    "page": "/masterclass/",
+    "url": "https://elarepka.com/sk/masterclass/",
+    "selector": "#page-cta-title",
+    "tag": "h2",
+    "snippet": "Jedna zásuvka. Jedna hodina. Jedna hranica. Jedna pravda.",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "e75baf64",
+    "createdAt": "2026-11-23T12:30:01.497Z",
+    "status": "open",
+    "text": "This remove",
+    "locale": "sk",
+    "page": "/masterclass/",
+    "url": "https://elarepka.com/sk/masterclass/",
+    "selector": "#main > section:nth-of-type(6) > div > p:nth-of-type(2)",
+    "tag": "p",
+    "snippet": "Odtiaľ sa môže začať meniť celý život.",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "48a5453a",
+    "createdAt": "2026-11-23T12:31:39.669Z",
+    "status": "open",
+    "text": "Priestor pre situácie, v ktorých vieš, že niečo potrebuje zmenu, ale ešte nemáš jasno v tom, čo presne.\nCez otázky, reflexiu a zrkadlenie skúmame, čo je tvoje, čo nesieš zo zvyku alebo lojality a aký ďalší krok dáva zmysel práve tebe.",
+    "locale": "sk",
+    "page": "/",
+    "url": "https://elarepka.com/sk/#about",
+    "selector": "#offers > div > ul > li:nth-of-type(1) > p",
+    "tag": "p",
+    "snippet": "Osobné sprevádzanie cez life koučing, jogu a terapeutickú či tvorivú prácu.",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "1524dca1",
+    "createdAt": "2026-11-23T12:32:08.566Z",
+    "status": "open",
+    "text": "Niekoľko dní mimo bežnej rutiny vytvára odstup od rolí, povinností a automatických reakcií.\nRetreat je priestor, kde môžeš rovnaké otázky skúmať pomalšie, cez prostredie, pohyb, reflexiu a spoločnú skúsenosť.",
+    "locale": "sk",
+    "page": "/",
+    "url": "https://elarepka.com/sk/#about",
+    "selector": "#offers > div > ul > li:nth-of-type(4) > p",
+    "tag": "p",
+    "snippet": "Čas na zmenu, oddych a telesné uvedomenie, aj na sprevádzaných cestách v Umbrii, Laciu a Provensalsku.",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "e06ecfea",
+    "createdAt": "2026-11-23T12:41:08.365Z",
+    "status": "open",
+    "text": "Rephrase:\nIndicky klasicky tanec Bharatanatyam, Hatha Yoga, Terapia umenim, Meditacie...\nSpoločné zážitky, ktoré spájajú pohyb, reflexiu, tvorivosť a rozhovor.",
+    "locale": "sk",
+    "page": "/",
+    "url": "https://elarepka.com/sk/#about",
+    "selector": "#offers > div > ul > li:nth-of-type(3) > p",
+    "tag": "p",
+    "snippet": "Spoločné zážitky, ktoré spájajú pohyb, reflexiu, tvorivosť a rozhovor.",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "3497337f",
+    "createdAt": "2026-11-23T12:43:12.716Z",
+    "status": "open",
+    "text": "Keď žena povie, že potrebuje zmenu, často sa okamžite pozerá na veľké rozhodnutia.\nPrácu. Vzťah. Bývanie. Nový projekt.\nJa sa rada najprv pozriem na to, kde jej dnes uniká priestor, čas a pozornosť.\nPreto pracujem so Štyrmi čistinkami.\nNie ako s návodom na dokonalý život.\nAko s miestom, kde sa dá začať pozerať presnejšie.",
+    "locale": "sk",
+    "page": "/",
+    "url": "https://elarepka.com/sk/#about",
+    "selector": "#the-way > div > div:nth-of-type(1) > p:nth-of-type(2)",
+    "tag": "p",
+    "snippet": "Predstav si domov, ktorý ťa podporuje namiesto toho, aby ťa zahlcoval, rutiny, ktoré ti dávajú štruktúru bez toho, aby ti brali slobodu, a vzťahy, ktoré ťa vyživujú namiesto toho, aby ťa vyčerpávali. Výsledkom nie je len uprataný domov. Je to život, ktorý je znovu tvoj. Menej zahltenia, viac jasnost",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "98589594",
+    "createdAt": "2026-11-23T13:00:31.146Z",
+    "status": "open",
+    "text": "Môžeme hovoriť o tom, že chceme zmenu.\nViac času. Inú prácu. Lepšie hranice. Viac priestoru pre seba.\nOtázka však je, či má táto zmena v našom súčasnom živote vôbec kam vstúpiť.\nEkológia jasnosti je môj spôsob, ako sa pozerať na priestor, čas, vzťahy, roly a vnútorné rozhodnutia ako na jeden celok.\nNie s cieľom všetko odstrániť.\nS cieľom uvidieť, čo podporuje život, ktorý chceš žiť, a čo mu už zaberá miesto.\nEkológia jasnosti tvorí filozofický rámec. Hovorí o tom, že jasnosť nevzniká tým, že sa snažíme ešte viac kontrolovať svet okolo seba. Vzniká vtedy, keď začneme vytvárať poriadok vnútri — v priestore, čase, mysli a vzťahoch.",
+    "locale": "sk",
+    "page": "/",
+    "url": "https://elarepka.com/sk/#about",
+    "selector": "#about > div > div:nth-of-type(2) > div",
+    "tag": "div",
+    "snippet": "Vytváram priestor pre to, na čom naozaj záleží. Jemná, no hlboká premena tvojho života, ktorá začína tvojím domovom, tvojím časom a tvojimi vzťahmi. Spoločne odstránime, čo ti už neslúži, zjednodušíme, čo ťa zahlcuje, a urobíme miesto pre to, čo ti prináša pokoj, zmysel a radosť. Pretože keď sa tvoj",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "528de01f",
+    "createdAt": "2026-11-23T13:41:31.214Z",
+    "status": "open",
+    "text": "Niekoľko dní mimo bežnej rutiny vytvára odstup od rolí, povinností a automatických reakcií.\nRetreat je priestor, kde môžeš rovnaké otázky skúmať pomalšie, cez prostredie, pohyb, reflexiu a spoločnú skúsenosť.",
+    "locale": "sk",
+    "page": "/journey/",
+    "url": "https://elarepka.com/sk/journey/",
+    "selector": "#offering-4 > p",
+    "tag": "p",
+    "snippet": "Retreaty a sprevádzané cesty ponúkajú čas mimo každodennej rutiny, v Umbrii, Laciu a Provensalsku. Pri pomalej chôdzi krajinou vzniká priestor na oddych, premýšľanie a hlbšie počúvanie.",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "92c27ae0",
+    "createdAt": "2026-11-23T13:43:35.150Z",
+    "status": "open",
+    "text": "Pozrieť sa na možnosti spolupráce",
+    "locale": "sk",
+    "page": "/journey/",
+    "url": "https://elarepka.com/sk/journey/",
+    "selector": "body > header > div:nth-of-type(2) > a",
+    "tag": "a",
+    "snippet": "Urob prvý krok +",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "237c5c91",
+    "createdAt": "2026-11-23T13:44:46.847Z",
+    "status": "open",
+    "text": "Nemusíš mať jasno v tom, čo presne potrebuješ.\nNapíš mi, čo sa v tvojom živote alebo práci práve mení a pri čom sa potrebuješ zastaviť.\nOzvem sa ti a dohodneme si krátky úvodný rozhovor.\nPo ňom budeš vedieť, či je môj spôsob práce pre teba vhodný.",
+    "locale": "sk",
+    "page": "/",
+    "url": "https://elarepka.com/sk/#contact",
+    "selector": "#contact > div > div > p:nth-of-type(2)",
+    "tag": "p",
+    "snippet": "Napíš mi niečo o tom, kde sa práve nachádzaš. Ozvem sa do dvoch pracovných dní a dohodneme si bezplatný 20-minútový hovor.",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "e77d75a1",
+    "createdAt": "2026-11-23T15:51:33.036Z",
+    "status": "open",
+    "text": "Začať rozhovor",
+    "locale": "sk",
+    "page": "/",
+    "url": "https://elarepka.com/sk/#contact",
+    "selector": "#top > div > div:nth-of-type(2) > div > a",
+    "tag": "a",
+    "snippet": "Urob prvý krok",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "14a84a4f",
+    "createdAt": "2026-11-23T15:51:44.671Z",
+    "status": "open",
+    "text": "Začať rozhovor",
+    "locale": "sk",
+    "page": "/",
+    "url": "https://elarepka.com/sk/#contact",
+    "selector": "body > header > div:nth-of-type(2) > a",
+    "tag": "a",
+    "snippet": "Urob prvý krok +",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "d120dd17",
+    "createdAt": "2026-11-23T15:56:05.677Z",
+    "status": "open",
+    "text": "Pracujem so ženami, ktoré už veľa dokázali a teraz chcú vedome rozhodnúť, čomu budú ďalej dávať svoj čas, energiu a pozornosť.",
+    "locale": "sk",
+    "page": "/",
+    "url": "https://elarepka.com/sk/#contact",
+    "selector": "#about > div > div:nth-of-type(2) > p:nth-of-type(2)",
+    "tag": "p",
+    "snippet": "Úplné nové nastavenie tvojho vnútorného aj vonkajšieho prostredia, cez upratanie tvojho priestoru, času a vzťahov.",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "d64935d0",
+    "createdAt": "2026-11-23T16:47:39.335Z",
+    "status": "open",
+    "text": "V marci 2027 ťa pozývam do čarovného Orvieta, do srdca talianskej Umbrie.\n\nČaká nás ženský retreat pokoja a radosti.\n\nA to všetko v čase, keď Orvieto oslavuje svojho patróna – svätého Jozefa. Ulice naplní hudba, tradície, vône a autentická talianska atmosféra.",
+    "locale": "sk",
+    "page": "/pilgrimage/",
+    "url": "https://elarepka.com/sk/pilgrimage/",
+    "selector": "#walks > div > ul > li:nth-of-type(1) > div > p:nth-of-type(1)",
+    "tag": "p",
+    "snippet": "Z Orvieta k jazeru Bolsena, na záver Kvetná nedeľa v Ríme",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "6f99f531",
+    "createdAt": "2026-11-23T16:48:02.160Z",
+    "status": "open",
+    "text": "Orvieto - Umbria",
+    "locale": "sk",
+    "page": "/pilgrimage/",
+    "url": "https://elarepka.com/sk/pilgrimage/",
+    "selector": "#walks > div > ul > li:nth-of-type(1) > h3",
+    "tag": "h3",
+    "snippet": "Umbria · Lazio",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "e49d3072",
+    "createdAt": "2026-11-23T16:48:25.335Z",
+    "status": "open",
+    "text": "Spoleto - Umbria",
+    "locale": "sk",
+    "page": "/pilgrimage/",
+    "url": "https://elarepka.com/sk/pilgrimage/",
+    "selector": "#walks > div > ul > li:nth-of-type(2) > h3",
+    "tag": "h3",
+    "snippet": "Umbria",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
+  },
+  {
+    "id": "3cd7fd8f",
+    "createdAt": "2026-11-23T16:59:16.808Z",
+    "status": "open",
+    "text": "Remove the price please",
+    "locale": "sk",
+    "page": "/",
+    "url": "https://elarepka.com/sk/#offers",
+    "selector": "#offers > div > ul > li:nth-of-type(2) > p",
+    "tag": "p",
+    "snippet": "Štvortýždňová sprevádzaná cesta priestorom, časom, vzťahmi a vnútorným životom. 89 €.",
+    "viewport": {
+      "w": 1470,
+      "h": 835
+    }
   }
 ]

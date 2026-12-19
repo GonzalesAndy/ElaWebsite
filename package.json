@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "comments": "node scripts/pull-comments.mjs",
-    "deploy": "next build && npx wrangler deploy && npx wrangler deploy -c cloudflare/www-redirect.toml"
+    "deploy": "next build && npx wrangler deploy && npx wrangler deploy -c cloudflare/www-redirect.toml",
+    "preview:booking": "NEXT_PUBLIC_BOOKING=on next build && npx wrangler d1 migrations apply elarepka-bookings --local -c wrangler.preview.toml && npx wrangler dev -c wrangler.preview.toml"
   },
   "dependencies": {
     "next": "^16.4.3",

@@ -12,17 +12,19 @@ type Props = {
   path: string;
   /** Landing page only: the header floats over the hero video. */
   overlayHeader?: boolean;
+  /** Replaces the header button (label and link). */
+  headerCta?: { label: string; href: string };
   children: React.ReactNode;
 };
 
 /** Header, main content, footer and scroll reveals: shared by every page. */
-export default function PageShell({ dict, locale, path, overlayHeader, children }: Props) {
+export default function PageShell({ dict, locale, path, overlayHeader, headerCta, children }: Props) {
   return (
     <>
       <a className="skip-link" href="#main">
         {dict.nav.skip}
       </a>
-      <Header nav={dict.nav} locale={locale} overlay={overlayHeader} />
+      <Header nav={dict.nav} locale={locale} overlay={overlayHeader} cta={headerCta} />
       <main id="main" className={overlayHeader ? undefined : "page-main"}>
         {children}
       </main>

@@ -36,7 +36,9 @@ export default function About({ about, locale }: { about: Dictionary["about"]; l
               <Rich text={about.bubbleTitle} />
             </p>
             {about.bubble.map((line) => (
-              <p key={line}>{line}</p>
+              <p key={line}>
+                <Rich text={line} />
+              </p>
             ))}
           </div>
           <p className="about-more" data-reveal>

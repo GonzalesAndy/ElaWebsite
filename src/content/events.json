@@ -1,0 +1,347 @@
+{
+  "currency": "eur",
+  "terms": {
+    "en": "EXAMPLE TERMS, to be replaced by Elena's own: the deposit secures your place and is non-refundable from 60 days before the retreat. The balance is due 30 days before the start. If the retreat is cancelled by the organiser, you receive a full refund.",
+    "de": "BEISPIELBEDINGUNGEN, von Elena zu ersetzen: Die Anzahlung sichert deinen Platz und wird ab 60 Tagen vor dem Retreat nicht erstattet. Der Restbetrag ist 30 Tage vor Beginn fällig. Sagt die Veranstalterin das Retreat ab, erhältst du den vollen Betrag zurück.",
+    "sk": "VZOROVÉ PODMIENKY, Elena ich nahradí vlastnými: záloha ti rezervuje miesto a od 60 dní pred retreatom sa nevracia. Doplatok je splatný 30 dní pred začiatkom. Ak retreat zruší organizátorka, dostaneš späť celú sumu.",
+    "it": "CONDIZIONI DI ESEMPIO, da sostituire con quelle di Elena: l'acconto riserva il tuo posto e non è rimborsabile a partire da 60 giorni prima del ritiro. Il saldo è dovuto 30 giorni prima dell'inizio. Se il ritiro viene annullato dall'organizzatrice, ricevi il rimborso completo."
+  },
+  "events": [
+    {
+      "kind": "retreat",
+      "slug": "orvieto-march-2027",
+      "mode": "book",
+      "region": {
+        "en": "Orvieto - Umbria",
+        "de": "Orvieto - Umbrien",
+        "sk": "Orvieto - Umbria",
+        "it": "Orvieto - Umbria"
+      },
+      "text": {
+        "en": "In March 2027 I invite you to enchanting Orvieto, in the heart of Italy's Umbria.\n\nA women's retreat of peace and joy awaits us.\n\nAll at the time when Orvieto celebrates its patron saint, Saint Joseph. Music, traditions, scents and an authentic Italian atmosphere fill the streets.",
+        "de": "Im März 2027 lade ich dich ins zauberhafte Orvieto ein, ins Herz des italienischen Umbriens.\n\nUns erwartet ein Frauen-Retreat der Ruhe und Freude.\n\nUnd das alles zu der Zeit, in der Orvieto seinen Schutzpatron feiert – den heiligen Josef. Musik, Traditionen, Düfte und echte italienische Atmosphäre erfüllen die Straßen.",
+        "sk": "V marci 2027 ťa pozývam do čarovného Orvieta, do srdca talianskej Umbrie.\n\nČaká nás ženský retreat pokoja a radosti.\n\nA to všetko v čase, keď Orvieto oslavuje svojho patróna – svätého Jozefa. Ulice naplní hudba, tradície, vône a autentická talianska atmosféra.",
+        "it": "Nel marzo 2027 ti invito nell'incantevole Orvieto, nel cuore dell'Umbria.\n\nCi aspetta un ritiro per donne all'insegna della pace e della gioia.\n\nProprio nei giorni in cui Orvieto festeggia il suo patrono, San Giuseppe. Musica, tradizioni, profumi e un'autentica atmosfera italiana riempiono le strade."
+      },
+      "dates": {
+        "en": "18–21 March 2027",
+        "de": "18.–21. März 2027",
+        "sk": "18. – 21. marca 2027",
+        "it": "18–21 marzo 2027"
+      },
+      "start": "2027-03-18",
+      "end": "2027-03-21",
+      "price": 1190,
+      "deposit": 300,
+      "places": 10,
+      "options": [
+        {
+          "id": "room",
+          "label": {
+            "en": "Room",
+            "de": "Zimmer",
+            "sk": "Izba",
+            "it": "Camera"
+          },
+          "choices": [
+            {
+              "id": "shared",
+              "label": {
+                "en": "Shared room",
+                "de": "Doppelzimmer (geteilt)",
+                "sk": "Zdieľaná izba",
+                "it": "Camera condivisa"
+              },
+              "extra": 0
+            },
+            {
+              "id": "single",
+              "label": {
+                "en": "Single room",
+                "de": "Einzelzimmer",
+                "sk": "Jednolôžková izba",
+                "it": "Camera singola"
+              },
+              "extra": 240
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "retreat",
+      "slug": "spoleto-april-2027",
+      "mode": "book",
+      "region": {
+        "en": "Spoleto - Umbria",
+        "de": "Spoleto - Umbrien",
+        "sk": "Spoleto - Umbria",
+        "it": "Spoleto - Umbria"
+      },
+      "text": {
+        "en": "La Via del Cuore, from Spoleto to Assisi",
+        "de": "La Via del Cuore, von Spoleto nach Assisi",
+        "sk": "La Via del Cuore, zo Spoleta do Assisi",
+        "it": "La Via del Cuore, da Spoleto ad Assisi"
+      },
+      "dates": {
+        "en": "15–19 April 2027",
+        "de": "15.–19. April 2027",
+        "sk": "15. – 19. apríla 2027",
+        "it": "15–19 aprile 2027"
+      },
+      "start": "2027-04-15",
+      "end": "2027-04-19",
+      "price": 1390,
+      "deposit": 350,
+      "places": 8,
+      "options": [
+        {
+          "id": "room",
+          "label": {
+            "en": "Room",
+            "de": "Zimmer",
+            "sk": "Izba",
+            "it": "Camera"
+          },
+          "choices": [
+            {
+              "id": "shared",
+              "label": {
+                "en": "Shared room",
+                "de": "Doppelzimmer (geteilt)",
+                "sk": "Zdieľaná izba",
+                "it": "Camera condivisa"
+              },
+              "extra": 0
+            },
+            {
+              "id": "single",
+              "label": {
+                "en": "Single room",
+                "de": "Einzelzimmer",
+                "sk": "Jednolôžková izba",
+                "it": "Camera singola"
+              },
+              "extra": 240
+            }
+          ]
+        },
+        {
+          "id": "walk",
+          "label": {
+            "en": "Walk",
+            "de": "Wanderung",
+            "sk": "Púť",
+            "it": "Cammino"
+          },
+          "choices": [
+            {
+              "id": "short",
+              "label": {
+                "en": "Short walk, Spello to Assisi (about 11 km)",
+                "de": "Kurze Strecke, Spello nach Assisi (ca. 11 km)",
+                "sk": "Krátka trasa, zo Spella do Assisi (asi 11 km)",
+                "it": "Percorso breve, da Spello ad Assisi (circa 11 km)"
+              },
+              "extra": 0
+            },
+            {
+              "id": "full",
+              "label": {
+                "en": "Full walk, Spoleto to Assisi (about 65 km)",
+                "de": "Ganzer Weg, Spoleto nach Assisi (ca. 65 km)",
+                "sk": "Celá púť, zo Spoleta do Assisi (asi 65 km)",
+                "it": "Cammino completo, da Spoleto ad Assisi (circa 65 km)"
+              },
+              "extra": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "retreat",
+      "slug": "spoleto-may-2027",
+      "mode": "book",
+      "region": {
+        "en": "Spoleto - Umbria",
+        "de": "Spoleto - Umbrien",
+        "sk": "Spoleto - Umbria",
+        "it": "Spoleto - Umbria"
+      },
+      "text": {
+        "en": "La Via del Cuore, from Spoleto to Assisi",
+        "de": "La Via del Cuore, von Spoleto nach Assisi",
+        "sk": "La Via del Cuore, zo Spoleta do Assisi",
+        "it": "La Via del Cuore, da Spoleto ad Assisi"
+      },
+      "dates": {
+        "en": "12–17 May 2027",
+        "de": "12.–17. Mai 2027",
+        "sk": "12. – 17. mája 2027",
+        "it": "12–17 maggio 2027"
+      },
+      "start": "2027-05-12",
+      "end": "2027-05-17",
+      "price": 1490,
+      "deposit": 350,
+      "places": 8,
+      "options": [
+        {
+          "id": "room",
+          "label": {
+            "en": "Room",
+            "de": "Zimmer",
+            "sk": "Izba",
+            "it": "Camera"
+          },
+          "choices": [
+            {
+              "id": "shared",
+              "label": {
+                "en": "Shared room",
+                "de": "Doppelzimmer (geteilt)",
+                "sk": "Zdieľaná izba",
+                "it": "Camera condivisa"
+              },
+              "extra": 0
+            },
+            {
+              "id": "single",
+              "label": {
+                "en": "Single room",
+                "de": "Einzelzimmer",
+                "sk": "Jednolôžková izba",
+                "it": "Camera singola"
+              },
+              "extra": 240
+            }
+          ]
+        },
+        {
+          "id": "walk",
+          "label": {
+            "en": "Walk",
+            "de": "Wanderung",
+            "sk": "Púť",
+            "it": "Cammino"
+          },
+          "choices": [
+            {
+              "id": "short",
+              "label": {
+                "en": "Short walk, Spello to Assisi (about 11 km)",
+                "de": "Kurze Strecke, Spello nach Assisi (ca. 11 km)",
+                "sk": "Krátka trasa, zo Spella do Assisi (asi 11 km)",
+                "it": "Percorso breve, da Spello ad Assisi (circa 11 km)"
+              },
+              "extra": 0
+            },
+            {
+              "id": "full",
+              "label": {
+                "en": "Full walk, Spoleto to Assisi (about 65 km)",
+                "de": "Ganzer Weg, Spoleto nach Assisi (ca. 65 km)",
+                "sk": "Celá púť, zo Spoleta do Assisi (asi 65 km)",
+                "it": "Cammino completo, da Spoleto ad Assisi (circa 65 km)"
+              },
+              "extra": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "retreat",
+      "slug": "provence-june-2027",
+      "mode": "apply",
+      "region": {
+        "en": "Provence",
+        "de": "Provence",
+        "sk": "Provensalsko",
+        "it": "Provenza"
+      },
+      "text": {
+        "en": "Aix-en-Provence, Saint-Maximin-la-Sainte-Baume and the Verdon Valley",
+        "de": "Aix-en-Provence, Saint-Maximin-la-Sainte-Baume und das Verdon-Tal",
+        "sk": "Aix-en-Provence, Saint-Maximin-la-Sainte-Baume a údolie Verdon",
+        "it": "Aix-en-Provence, Saint-Maximin-la-Sainte-Baume e la valle del Verdon"
+      },
+      "dates": {
+        "en": "16–20 June 2027",
+        "de": "16.–20. Juni 2027",
+        "sk": "16. – 20. júna 2027",
+        "it": "16–20 giugno 2027"
+      },
+      "start": "2027-06-16",
+      "end": "2027-06-20",
+      "price": 1590,
+      "deposit": 400,
+      "places": 8,
+      "options": [
+        {
+          "id": "room",
+          "label": {
+            "en": "Room",
+            "de": "Zimmer",
+            "sk": "Izba",
+            "it": "Camera"
+          },
+          "choices": [
+            {
+              "id": "shared",
+              "label": {
+                "en": "Shared room",
+                "de": "Doppelzimmer (geteilt)",
+                "sk": "Zdieľaná izba",
+                "it": "Camera condivisa"
+              },
+              "extra": 0
+            },
+            {
+              "id": "single",
+              "label": {
+                "en": "Single room",
+                "de": "Einzelzimmer",
+                "sk": "Jednolôžková izba",
+                "it": "Camera singola"
+              },
+              "extra": 240
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "workshop",
+      "slug": "bharatanatyam-yoga-vienna-2027-02",
+      "mode": "book",
+      "example": true,
+      "region": {
+        "en": "Vienna",
+        "de": "Wien",
+        "sk": "Viedeň",
+        "it": "Vienna"
+      },
+      "text": {
+        "en": "EXAMPLE WORKSHOP: a Saturday of Bharatanatyam and Hatha Yoga. Movement, breath and rhythm, followed by tea and conversation.",
+        "de": "BEISPIEL-WORKSHOP: ein Samstag mit Bharatanatyam und Hatha Yoga. Bewegung, Atem und Rhythmus, danach Tee und Gespräch.",
+        "sk": "VZOROVÝ WORKSHOP: sobota s Bharatanatyamom a hathajogou. Pohyb, dych a rytmus, potom čaj a rozhovor.",
+        "it": "WORKSHOP DI ESEMPIO: un sabato di Bharatanatyam e Hatha Yoga. Movimento, respiro e ritmo, poi tè e conversazione."
+      },
+      "dates": {
+        "en": "Saturday 20 February 2027, 10:00–16:00",
+        "de": "Samstag, 20. Februar 2027, 10–16 Uhr",
+        "sk": "Sobota 20. februára 2027, 10:00 – 16:00",
+        "it": "Sabato 20 febbraio 2027, 10:00–16:00"
+      },
+      "start": "2027-02-20",
+      "end": "2027-02-20",
+      "price": 90,
+      "deposit": 0,
+      "places": 12,
+      "options": []
+    }
+  ]
+}
