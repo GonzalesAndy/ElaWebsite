@@ -38,6 +38,23 @@ sites) on `elarepka.com`. The first `wrangler` run asks you to log in.
 
 - `cloudflare/site-worker.js` runs only for `/` and redirects to the visitor's language.
 - `cloudflare/www-redirect.*` is a second tiny Worker: `www.elarepka.com/*` → `elarepka.com/*` (301).
+- `.github/workflows/deploy.yml` rebuilds and deploys on every push to `main` (so Elena's saves in
+  `/admin/` go live by themselves). It needs the repository secrets `CLOUDFLARE_API_TOKEN` and
+  `CLOUDFLARE_ACCOUNT_ID`.
+
+### Admin sign-in (Sveltia CMS)
+
+`/admin/` signs in through [Sveltia CMS Additions](https://github.com/sveltia/sveltia-cms-additions),
+a Worker in `cms-additions/` served at `https://cms.elarepka.com`. Elena signs in with a username and
+password that an admin creates under **Administration > Users**; she needs no GitHub account. Her
+saves are committed to GitHub by the Additions GitHub App (installed only on this repository), and
+the deploy workflow publishes them.
+
+- Deploy or update: `cd cms-additions && npm install && npx wrangler deploy`.
+- `ADMIN_SECRET` (a Worker secret) unlocks the setup wizard ("Use Admin Secret" on the sign-in page),
+  which also resets a forgotten admin password. Keep it in a password manager.
+- The Sveltia version in `public/admin/index.html` is pinned; update it when the Administration page
+  says a new Additions release needs it.
 
 ### SEO
 

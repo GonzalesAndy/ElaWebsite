@@ -1,0 +1,21 @@
+// Sveltia CMS Additions: sign-in for Elena's admin page (/admin/) with a username and password, no
+// GitHub account needed. From https://github.com/sveltia/sveltia-cms-additions (templates/cloudflare);
+// the code itself is the @sveltia/cms-additions npm package. Only `name`, `routes` and `workers_dev`
+// differ from the template.
+// Deploy: cd cms-additions && npm install && npx wrangler deploy
+// Secret (once): npx wrangler secret put ADMIN_SECRET   (kept in ADMIN_SECRET.local, git-ignored)
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "elarepka-cms",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "minify": true,
+  "preview_urls": false,
+  "workers_dev": false,
+  "routes": [{ "pattern": "cms.elarepka.com", "custom_domain": true }],
+  "durable_objects": {
+    "bindings": [{ "name": "DURABLE_OBJECT", "class_name": "AdditionsDurableObject" }],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["AdditionsDurableObject"] }],
+}

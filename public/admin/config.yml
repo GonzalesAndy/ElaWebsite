@@ -1,11 +1,13 @@
 # Elena's admin page (/admin/): retreats, workshops, the session calendar and the masterclass price.
 # Saving commits the change to GitHub; the site is rebuilt from there.
-# Locally (Chrome or Edge on localhost), choose "Work with Local Repository" and pick this project folder.
+# Elena signs in with the username and password an admin gave her (Administration > Users).
 backend:
   name: github
   repo: GonzalesAndy/ElaWebsite
   branch: main
-  # base_url: https://<auth worker>.workers.dev   # GitHub sign-in for Elena; set up before going live
+  # Sign-in with a username and password, no GitHub account needed (cms-additions/)
+  auth_type: additions
+  base_url: https://cms.elarepka.com
 
 media_folder: public/images/events
 public_folder: /images/events
