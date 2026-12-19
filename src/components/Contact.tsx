@@ -52,21 +52,18 @@ export default function Contact({ contact, locale }: { contact: Dictionary["cont
   }
 
   return (
-    <section id="contact" className="section contact" aria-labelledby="contact-title">
-      <div className="container contact-grid">
-        <div className="contact-text">
-          <p className="eyebrow" data-reveal>
-            {contact.eyebrow}
-          </p>
-          <h2 id="contact-title" className="h2" data-reveal>
+    <section id="contact" className="h-contact" aria-labelledby="contact-title">
+      <div className="container h-contact-grid">
+        <div className="h-contact-text">
+          <h2 id="contact-title" className="h-h2">
             <Rich text={contact.title} />
           </h2>
-          <p className="lead" data-reveal>
+          <p className="h-lead">
             <Rich text={contact.intro} />
           </p>
         </div>
 
-        <form className="contact-form" onSubmit={onSubmit} data-reveal>
+        <form className="h-form" onSubmit={onSubmit}>
           {status === "success" ? (
             <p className="form-success" role="status">
               {contact.success}
@@ -104,7 +101,7 @@ export default function Contact({ contact, locale }: { contact: Dictionary["cont
                 <p className="form-note">
                   <a href={withBase(`/${locale}/privacy/`)}>{contact.privacy}</a>
                 </p>
-                <button type="submit" className="btn btn--primary" disabled={pending}>
+                <button type="submit" className="btn btn--olive" disabled={pending}>
                   {pending ? contact.sending : contact.submit}
                 </button>
               </div>

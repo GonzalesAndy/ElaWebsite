@@ -29,10 +29,10 @@
   --glass: rgba(255, 255, 255, 0.24);       /* frosted buttons over the video */
   --glass-hover: rgba(255, 255, 255, 0.34);
 
-  /* Fonts (loaded by next/font in the layout). Default: Cormorant Garamond + Inter Light. */
+  /* Fonts (loaded by next/font in the layout). Default: Cormorant Garamond + Hanken Grotesk. */
   --font-display: var(--ff-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-body: var(--ff-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --body-weight: 300;
+  --font-body: var(--ff-hanken), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --body-weight: 400;
   --display-scale: 1.14;   /* Cormorant runs small: scale headings up to match */
   --display-tracking: -0.01em;
 

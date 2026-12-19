@@ -32,6 +32,8 @@ export type BookableEvent = {
   /** 0 means full payment only. */
   deposit: number;
   places: number;
+  /** Photo shown with the date on the booking page (path under /public). */
+  image?: string;
   options: EventOption[];
 };
 

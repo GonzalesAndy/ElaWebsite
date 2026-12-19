@@ -7,7 +7,10 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
 import { withBase } from "@/lib/basePath";
 
-/* One photo per clearing, shown whole (3:2). Use null for a soft placeholder. */
+/* The whole-screen photograph that opens the section and carries its heading. */
+const moment = "/images/pilgrimage/6-spoleto.webp";
+
+/* One photo per clearing (3:2). Use null for a soft placeholder. */
 const photos: (string | null)[] = [
   "/images/programs/program-1.webp", // Space: hands, coffee & journal
   "/images/programs/program-2.webp", // Time: olive groves & hills
@@ -16,60 +19,64 @@ const photos: (string | null)[] = [
 ];
 
 /**
- * The Four Clearings as a vertical path on the left; the photo on the right follows
- * the clearing the visitor hovers or taps. All text stays visible; there is no timer.
+ * The way: a whole-screen photograph with the heading, then the intro and the Four Clearings.
+ * The photo beside the list follows the clearing the visitor hovers or taps. All text stays visible.
  */
 export default function Way({ way, locale }: { way: Dictionary["way"]; locale: Locale }) {
   const [active, setActive] = useState(0);
 
   return (
-    <section id="the-way" className="section programs" aria-labelledby="way-title">
-      <div className="container programs-layout">
-        <div className="section-head">
-          <p className="eyebrow" data-reveal>
-            {way.eyebrow}
-          </p>
-          <h2 id="way-title" className="h2" data-reveal>
+    <section id="the-way" className="h-way" aria-labelledby="way-title">
+      <div className="h-moment grade">
+        <Photo src={moment} sizes="100vw" focus="50% 60%" />
+        <div className="h-moment-text container">
+          <h2 id="way-title" className="h-moment-title">
             <Rich text={way.title} />
           </h2>
-          <p className="section-intro" data-reveal>
-            <Rich text={way.intro} />
-          </p>
-          <p className="way-more" data-reveal>
-            <a href={withBase(`/${locale}/masterclass/`)} className="text-link">
+        </div>
+      </div>
+
+      <div className="container h-way-body">
+        <div className="h-way-intro">
+          {way.intro.split("\n\n").map((paragraph, i) => (
+            <p key={i}>
+              <Rich text={paragraph} />
+            </p>
+          ))}
+          <p>
+            <a href={withBase(`/${locale}/masterclass/`)} className="h-link">
               {way.more}
-              <span aria-hidden="true">→</span>
             </a>
           </p>
         </div>
 
-        <div className="programs-photo" data-reveal aria-hidden="true">
-          {photos.map((src, i) => (
-            <Photo
-              key={i}
-              src={src}
-              sizes="(max-width: 960px) 100vw, 55vw"
-              className={i === active ? "is-active" : ""}
-            />
-          ))}
-        </div>
+        <div className="h-clearings">
+          <ol className="h-clearing-list">
+            {way.items.map((item, i) => (
+              <li
+                key={item.name}
+                className={`h-clearing ${i === active ? "is-active" : ""}`}
+                onMouseEnter={() => setActive(i)}
+                onClick={() => setActive(i)}
+              >
+                <h3 className="h-clearing-name">{item.name}</h3>
+                <p className="h-clearing-question">{item.question}</p>
+                <p className="h-clearing-line">{item.line}</p>
+              </li>
+            ))}
+          </ol>
 
-        <ol className="journey" data-reveal>
-          {way.items.map((item, i) => (
-            <li
-              key={item.name}
-              className={`journey-step ${i === active ? "is-active" : ""}`}
-              style={{ "--i": i } as React.CSSProperties}
-              onMouseEnter={() => setActive(i)}
-              onClick={() => setActive(i)}
-            >
-              <span className="journey-marker" aria-hidden="true" />
-              <h3 className="journey-name">{item.name}</h3>
-              <p className="journey-question">{item.question}</p>
-              <p className="journey-line">{item.line}</p>
-            </li>
-          ))}
-        </ol>
+          <div className="h-clearing-photo grade" aria-hidden="true">
+            {photos.map((src, i) => (
+              <Photo
+                key={i}
+                src={src}
+                sizes="(max-width: 960px) 100vw, 50vw"
+                className={i === active ? "is-active" : ""}
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

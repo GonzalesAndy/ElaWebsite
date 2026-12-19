@@ -57,6 +57,7 @@ collections:
               - { name: price, label: Price (€), widget: number, value_type: int, min: 0 }
               - { name: deposit, label: Deposit (€), hint: "0 = full payment only", widget: number, value_type: int, min: 0, default: 0 }
               - { name: places, label: Number of places, widget: number, value_type: int, min: 1 }
+              - { name: image, label: Photo, hint: "Shown with the date on the booking page. A wide (landscape) photo works best.", widget: image, required: false }
               - name: options
                 label: Choices for guests (room, walk…)
                 label_singular: Choice

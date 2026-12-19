@@ -16,9 +16,11 @@ type Props = {
   overlay?: boolean;
   /** Replaces the "Start a conversation" button, e.g. on the journey page. */
   cta?: { label: string; href: string };
+  /** Menu link to the booking page (only while booking is switched on). */
+  bookLabel?: string;
 };
 
-export default function Header({ nav, locale, overlay = false, cta }: Props) {
+export default function Header({ nav, locale, overlay = false, cta, bookLabel }: Props) {
   const [solid, setSolid] = useState(!overlay);
   const pathname = usePathname();
   // The current page without its locale, so switching language keeps you on the same page
@@ -40,6 +42,7 @@ export default function Header({ nav, locale, overlay = false, cta }: Props) {
     { href: `${home}#offers`, label: nav.offers },
     { href: `${home}pilgrimage/`, label: nav.pilgrimage },
     { href: `${home}journey/`, label: nav.journey },
+    ...(bookLabel ? [{ href: `${home}book/`, label: bookLabel }] : []),
     { href: `${home}#contact`, label: nav.contact },
   ];
 

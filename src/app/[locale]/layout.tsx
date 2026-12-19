@@ -1,15 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, DM_Sans, Fraunces, Inter } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans, Fraunces, Hanken_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
 import Script from "next/script";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
 import { pageMetadata } from "@/lib/seo";
 import "../globals.css";
+import "../home.css";
+import "../book.css";
 
 /*
  * Two font pairings, switchable for comparison:
- *   default          → Cormorant Garamond + Inter Light
+ *   default          → Cormorant Garamond + Hanken Grotesk
  *   ?fonts=fraunces  → Fraunces + DM Sans
  * Only the default pairing is preloaded.
  */
@@ -21,9 +23,9 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
-const inter = Inter({
+const hanken = Hanken_Grotesk({
   subsets: ["latin", "latin-ext"],
-  variable: "--ff-inter",
+  variable: "--ff-hanken",
   display: "swap",
 });
 
@@ -61,7 +63,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#F5EEE1",
+  themeColor: "#F8F7F3",
 };
 
 export default async function LocaleLayout({
@@ -74,7 +76,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${cormorant.variable} ${inter.variable} ${fraunces.variable} ${dmSans.variable}`}
+      className={`${cormorant.variable} ${hanken.variable} ${fraunces.variable} ${dmSans.variable}`}
       suppressHydrationWarning
     >
       <body>

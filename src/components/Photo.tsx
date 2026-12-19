@@ -11,7 +11,7 @@ type Props = {
   focus?: string;
 };
 
-/** A decorative photo that fills its (positioned) parent, or a warm placeholder when there is no photo yet. */
+/** A decorative photo that fills its (positioned) parent, cropped (never stretched), or a warm placeholder when there is no photo yet. */
 export default function Photo({ src, sizes, className, priority, focus }: Props) {
   if (!src) return <span className={`photo-placeholder ${className ?? ""}`} aria-hidden="true" />;
   return (
@@ -22,7 +22,8 @@ export default function Photo({ src, sizes, className, priority, focus }: Props)
       sizes={sizes}
       className={className}
       priority={priority}
-      style={focus ? { objectPosition: focus } : undefined}
+      // Always crop to the frame, never stretch; focus picks which part stays in view
+      style={{ objectFit: "cover", objectPosition: focus }}
     />
   );
 }

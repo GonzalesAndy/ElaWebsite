@@ -24,7 +24,9 @@ type State =
   | { name: "stripe"; clientSecret: string; publishableKey: string }
   | { name: "demo"; amount: number };
 
-export default function MasterclassCheckout({ locale, label, labels }: { locale: Locale; label: string; labels: Labels }) {
+type Props = { locale: Locale; label: string; labels: Labels; buttonClassName?: string };
+
+export default function MasterclassCheckout({ locale, label, labels, buttonClassName = "btn btn--primary" }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [state, setState] = useState<State>({ name: "idle" });
 
@@ -64,7 +66,7 @@ export default function MasterclassCheckout({ locale, label, labels }: { locale:
 
   return (
     <>
-      <button type="button" className="btn btn--primary" onClick={open}>
+      <button type="button" className={buttonClassName} onClick={open}>
         {label}
       </button>
       <dialog

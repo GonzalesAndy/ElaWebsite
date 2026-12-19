@@ -1,0 +1,606 @@
+/* ==========================================================================
+   Redesign: the home page below the landing (see DESIGN.md)
+   The landing (hero, header, menus) keeps its styles in globals.css, untouched.
+   Tokens are prefixed --a- so they do not collide with the older ones the inner pages still use;
+   once every page is redesigned they replace them.
+   ========================================================================== */
+:root {
+  --a-paper: #f8f7f3;   /* page ground */
+  --a-stone: #ecebe4;   /* alternate ground: the way, contact */
+  --a-ink: #26302a;     /* text: 12.7:1 on paper, 11.4:1 on stone */
+  --a-muted: #56605a;   /* secondary text: 6.1:1 on paper, 5.5:1 on stone */
+  --a-olive: #4d5f3a;   /* the one accent (links, button, focus, active): 6.5:1 on paper */
+  --a-olive-deep: #3b4a2c;
+  --a-terracotta: #a9483a; /* accent words in headings: 5.4:1 on paper, 4.8:1 on stone */
+  --a-sage: #a3b18a;    /* decorative only */
+  --a-field: #858a83;   /* field borders: 3.3:1 on paper */
+  --a-line: rgba(38, 48, 42, 0.16);
+
+  --a-space: clamp(5rem, 11vw, 9rem);
+  --a-measure: 34rem;
+  --a-radius: 0.75rem;        /* photos and the text panel */
+  --a-radius-section: 1.25rem; /* the contact section, set in from the edges */
+  --a-radius-field: 0.5rem;
+
+  /* Film grain laid over every photograph, as in the hero film */
+  --a-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* The ground of every redesigned page (main.a-main) and its footer */
+body:has(.a-main) {
+  background: var(--a-paper);
+}
+
+.a-main {
+  color: var(--a-ink);
+}
+
+.a-main :focus-visible,
+body:has(.a-main) .site-footer :focus-visible {
+  outline-color: var(--a-olive);
+}
+
+.home-main .hero :focus-visible {
+  outline-color: #fff;
+}
+
+body:has(.a-main) ::selection {
+  background: var(--a-sage);
+  color: var(--a-ink);
+}
+
+/* --------------------------------------------------------------------------
+   Image treatment: warm grade + grain (the signature detail)
+   Photos are always cropped to their frame (object-fit: cover), never stretched.
+   -------------------------------------------------------------------------- */
+.grade {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--a-stone);
+}
+
+.grade img {
+  object-fit: cover;
+  filter: saturate(0.88) sepia(0.1) contrast(1.03);
+}
+
+.grade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: var(--a-grain);
+  background-size: 240px;
+  mix-blend-mode: overlay;
+  opacity: 0.32;
+}
+
+/* --------------------------------------------------------------------------
+   Type
+   -------------------------------------------------------------------------- */
+.h-h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: calc(clamp(2.3rem, 4.6vw, 3.9rem) * var(--display-scale));
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.h-h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: calc(clamp(1.45rem, 2vw, 1.75rem) * var(--display-scale));
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* Accent words (*word* in the dictionaries): italic terracotta, as Elena's site had them */
+.h-h2 em,
+.h-h3 em {
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.06em;
+  color: var(--a-terracotta);
+}
+
+.h-moment-title em {
+  font-style: italic;
+  font-size: 1.06em;
+  color: var(--blush-light); /* apricot over photos, as in the hero */
+}
+
+.h-lead {
+  font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.a-main p {
+  text-wrap: pretty;
+}
+
+/* Text link: olive, underlined, no arrow */
+.h-link {
+  color: var(--a-olive);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-thickness 0.2s, color 0.2s;
+}
+
+.h-link:hover {
+  color: var(--a-olive-deep);
+  text-decoration-thickness: 2px;
+}
+
+/* Primary button: olive pill (the landing keeps its own light pill) */
+.btn--olive {
+  background: var(--a-olive);
+  color: var(--a-paper);
+}
+
+.btn--olive:hover {
+  background: var(--a-olive-deep);
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   Ecology of Clarity
+   -------------------------------------------------------------------------- */
+.h-about {
+  padding-block: var(--a-space);
+}
+
+/* Photo beside the text; it runs from the heading to the bottom of the panel, the link sits below */
+.h-about-grid {
+  display: grid;
+  grid-template-columns: 6fr 5fr;
+  grid-template-areas:
+    "photo text"
+    ".     more";
+  column-gap: clamp(2.5rem, 5vw, 4.5rem);
+  row-gap: 2rem;
+}
+
+.h-about-photo {
+  grid-area: photo;
+  margin: 0;
+  min-height: 28rem;
+  border-radius: 999px 999px var(--a-radius) var(--a-radius);
+}
+
+.h-about-text {
+  grid-area: text;
+  max-width: var(--a-measure);
+}
+
+.h-about-more {
+  grid-area: more;
+}
+
+.h-about-text .h-h2 {
+  margin-bottom: 1.75rem;
+}
+
+.h-about-text > /* Accent words (*word* in the dictionaries): italic terracotta, as Elena's site had them */
+.h-h2 em,
+.h-h3 em {
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.06em;
+  color: var(--a-terracotta);
+}
+
+.h-moment-title em {
+  font-style: italic;
+  font-size: 1.06em;
+  color: var(--blush-light); /* apricot over photos, as in the hero */
+}
+
+.h-lead {
+  margin-bottom: 2.5rem;
+}
+
+.h-panel {
+  display: grid;
+  gap: 0.9rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--a-radius);
+  background: var(--a-stone);
+  color: var(--a-muted);
+}
+
+.h-panel .h-h3 {
+  color: var(--a-ink);
+  margin-bottom: 0.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   The way: whole-screen photograph, then the Four Clearings
+   -------------------------------------------------------------------------- */
+.h-way {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  background: var(--a-stone);
+}
+
+.h-moment {
+  position: relative;
+  height: min(92svh, 62rem);
+  min-height: 34rem;
+  display: flex;
+  align-items: flex-end;
+  color: #fff;
+}
+
+.h-moment::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(to top, rgba(20, 24, 20, 0.62) 0%, rgba(20, 24, 20, 0.15) 50%, transparent 70%),
+    linear-gradient(to bottom, rgba(20, 24, 20, 0.3) 0%, transparent 22%);
+}
+
+.h-moment-text {
+  position: relative;
+  z-index: 2;
+  padding-bottom: clamp(2rem, 6vw, 4.5rem);
+}
+
+.h-moment-title {
+  max-width: 15ch;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: calc(clamp(2.75rem, 6.6vw, 6rem) * var(--display-scale));
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* Intro and list on the left, the clearing's photo beside both, following the scroll */
+.h-way-body {
+  padding-block: var(--a-space);
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  column-gap: clamp(2.5rem, 6vw, 5.5rem);
+  row-gap: clamp(3rem, 6vw, 4.5rem);
+  align-items: start;
+}
+
+.h-way-intro {
+  max-width: var(--a-measure);
+  display: grid;
+  gap: 1lh;
+  font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+}
+
+.h-clearings {
+  display: contents;
+}
+
+.h-way-intro,
+.h-clearing-list {
+  grid-column: 1;
+}
+
+.h-clearing-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--a-line);
+}
+
+.h-clearing {
+  padding: 1.4rem 0 1.5rem;
+  border-bottom: 1px solid var(--a-line);
+  cursor: default;
+}
+
+.h-clearing-name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: calc(clamp(1.6rem, 2.3vw, 2rem) * var(--display-scale));
+  line-height: 1.1;
+  color: var(--a-muted);
+  transition: color 0.3s;
+}
+
+.h-clearing-question {
+  margin-top: 0.3rem;
+  font-weight: 500;
+  color: var(--a-olive);
+}
+
+.h-clearing-line {
+  margin-top: 0.3rem;
+  color: var(--a-muted);
+  max-width: 28rem;
+}
+
+.h-clearing.is-active .h-clearing-name {
+  color: var(--a-ink);
+}
+
+.h-clearing-photo {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  position: sticky;
+  top: 7rem;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--a-radius);
+}
+
+.h-clearing-photo > img {
+  opacity: 0;
+  transition: opacity 0.9s var(--ease-calm);
+}
+
+.h-clearing-photo > .is-active {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Four ways to begin
+   -------------------------------------------------------------------------- */
+.h-offers {
+  padding-block: var(--a-space);
+}
+
+.h-offers-title {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.h-offer-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: clamp(1.25rem, 2.5vw, 2.25rem);
+  row-gap: 3.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each offer shares the list's rows, so names, paragraphs and links line up across the columns */
+.h-offer {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-items: start;
+}
+
+.h-offer-photo {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--a-radius);
+  margin-bottom: 1.5rem;
+}
+
+.h-offer-name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+  font-size: calc(clamp(1.5rem, 2vw, 1.85rem) * var(--display-scale));
+  line-height: 1.08;
+  align-self: end;
+  margin-bottom: 0.85rem;
+}
+
+.h-offer-line {
+  color: var(--a-muted);
+  font-size: 1rem;
+}
+
+.h-offer-line + .h-offer-line {
+  margin-top: 1lh;
+}
+
+.h-offer .h-link {
+  justify-self: start;
+  margin-top: 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Contact
+   -------------------------------------------------------------------------- */
+/* Contact sits in a rounded panel set in from the page edge, like the hero card */
+.h-contact {
+  margin: clamp(3rem, 6vw, 5rem) var(--frame) 0;
+  padding-block: var(--a-space);
+  border-radius: var(--a-radius-section);
+  background: var(--a-stone);
+}
+
+.h-contact-grid {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: clamp(3rem, 7vw, 6rem);
+  align-items: start;
+}
+
+.h-contact-grid > * {
+  min-width: 0;
+}
+
+.h-contact-text .h-h2 {
+  margin-bottom: 1.5rem;
+}
+
+.h-contact-text .h-lead {
+  color: var(--a-muted);
+}
+
+.h-form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.h-form .field label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.h-form .field input,
+.h-form .field select,
+.h-form .field textarea {
+  border: 1px solid var(--a-field);
+  border-radius: var(--a-radius-field);
+  background: var(--a-paper);
+  color: var(--a-ink);
+}
+
+.h-form .field input:focus-visible,
+.h-form .field select:focus-visible,
+.h-form .field textarea:focus-visible {
+  border-color: var(--a-olive);
+  box-shadow: 0 0 0 3px rgba(77, 95, 58, 0.28);
+}
+
+.h-form .form-note {
+  color: var(--a-muted);
+}
+
+.h-form .form-note a {
+  color: var(--a-muted);
+  text-underline-offset: 0.2em;
+}
+
+.h-form .form-error {
+  color: #8f2d1f; /* 6.9:1 on stone */
+}
+
+.h-form .form-success {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--a-ink);
+}
+
+/* --------------------------------------------------------------------------
+   Footer on the redesigned page
+   -------------------------------------------------------------------------- */
+body:has(.a-main) .site-footer {
+  color: var(--a-ink);
+}
+
+body:has(.a-main) .footer-tagline,
+body:has(.a-main) .footer-bottom {
+  color: var(--a-muted);
+}
+
+body:has(.a-main) .footer-grid {
+  border-bottom-color: var(--a-line);
+}
+
+body:has(.a-main) .site-footer a:hover,
+body:has(.a-main) .site-footer a[aria-current] {
+  color: var(--a-olive);
+}
+
+/* --------------------------------------------------------------------------
+   Smaller screens
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .h-about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .h-about-grid {
+    grid-template-areas: "photo" "text" "more";
+  }
+
+  .h-about-photo {
+    width: min(100%, 26rem);
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+  }
+
+  .h-offer-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .h-contact-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .h-way-body {
+    grid-template-columns: 1fr;
+  }
+
+  .h-clearing-list {
+    order: 1; /* photo first, then the list */
+  }
+
+  .h-clearing-photo {
+    grid-column: 1;
+    grid-row: auto;
+    position: relative;
+    top: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .h-offer-list {
+    grid-template-columns: 1fr;
+  }
+
+  .h-offer {
+    grid-row: auto;
+    grid-template-rows: none;
+  }
+
+  .h-offer-photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  .h-moment {
+    height: 80svh;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .h-clearing-photo > img,
+  .h-link,
+  .h-clearing-name {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Header once it turns solid over the redesigned sections (its look over the film is unchanged)
+   -------------------------------------------------------------------------- */
+body:has(.a-main) .site-header.is-solid {
+  background: rgba(248, 247, 243, 0.92);
+  color: var(--a-ink);
+  box-shadow: 0 1px 0 var(--a-line);
+}
+
+body:has(.a-main) .site-header.is-solid .pill,
+body:has(.a-main) .site-header.is-solid .morph-bg {
+  background: var(--a-stone);
+  color: var(--a-ink);
+}
+
+body:has(.a-main) .site-header.is-solid .pill:hover,
+body:has(.a-main) .site-header.is-solid .morph:not(.is-open):hover .morph-bg {
+  background: #e1e0d7;
+}
+
+body:has(.a-main) .site-header.is-solid .morph.is-open .morph-bg {
+  background: var(--a-paper);
+}
+
+body:has(.a-main) .site-header.is-solid .pill--accent,
+body:has(.a-main) .site-header.is-solid .pill--accent:hover {
+  background: var(--a-olive);
+  color: var(--a-paper);
+}
+
+body:has(.a-main) .site-header.is-solid .morph-accent {
+  color: var(--a-olive);
+}

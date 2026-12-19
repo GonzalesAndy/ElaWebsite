@@ -1,53 +1,43 @@
 import Rich from "./Rich";
+import Photo from "./Photo";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
 import { withBase } from "@/lib/basePath";
 
-/* The photo in the arch. null shows the portrait from globals.css (.portrait). */
-const photo: string | null = "/images/spoleto-room.webp"; // the room in Spoleto
+/* The photo beside the text: the room in Spoleto. */
+const photo = "/images/spoleto-room.webp";
 
-/** Ecology of Clarity: what Ela offers, with the promise in a soft bubble. The story behind it is on the journey page. */
+/** Ecology of Clarity: what Ela offers, with the photo beside it. The story behind it is on the journey page. */
 export default function About({ about, locale }: { about: Dictionary["about"]; locale: Locale }) {
   return (
-    <section id="about" className="section about" aria-labelledby="about-title">
-      <div className="container about-grid">
-        <div className="about-visual" data-reveal>
-          <span className="about-arch" aria-hidden="true" />
-          <span className="about-branch" aria-hidden="true" />
-          <div
-            className="portrait"
-            aria-hidden="true"
-            style={photo ? { backgroundImage: `url("${withBase(photo)}")` } : undefined}
-          />
-        </div>
+    <section id="about" className="h-about" aria-labelledby="about-title">
+      <div className="container h-about-grid">
+        <figure className="h-about-photo grade">
+          <Photo src={photo} sizes="(max-width: 960px) 100vw, 42vw" />
+        </figure>
 
-        <div className="about-text">
-          <p className="eyebrow" data-reveal>
-            {about.eyebrow}
-          </p>
-          <h2 id="about-title" className="h2" data-reveal>
+        <div className="h-about-text">
+          <h2 id="about-title" className="h-h2">
             <Rich text={about.title} />
           </h2>
-          <p className="lead" data-reveal>
-            {about.p1}
-          </p>
-          <div className="clarity-bubble" data-reveal>
-            <p className="clarity-bubble-title">
+          <p className="h-lead">{about.p1}</p>
+          <div className="h-panel">
+            <h3 className="h-h3">
               <Rich text={about.bubbleTitle} />
-            </p>
+            </h3>
             {about.bubble.map((line) => (
               <p key={line}>
                 <Rich text={line} />
               </p>
             ))}
           </div>
-          <p className="about-more" data-reveal>
-            <a href={withBase(`/${locale}/journey/`)} className="text-link">
-              {about.more}
-              <span aria-hidden="true">→</span>
-            </a>
-          </p>
         </div>
+
+        <p className="h-about-more">
+          <a href={withBase(`/${locale}/journey/`)} className="h-link">
+            {about.more}
+          </a>
+        </p>
       </div>
     </section>
   );

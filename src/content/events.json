@@ -34,6 +34,7 @@
       "price": 1190,
       "deposit": 300,
       "places": 10,
+      "image": "/images/stock/orvieto-hill.webp",
       "options": [
         {
           "id": "room",
@@ -95,6 +96,7 @@
       "price": 1390,
       "deposit": 350,
       "places": 8,
+      "image": "/images/pilgrimage/6-spoleto.webp",
       "options": [
         {
           "id": "room",
@@ -187,6 +189,7 @@
       "price": 1490,
       "deposit": 350,
       "places": 8,
+      "image": "/images/pilgrimage/spoleto-street.webp",
       "options": [
         {
           "id": "room",
@@ -279,6 +282,7 @@
       "price": 1590,
       "deposit": 400,
       "places": 8,
+      "image": "/images/journey/05-provence.webp",
       "options": [
         {
           "id": "room",
@@ -341,6 +345,7 @@
       "price": 90,
       "deposit": 0,
       "places": 12,
+      "image": "/images/stock/workshops-ankle-bells.webp",
       "options": []
     }
   ]

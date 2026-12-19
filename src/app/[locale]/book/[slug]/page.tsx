@@ -40,8 +40,8 @@ export default async function BookPage({ params }: Props) {
   const { booking } = dict;
   const back =
     event.kind === "retreat"
-      ? { href: `/${locale}/pilgrimage/#walks`, label: booking.back }
-      : { href: `/${locale}/journey/#offering-3`, label: booking.backWorkshops };
+      ? { href: `/${locale}/book/retreats/`, label: booking.back }
+      : { href: `/${locale}/book/workshops/`, label: booking.backWorkshops };
 
   return (
     <PageShell dict={dict} locale={locale} path={`/book/${slug}/`}>
