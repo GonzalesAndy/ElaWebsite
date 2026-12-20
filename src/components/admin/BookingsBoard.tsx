@@ -7,7 +7,7 @@ import { productPhotos } from "@/lib/products";
 import Photo from "../Photo";
 import { EventsPanel, People } from "./BookingsEvents";
 import CalSessions from "./CalSessions";
-import { euro, plural, sortEntries, statusText, time, today, weekday, type Entry, type Overview } from "./bookingsData";
+import { active, euro, plural, sortEntries, statusText, time, today, weekday, type Entry, type Overview } from "./bookingsData";
 
 /*
  * Elena's bookings page. It opens from her private link, elarepka.com/bookings/#key=…: the key is kept on her
@@ -166,7 +166,7 @@ function Board({ data, onForget }: { data: Overview; onForget: () => void }) {
   const now = today();
   const upcomingOf = (kind: "retreat" | "workshop") =>
     data.events.filter((e) => e.kind === kind && !e.hidden && e.end >= now);
-  const people = (kind: "retreat" | "workshop") => upcomingOf(kind).reduce((n, e) => n + e.entries.length, 0);
+  const people = (kind: "retreat" | "workshop") => upcomingOf(kind).reduce((n, e) => n + active(e.entries).length, 0);
   const sum = (kind: "retreat" | "workshop", key: "received" | "due") =>
     data.events.filter((e) => e.kind === kind).reduce((n, e) => n + e[key], 0);
 
@@ -210,8 +210,8 @@ function Board({ data, onForget }: { data: Overview; onForget: () => void }) {
     masterclass: {
       label: "Masterclass",
       photo: productPhotos.masterclass.cover,
-      count: data.masterclass.entries.length,
-      summary: `${plural(data.masterclass.entries.length, "participant")} · ${euro(data.masterclass.received)} received`,
+      count: active(data.masterclass.entries).length,
+      summary: `${plural(active(data.masterclass.entries).length, "participant")} · ${euro(data.masterclass.received)} received`,
     },
   };
   const current = tabs[tab];
@@ -316,6 +316,7 @@ function downloadCsv(data: Overview) {
     "Total",
     "Paid",
     "Still due",
+    "Refunded",
     "Choices",
     "Notes",
     "Booked on",
@@ -335,6 +336,7 @@ function downloadCsv(data: Overview) {
         e.total,
         e.paid,
         e.due,
+        e.refunded,
         e.choices.join(", "),
         e.notes,
         e.bookedAt.slice(0, 10),
@@ -352,6 +354,7 @@ function downloadCsv(data: Overview) {
       guest?.email ?? "",
       "",
       status,
+      "",
       "",
       "",
       "",

@@ -1,5 +1,8 @@
 {
   "calLink": "ela-repka-aurea",
+  "payments": {
+    "open": false
+  },
   "sessions": {
     "open": false
   },

@@ -14,7 +14,7 @@
  */
 import content from "../src/content/events.json";
 import shop from "../src/content/shop.json";
-import { balanceLink } from "./booking.js";
+import { balanceLink, linksOn } from "./booking.js";
 
 const json = (data, status = 200) =>
   Response.json(data, { status, headers: { "cache-control": "no-store", "x-robots-tag": "noindex" } });
@@ -27,16 +27,17 @@ export async function bookingsOverview(request, env) {
   const rows = env.DB
     ? (
         await env.DB.prepare(
-          `SELECT id, created_at, event, type, status, name, email, phone, notes, choices, payment, total, paid, locale
+          `SELECT id, created_at, event, type, status, name, email, phone, notes, choices, payment, total, paid, refunded, customer, locale
            FROM bookings WHERE status != 'pending' ORDER BY created_at DESC`,
         ).all()
       ).results
     : [];
+  const dashboard = `https://dashboard.stripe.com${env.STRIPE_SECRET_KEY?.startsWith("sk_test_") ? "/test" : ""}`;
   const entry = async (row) => ({
     id: row.id,
     bookedAt: row.created_at,
     type: row.type, // book | apply | waitlist | buy
-    status: row.status, // paid | applied | waiting
+    status: row.status, // paid | applied | waiting | cancelled (everything refunded)
     name: row.name,
     email: row.email,
     phone: row.phone || "",
@@ -45,8 +46,10 @@ export async function bookingsOverview(request, env) {
     payment: row.payment, // deposit | full
     total: row.total ?? 0,
     paid: row.paid ?? 0,
+    refunded: row.refunded ?? 0,
     due: row.type === "book" && row.status === "paid" ? Math.max(0, (row.total ?? 0) - (row.paid ?? 0)) : 0,
     language: row.locale || "",
+    stripeUrl: row.customer ? `${dashboard}/customers/${row.customer}` : undefined, // the guest's payments, to refund
     balance: await balanceLink(env, origin, row), // { url } while part of the price is still due
   });
   const byEvent = new Map();
@@ -55,7 +58,7 @@ export async function bookingsOverview(request, env) {
     byEvent.get(row.event).push(await entry(row));
   }
   const totals = (entries) => ({
-    received: entries.reduce((sum, e) => sum + e.paid, 0),
+    received: entries.reduce((sum, e) => sum + e.paid - e.refunded, 0),
     due: entries.reduce((sum, e) => sum + e.due, 0),
   });
 
@@ -98,7 +101,7 @@ export async function bookingsOverview(request, env) {
     },
     removed,
     sessions: await calSessions(env),
-    links: !!env.LINK_SECRET,
+    links: linksOn(env),
   });
 }
 

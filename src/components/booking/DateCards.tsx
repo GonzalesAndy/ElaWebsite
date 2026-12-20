@@ -46,7 +46,7 @@ export default function DateCards({ events, locale, booking }: Props) {
               {features.booking && (
                 <div className="b-date-buy">
                   <span className="b-date-price">{money(event.price, locale)}</span>
-                  <PlacesLeft slug={event.slug} labels={booking} />
+                  <PlacesLeft slug={event.slug} places={event.places} labels={booking} />
                   <a href={href} className="btn btn--olive b-date-btn">
                     {event.mode === "apply" ? booking.apply : booking.book}
                   </a>

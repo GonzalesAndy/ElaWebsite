@@ -59,19 +59,32 @@ export default async function BookPage({ params }: Props) {
             <p className="walk-route">
               <Rich text={t(event.text, locale)} />
             </p>
-            <dl className="booking-facts">
-              <div>
-                <dt>{booking.price}</dt>
-                <dd>{money(event.price, locale)}</dd>
-              </div>
-              {event.deposit > 0 && (
+            {/* Where the deposit depends on the choice, the form shows both prices and the deposit for each */}
+            {!event.options.some((option) => option.choices.some((choice) => choice.depositExtra)) && (
+              <dl className="booking-facts">
                 <div>
-                  <dt>{booking.deposit}</dt>
-                  <dd>{money(event.deposit, locale)}</dd>
+                  <dt>{booking.price}</dt>
+                  <dd>{money(event.price, locale)}</dd>
                 </div>
-              )}
-            </dl>
-            <PlacesLeft slug={event.slug} labels={booking} />
+                {event.deposit > 0 && (
+                  <div>
+                    <dt>{booking.deposit}</dt>
+                    <dd>{money(event.deposit, locale)}</dd>
+                  </div>
+                )}
+              </dl>
+            )}
+            {event.included && (
+              <ul className="booking-included">
+                {t(event.included, locale)
+                  .split("\n")
+                  .filter((item) => item.trim())
+                  .map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+              </ul>
+            )}
+            <PlacesLeft slug={event.slug} places={event.places} labels={booking} />
             <p>
               <a href={withBase(back.href)} className="booking-back">
                 ← {back.label}

@@ -1,4 +1,5 @@
 import Logo from "./Logo";
+import LanguageLink from "./LanguageLink";
 import { localeLabels, locales, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
 import { withBase } from "@/lib/basePath";
@@ -32,9 +33,9 @@ export default function Footer({ footer, nav, locale, path = "/" }: Props) {
         <ul className="footer-langs" aria-label={nav.language}>
           {locales.map((l) => (
             <li key={l}>
-              <a href={withBase(`/${l}${path}`)} hrefLang={l} lang={l} aria-current={l === locale ? "true" : undefined}>
+              <LanguageLink to={l} current={l === locale} path={path}>
                 {localeLabels[l]}
-              </a>
+              </LanguageLink>
             </li>
           ))}
         </ul>

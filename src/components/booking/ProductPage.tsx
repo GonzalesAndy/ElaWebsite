@@ -3,11 +3,13 @@ import Photo from "../Photo";
 import DateCards from "./DateCards";
 import CalEmbed from "./CalEmbed";
 import MasterclassCheckout from "./MasterclassCheckout";
+import ContactInstead from "./ContactInstead";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
 import { eventsOfKind } from "@/lib/events";
 import { withBase } from "@/lib/basePath";
-import { masterclassOpen, productPhotos, products, sessionsOpen, type Product } from "@/lib/products";
+import { contactHref } from "@/lib/contact";
+import { masterclassOpen, paymentsOpen, productPhotos, products, sessionsOpen, type Product } from "@/lib/products";
 import shop from "@/content/shop.json";
 
 type Props = { product: Product; dict: Dictionary; locale: Locale };
@@ -67,7 +69,7 @@ function Buy({ product, dict, locale }: Props) {
             <CalEmbed calLink={shop.calLink} placeholder={sessions.placeholder} />
           </div>
         ) : (
-          <NothingYet dict={dict} locale={locale} />
+          <NothingYet product={product} dict={dict} locale={locale} />
         )}
       </section>
     );
@@ -90,7 +92,9 @@ function Buy({ product, dict, locale }: Props) {
               <li key={fact}>{fact}</li>
             ))}
           </ul>
-          {masterclassOpen ? (
+          {masterclassOpen && !paymentsOpen ? (
+            <ContactInstead locale={locale} labels={booking} about={product} />
+          ) : masterclassOpen ? (
             <MasterclassCheckout
               locale={locale}
               label={page.cta.button}
@@ -98,7 +102,7 @@ function Buy({ product, dict, locale }: Props) {
               buttonClassName="btn btn--olive"
             />
           ) : (
-            <NothingYet dict={dict} locale={locale} />
+            <NothingYet product={product} dict={dict} locale={locale} />
           )}
           <a href={withBase(`/${locale}/masterclass/`)} className="h-link">
             {dict.offers.items[1].link}
@@ -122,18 +126,18 @@ function Buy({ product, dict, locale }: Props) {
       {events.length > 0 ? (
         <DateCards events={events} locale={locale} booking={booking} />
       ) : (
-        <NothingYet dict={dict} locale={locale} />
+        <NothingYet product={product} dict={dict} locale={locale} />
       )}
     </section>
   );
 }
 
 /** In place of the calendar, checkout or dates while nothing is open for booking: a way to write to Elena instead. */
-function NothingYet({ dict, locale }: { dict: Dictionary; locale: Locale }) {
+function NothingYet({ product, dict, locale }: Props) {
   return (
     <div className="b-none">
       <p>{dict.booking.nothingYet}</p>
-      <a href={withBase(`/${locale}/#contact`)} className="h-link">
+      <a href={contactHref(locale, product)} className="h-link">
         {dict.nav.book}
       </a>
     </div>

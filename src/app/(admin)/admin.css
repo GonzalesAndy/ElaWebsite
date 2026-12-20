@@ -568,6 +568,22 @@
   color: var(--adm-muted);
 }
 
+.adm-status--cancelled {
+  border: 1px solid var(--adm-line);
+  color: var(--adm-muted);
+}
+
+.adm-row--cancelled .adm-name {
+  color: var(--adm-muted);
+  text-decoration: line-through;
+}
+
+.adm-stripe {
+  font-size: 0.875rem;
+  color: var(--adm-olive-deep);
+  text-underline-offset: 0.2em;
+}
+
 .adm-status--session {
   background: var(--adm-stone);
   color: var(--adm-ink);

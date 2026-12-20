@@ -11,6 +11,7 @@ import Contact from "@/components/Contact";
 import Divider from "@/components/Divider";
 import { features } from "@/lib/features";
 import { pageUrl, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { contactTopics } from "@/lib/contactTopics";
 
 /** Structured data for search engines: who Elena is and what the site offers. */
 function jsonLd(locale: Locale, description: string) {
@@ -67,7 +68,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <Offers offers={dict.offers} locale={locale} />
       <Divider />
       {features.testimonials && <Testimonials testimonials={dict.testimonials} />}
-      <Contact contact={dict.contact} locale={locale} />
+      <Contact contact={dict.contact} locale={locale} topics={contactTopics(dict, locale)} />
     </PageShell>
   );
 }

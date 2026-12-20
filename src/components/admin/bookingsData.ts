@@ -5,7 +5,7 @@ export type Entry = {
   id: string;
   bookedAt: string;
   type: "book" | "apply" | "waitlist" | "buy";
-  status: "paid" | "applied" | "waiting";
+  status: "paid" | "applied" | "waiting" | "cancelled";
   name: string;
   email: string;
   phone: string;
@@ -14,9 +14,12 @@ export type Entry = {
   payment: "deposit" | "full" | null;
   total: number;
   paid: number;
+  refunded: number;
   due: number;
   language: string;
   balance?: Balance;
+  /** The guest's payments in the Stripe dashboard, where refunds are made. */
+  stripeUrl?: string;
 };
 export type Money = { received: number; due: number };
 export type BookableEvent = Money & {
@@ -81,11 +84,15 @@ export const time = (iso: string) =>
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 export const today = () => new Date().toISOString().slice(0, 10);
 
-const statusOrder = { paid: 0, applied: 1, waiting: 2 } as const;
+const statusOrder = { paid: 0, applied: 1, waiting: 2, cancelled: 3 } as const;
 export const sortEntries = (entries: Entry[]) =>
   [...entries].sort((a, b) => statusOrder[a.status] - statusOrder[b.status] || a.bookedAt.localeCompare(b.bookedAt));
 
+/** Cancelled bookings stay listed, but aren't counted. */
+export const active = (entries: Entry[]) => entries.filter((e) => e.status !== "cancelled");
+
 export function statusText(entry: Entry) {
+  if (entry.status === "cancelled") return "Cancelled";
   if (entry.status === "applied") return "Applied";
   if (entry.status === "waiting") return "Waiting list";
   if (entry.type === "buy") return "Paid";

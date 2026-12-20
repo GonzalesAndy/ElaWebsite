@@ -5,8 +5,10 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
 import { fill, money, t, type BookableEvent } from "@/lib/events";
 import { withBase } from "@/lib/basePath";
+import { paymentsOpen } from "@/lib/products";
 import { usePlacesLeft } from "./usePlaces";
 import StripeCheckout from "./StripeCheckout";
+import ContactInstead from "./ContactInstead";
 
 /*
  * Booking, application or waiting list for one event, all on this page.
@@ -14,6 +16,7 @@ import StripeCheckout from "./StripeCheckout";
  *              form's place as its second step, in the same panel; "Change my details" goes back. In preview
  *              mode (BOOKING_DEMO on the worker) a stand-in replaces it.
  *   apply    → /api/book emails the application to Elena; she replies and arranges payment herself.
+ *              While online payment is off (paymentsOpen), Elena's phone number and the contact form show instead.
  *   waitlist → when no places are left, the same form puts the visitor on the waiting list.
  */
 
@@ -39,8 +42,6 @@ export default function BookingForm({ event, locale, labels, terms }: Props) {
   const [status, setStatus] = useState<"idle" | "sending" | "error" | "full">("idle");
   const formRef = useRef<HTMLFormElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  // The payment step keeps the form's height, so the panel doesn't jump while Stripe loads.
-  const [formHeight, setFormHeight] = useState<number>();
   const switched = useRef(false);
 
   // Each switch between the two steps brings the top of the panel into view.
@@ -52,7 +53,6 @@ export default function BookingForm({ event, locale, labels, terms }: Props) {
   }, [step.name]);
 
   function goTo(next: Step) {
-    if (next.name !== "form") setFormHeight(formRef.current?.offsetHeight);
     switched.current = true;
     setStep(next);
   }
@@ -71,7 +71,18 @@ export default function BookingForm({ event, locale, labels, terms }: Props) {
       }, 0),
     [event, choices],
   );
-  const dueNow = payment === "deposit" ? Math.min(event.deposit, total) : total;
+  // Worked out the same way by the worker (cloudflare/booking.js, price), which decides what is charged
+  const deposit = Math.min(
+    total,
+    event.deposit +
+      event.options.reduce(
+        (sum, option) => sum + (option.choices.find((c) => c.id === choices[option.id])?.depositExtra ?? 0),
+        0,
+      ),
+  );
+  const dueNow = payment === "deposit" ? deposit : total;
+  // With a single question, each answer shows its whole price instead of what it adds
+  const wholePrices = event.options.length === 1;
   const thanks = (kind: string) => withBase(`/${locale}/book/thanks/?type=${kind}&event=${event.slug}`);
 
   function body(extra: Record<string, unknown> = {}) {
@@ -141,6 +152,10 @@ export default function BookingForm({ event, locale, labels, terms }: Props) {
     if (result?.ok) window.location.href = thanks("paid");
   }
 
+  if (type === "book" && !paymentsOpen) {
+    return <ContactInstead locale={locale} labels={labels} about={event.slug} event={event} />;
+  }
+
   const pending = status === "sending";
   const submitLabel =
     type === "book" ? labels.continue : type === "apply" ? labels.sendApplication : labels.sendWaitlist;
@@ -168,10 +183,14 @@ export default function BookingForm({ event, locale, labels, terms }: Props) {
                         onChange={() => setChoices((current) => ({ ...current, [option.id]: choice.id }))}
                       />
                       <span>{t(choice.label, locale)}</span>
-                      {choice.extra > 0 && (
-                        <span className="choice-extra">
-                          {fill(labels.extra, { amount: money(choice.extra, locale) })}
-                        </span>
+                      {wholePrices ? (
+                        <span className="choice-extra">{money(event.price + choice.extra, locale)}</span>
+                      ) : (
+                        choice.extra > 0 && (
+                          <span className="choice-extra">
+                            {fill(labels.extra, { amount: money(choice.extra, locale) })}
+                          </span>
+                        )
                       )}
                     </label>
                   ))}
@@ -222,8 +241,8 @@ export default function BookingForm({ event, locale, labels, terms }: Props) {
                     />
                     <span>
                       {fill(labels.payDeposit, {
-                        deposit: money(event.deposit, locale),
-                        rest: money(total - event.deposit, locale),
+                        deposit: money(deposit, locale),
+                        rest: money(total - deposit, locale),
                       })}
                     </span>
                   </label>
@@ -276,7 +295,7 @@ export default function BookingForm({ event, locale, labels, terms }: Props) {
       </form>
 
       {step.name !== "form" && (
-        <div ref={panelRef} className="contact-form booking-form booking-pay" style={{ minHeight: formHeight }}>
+        <div ref={panelRef} className="contact-form booking-form booking-pay">
           <div className="booking-pay-head">
             <h2 className="list-title">{labels.paymentTitle}</h2>
             <button type="button" className="booking-pay-back" onClick={backToForm}>

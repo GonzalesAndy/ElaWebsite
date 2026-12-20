@@ -138,7 +138,8 @@
       "Masterclass Štyri čistinky",
       "Workshopy a skupiny",
       "Retreaty a púte"
-    ]
+    ],
+    "about": "Ahoj Elena, mám záujem o: {what}."
   },
   "footer": {
     "privacy": "Ochrana súkromia",
@@ -543,6 +544,11 @@
         "text": "Ďakujem. Za túto rezerváciu už nie je čo platiť."
       },
       "invalid": "Tento platobný odkaz nefunguje. Napíš mi, prosím, a pošlem ti nový."
+    },
+    "contact": {
+      "phone": "Môžeš ma kontaktovať priamo telefonicky.",
+      "form": "Alebo cez kontaktný formulár.",
+      "button": "Prejsť na kontaktný formulár"
     }
   }
 }

@@ -68,6 +68,7 @@ function EventCard({ event, links, isPast = false }: { event: BookableEvent; lin
   const booked = event.entries.filter((e) => e.type === "book" && e.status === "paid").length;
   const applied = event.entries.filter((e) => e.status === "applied").length;
   const waiting = event.entries.filter((e) => e.status === "waiting").length;
+  const cancelled = event.entries.filter((e) => e.status === "cancelled").length;
   const taken = Math.min(event.places, event.places - event.left);
 
   return (
@@ -104,7 +105,11 @@ function EventCard({ event, links, isPast = false }: { event: BookableEvent; lin
           </div>
         )}
         <p className="adm-meta">
-          {[applied > 0 && plural(applied, "application"), waiting > 0 && `${waiting} on the waiting list`]
+          {[
+            applied > 0 && plural(applied, "application"),
+            waiting > 0 && `${waiting} on the waiting list`,
+            cancelled > 0 && `${cancelled} cancelled`,
+          ]
             .filter(Boolean)
             .join(" · ")}
         </p>
@@ -143,7 +148,7 @@ export function People({
   return (
     <ul className="adm-rows adm-card-rows">
       {entries.map((entry) => (
-        <li key={entry.id} className="adm-row">
+        <li key={entry.id} className={entry.status === "cancelled" ? "adm-row adm-row--cancelled" : "adm-row"}>
           <div className="adm-person">
             <span className="adm-name">{entry.name || entry.email}</span>
             <a href={`mailto:${entry.email}`}>{entry.email}</a>
@@ -162,6 +167,7 @@ export function People({
                 {euro(entry.paid)} of {euro(entry.total)}
               </span>
             )}
+            {entry.refunded > 0 && <span className="adm-paid">{euro(entry.refunded)} refunded</span>}
             {entry.due > 0 && dueBy && (
               <span className={overdue ? "adm-paid adm-overdue" : "adm-paid"}>
                 {overdue ? "Rest was due " : "Rest due by "}
@@ -178,6 +184,11 @@ export function People({
               ) : (
                 !links && <span className="adm-when">Payment links aren&rsquo;t switched on yet</span>
               ))}
+            {entry.stripeUrl && (
+              <a className="adm-stripe" href={entry.stripeUrl} target="_blank" rel="noreferrer">
+                {entry.status === "cancelled" ? "See in Stripe" : "Cancel or refund in Stripe"}
+              </a>
+            )}
           </div>
         </li>
       ))}
@@ -185,7 +196,12 @@ export function People({
   );
 }
 
-/** The personal payment link for the rest of a booking, to copy and send to the guest (email, WhatsApp…). */
+const languageNames: Record<string, string> = { en: "English", de: "German", sk: "Slovak", it: "Italian" };
+
+/**
+ * The personal payment link for the rest of a booking, to copy and send to the guest (email, WhatsApp…).
+ * It opens in the language the guest booked in.
+ */
 function BalanceActions({ entry }: { entry: Entry }) {
   const [copied, setCopied] = useState(false);
   const balance = entry.balance!;
@@ -203,6 +219,7 @@ function BalanceActions({ entry }: { entry: Entry }) {
       <button type="button" className="adm-chip-btn" onClick={copy}>
         {copied ? "Link copied" : "Copy payment link"}
       </button>
+      <span className="adm-when">Opens in {languageNames[entry.language] ?? "English"}</span>
     </div>
   );
 }

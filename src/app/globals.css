@@ -2237,6 +2237,19 @@ html:not([data-fonts="fraunces"]) .page-title em {
   font-size: calc(1.6rem * var(--display-scale));
 }
 
+.booking-included {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+  line-height: 1.45;
+}
+
+.booking-included li::marker {
+  color: var(--a-olive);
+}
+
 .booking-back {
   color: var(--ink-soft);
   text-underline-offset: 0.2em;
@@ -2268,6 +2281,50 @@ html:not([data-fonts="fraunces"]) .page-title em {
 .booking-group .list-title {
   margin-bottom: 0;
   font-size: calc(1.5rem * var(--display-scale));
+}
+
+/* In place of the booking form while online payment is off: prices, phone number and contact form */
+.booking-contact {
+  gap: 1.75rem;
+  justify-items: start;
+}
+
+.booking-contact .list-title {
+  margin: 0;
+  font-size: calc(1.5rem * var(--display-scale));
+}
+
+.booking-contact-prices {
+  display: grid;
+  gap: 0.6rem;
+  justify-self: stretch;
+  margin: 0;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--field-border);
+}
+
+.booking-contact-prices div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.booking-contact-prices dd {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.booking-contact-way {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+
+.booking-contact-phone {
+  font-size: 1.5rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-underline-offset: 0.2em;
 }
 
 /* Second step of the booking form: Stripe's payment form in the same panel, styled like the first step */
@@ -2313,8 +2370,31 @@ html:not([data-fonts="fraunces"]) .page-title em {
   color: var(--ink);
 }
 
+/*
+ * Stripe's form has one fixed size that fits the screen under the header, whatever it contains: the panel's
+ * title stays in place and the form scrolls inside it, not the page.
+ */
+.booking-pay:has(.booking-checkout) {
+  display: flex;
+  flex-direction: column;
+  height: max(24rem, min(46rem, calc(100dvh - 7.5rem)));
+}
+
 .booking-pay .booking-checkout {
+  flex: 1;
+  min-height: 0;
   margin-top: 0;
+  border-radius: 0.75rem;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--field-border) transparent;
+}
+
+/* With a mouse the page stays still at the form's ends; on touch it moves on, so nobody gets stuck in the form */
+@media (hover: hover) and (pointer: fine) {
+  .booking-pay .booking-checkout {
+    overscroll-behavior: contain;
+  }
 }
 
 .booking-pay .booking-demo {

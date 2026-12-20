@@ -10,7 +10,7 @@ import Divider from "@/components/Divider";
 import Rich from "@/components/Rich";
 import Photo from "@/components/Photo";
 import MasterclassCheckout from "@/components/booking/MasterclassCheckout";
-import { masterclassOpen } from "@/lib/products";
+import { masterclassOpen, paymentsOpen } from "@/lib/products";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -21,6 +21,9 @@ const clearingPhotos = [
   "/images/programs/relationships.webp",
   "/images/programs/program-3.webp",
 ];
+
+/** The "Join" button opens the payment; without it, the button at the end leads to the contact form. */
+const checkout = masterclassOpen && paymentsOpen;
 
 /** The booking texts the masterclass checkout shares with retreat bookings. */
 const pick = ({ sending, error, demoTitle, demoNote, demoPay }: Dictionary["booking"]) => ({
@@ -112,7 +115,7 @@ export default async function MasterclassPage({ params }: Props) {
                 <li key={fact}>{fact}</li>
               ))}
             </ul>
-            {masterclassOpen && (
+            {checkout && (
               <MasterclassCheckout locale={locale} label={page.cta.button} labels={{ ...page.checkout, ...pick(dict.booking) }} />
             )}
           </div>
@@ -145,7 +148,7 @@ export default async function MasterclassPage({ params }: Props) {
               <Rich text={paragraph} />
             </p>
           ))}
-          {masterclassOpen && (
+          {checkout && (
             <div className="mc-essay-join" data-reveal>
               <MasterclassCheckout locale={locale} label={page.cta.button} labels={{ ...page.checkout, ...pick(dict.booking) }} />
             </div>
@@ -154,7 +157,7 @@ export default async function MasterclassPage({ params }: Props) {
       </section>
 
       {/* Without online checkout, the "Join" button leads to the contact form */}
-      <PageCta cta={dict.pageCta} locale={locale} button={masterclassOpen ? undefined : page.cta.button} />
+      <PageCta cta={dict.pageCta} locale={locale} button={checkout ? undefined : page.cta.button} about="masterclass" />
     </PageShell>
   );
 }

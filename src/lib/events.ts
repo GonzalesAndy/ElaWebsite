@@ -12,7 +12,8 @@ export type Translated = Partial<Record<Locale, string>> & { en: string };
 export type EventOption = {
   id: string;
   label: Translated;
-  choices: { id: string; label: Translated; extra: number }[];
+  /** extra: added to the price; depositExtra: added to the deposit (e.g. a second guest). */
+  choices: { id: string; label: Translated; extra: number; depositExtra?: number }[];
 };
 
 export type BookableEvent = {
@@ -28,12 +29,15 @@ export type BookableEvent = {
   live?: boolean;
   region: Translated;
   text: Translated;
+  /** What the price includes, one item per line. */
+  included?: Translated;
   dates: Translated;
   start: string;
   end: string;
   price: number;
   /** 0 means full payment only. */
   deposit: number;
+  /** How many bookings fit (not people). 1 means whoever books has the date to themselves. */
   places: number;
   /** Photo shown with the date on the booking page (path under /public). */
   image?: string;

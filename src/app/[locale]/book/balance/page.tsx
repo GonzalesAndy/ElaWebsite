@@ -6,6 +6,8 @@ import { getDictionary } from "@/i18n/getDictionary";
 import PageShell from "@/components/PageShell";
 import PageHero from "@/components/PageHero";
 import BalancePay from "@/components/booking/BalancePay";
+import ContactInstead from "@/components/booking/ContactInstead";
+import { paymentsOpen } from "@/lib/products";
 import { features } from "@/lib/features";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -25,13 +27,19 @@ export default async function BalancePage({ params }: Props) {
   const { booking } = dict;
   return (
     <PageShell dict={dict} locale={locale} path="/book/balance/" redesigned>
-      <PageHero title={booking.balance.title} intro={booking.balance.intro} />
+      <PageHero title={booking.balance.title} intro={paymentsOpen ? booking.balance.intro : undefined} />
       <section className="section booking-section" aria-label={booking.paymentTitle}>
-        <div className="container booking-grid">
-          <Suspense>
-            <BalancePay locale={locale} labels={booking} />
-          </Suspense>
-        </div>
+        {paymentsOpen ? (
+          <div className="container booking-grid">
+            <Suspense>
+              <BalancePay locale={locale} labels={booking} />
+            </Suspense>
+          </div>
+        ) : (
+          <div className="container">
+            <ContactInstead locale={locale} labels={booking} title={booking.paymentTitle} about="retreats" />
+          </div>
+        )}
       </section>
     </PageShell>
   );

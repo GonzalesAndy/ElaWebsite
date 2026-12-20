@@ -7,7 +7,9 @@
  *                              type "apply":    records the application and emails Elena
  *                              type "waitlist": records the waiting-list entry and emails Elena
  *   POST /api/buy            → the masterclass (src/content/shop.json): a Stripe Checkout Session, like a booking
- *   POST /api/stripe-webhook → Stripe confirms a payment: the booking is recorded and Elena gets an email
+ *   POST /api/stripe-webhook → Stripe confirms a payment: the booking is recorded and Elena gets an email; or reports a
+ *                              refund: once all the money is back, the booking is cancelled and its place is free again
+ *                              (the endpoint needs the events checkout.session.completed and charge.refunded)
  *   POST /api/booking-confirm → the thank-you page asks the same about its session_id, in case the webhook is late
  *                              or missing (e.g. locally). Either way a payment is recorded and announced only once.
  *   GET  /api/balance?b=&t=  → the rest of a booking paid with a deposit: what is still due (personal link from the
@@ -41,6 +43,8 @@ const findEvent = (slug) => events.find((event) => event.slug === slug);
  * masterclass once shop.json has masterclass.open. BOOKING_DEMO (preview and demo) opens everything.
  */
 const bookable = (env, event) => env.BOOKING_DEMO === "true" || event.live === true;
+/** Online payment as a whole (shop.json, payments.open). Off: nothing can be paid, the pages show how to reach Elena. */
+const paymentsOpen = (env) => env.BOOKING_DEMO === "true" || shop.payments?.open === true;
 const masterclassOpen = (env) => env.BOOKING_DEMO === "true" || shop.masterclass.open === true;
 
 /** Places taken per event: paid bookings (and preview bookings in demo mode). */
@@ -60,17 +64,19 @@ export async function availability(env) {
   });
 }
 
-/** The visitor's choices checked against the event; returns the chosen labels and the total price. */
+/** The visitor's choices checked against the event; returns the chosen labels, the total price and the deposit. */
 function price(event, choices) {
   let total = event.price;
+  let deposit = event.deposit;
   const chosen = [];
   for (const option of event.options) {
     const choice = option.choices.find((c) => c.id === choices?.[option.id]) ?? option.choices[0];
     if (!choice) continue;
     total += choice.extra;
+    deposit += choice.depositExtra ?? 0;
     chosen.push(`${option.label.en}: ${choice.label.en}${choice.extra ? ` (+€${choice.extra})` : ""}`);
   }
-  return { total, chosen };
+  return { total, chosen, deposit: Math.min(deposit, total) };
 }
 
 export async function book(request, env, url) {
@@ -92,9 +98,11 @@ export async function book(request, env, url) {
   }
   if (type === "book" && (event.mode !== "book" || input.acceptTerms !== true)) return json({ error: "invalid" }, 400);
 
-  const { total, chosen } = price(event, input.choices);
+  if (type === "book" && !paymentsOpen(env)) return json({ error: "payments closed" }, 403);
+
+  const { total, chosen, deposit } = price(event, input.choices);
   const payment = input.payment === "deposit" && event.deposit > 0 ? "deposit" : "full";
-  const dueNow = payment === "deposit" ? Math.min(event.deposit, total) : total;
+  const dueNow = payment === "deposit" ? deposit : total;
   const booking = { id: crypto.randomUUID(), event: event.slug, type, name, email, phone, notes, locale, chosen, payment, total, dueNow };
 
   if (type !== "book") {
@@ -154,7 +162,7 @@ export async function buy(request, env, url) {
   if (request.method !== "POST") return json({ error: "method not allowed" }, 405);
   const input = await request.json().catch(() => null);
   if (!input || input.product !== "masterclass") return json({ error: "invalid" }, 400);
-  if (!masterclassOpen(env)) return json({ error: "not available" }, 404);
+  if (!masterclassOpen(env) || !paymentsOpen(env)) return json({ error: "not available" }, 404);
   const locale = ["en", "de", "sk", "it"].includes(input.locale) ? input.locale : "en";
   const price = Number(shop.masterclass.price);
   const purchase = {
@@ -206,6 +214,7 @@ export async function stripeWebhook(request, env) {
   }
   const message = JSON.parse(body);
   if (message.type === "checkout.session.completed") await recordPayment(env, message.data.object);
+  if (message.type === "charge.refunded") await recordRefund(env, message.data.object.id);
   return json({ ok: true });
 }
 
@@ -221,7 +230,10 @@ export async function confirmBooking(request, env) {
   return json({ paid: session.payment_status === "paid" });
 }
 
-/** Marks the booking paid and emails Elena, once: a second call for the same session changes nothing. */
+/**
+ * Marks the booking paid and emails Elena, once: a second call for the same session changes nothing. Only a pending
+ * booking can become paid, so opening the thank-you page again doesn't bring a cancelled booking back.
+ */
 async function recordPayment(env, session) {
   if (session.payment_status !== "paid") return;
   if (session.metadata?.kind === "balance") return recordBalance(env, session.id, session.metadata.booking, session.amount_total / 100);
@@ -232,7 +244,7 @@ async function recordPayment(env, session) {
     const { meta: result } = await env.DB.prepare(
       `UPDATE bookings SET status = 'paid', paid = ?, customer = ?,
          name = COALESCE(NULLIF(name, ''), ?), email = COALESCE(NULLIF(email, ''), ?)
-       WHERE stripe_session = ? AND status != 'paid'`,
+       WHERE stripe_session = ? AND status = 'pending'`,
     )
       .bind(paid, session.customer ?? null, session.customer_details?.name ?? "", session.customer_details?.email ?? "", session.id)
       .run();
@@ -245,6 +257,48 @@ async function recordPayment(env, session) {
   const heading = meta.event === "masterclass" ? "New masterclass participant" : "New booking";
   if (title) await notifyElena(env, title, { ...booking, paid }, heading).catch((e) => console.error(e));
 }
+
+/**
+ * A refund made in the Stripe dashboard. Stripe is asked for the payment's current state, so repeated or late
+ * messages can't change the result. A partial refund is only noted; when everything the guest paid (deposit and rest)
+ * is back, the booking is cancelled: the place is free again and the payment link stops working. Emails Elena.
+ */
+async function recordRefund(env, chargeId) {
+  if (!env.DB || !env.STRIPE_SECRET_KEY) return;
+  const charge = await stripe(env, `charges/${chargeId}`);
+  if (charge.error) throw new Error(`refund: ${charge.error.message}`); // Stripe sends the message again later
+  if (!charge.payment_intent) return;
+  const found = await stripe(env, `checkout/sessions?payment_intent=${charge.payment_intent}&limit=1`);
+  if (found.error) throw new Error(`refund: ${found.error.message}`);
+  const session = found.data[0];
+  const id = session?.metadata?.booking;
+  if (!id || !(await bookingRow(env, id))) return; // not a booking on this site
+
+  await recordPayment(env, session); // in case the payment itself was never reported
+  const before = await bookingRow(env, id);
+  const now = new Date().toISOString();
+  const [saved] = await env.DB.batch([
+    env.DB.prepare(
+      `INSERT INTO refunds (payment_intent, booking, amount, updated_at) VALUES (?, ?, ?, ?)
+       ON CONFLICT (payment_intent) DO UPDATE SET amount = excluded.amount, updated_at = excluded.updated_at
+       WHERE amount != excluded.amount`,
+    ).bind(charge.payment_intent, id, charge.amount_refunded / 100, now),
+    env.DB.prepare(
+      "UPDATE bookings SET refunded = (SELECT COALESCE(SUM(amount), 0) FROM refunds WHERE booking = bookings.id) WHERE id = ?",
+    ).bind(id),
+    env.DB.prepare(
+      "UPDATE bookings SET status = 'cancelled', cancelled_at = ? WHERE id = ? AND status = 'paid' AND refunded >= paid - 0.005",
+    ).bind(now, id),
+  ]);
+  if (!saved.meta.changes) return; // already recorded
+  const row = await bookingRow(env, id);
+  const event = anyEvent(row.event);
+  const title = row.event === "masterclass" ? MASTERCLASS : event ? eventTitle(event) : row.event;
+  const heading = row.status === "cancelled" && before.status !== "cancelled" ? "Booking cancelled" : "Refund sent";
+  await notifyElena(env, title, { ...row, chosen: row.choices ? row.choices.split("; ") : [] }, heading).catch((e) => console.error(e));
+}
+
+const bookingRow = (env, id) => env.DB.prepare("SELECT * FROM bookings WHERE id = ?").bind(id).first();
 
 async function save(env, b) {
   if (!env.DB) return;
@@ -271,6 +325,8 @@ function notifyElena(env, title, b, heading) {
     b.type === "book" ? `Payment: ${b.payment === "deposit" ? "deposit" : "full amount"}, paid €${b.paid} of €${b.total}` : null,
     b.type === "apply" ? `Total if booked: €${b.total}` : null,
     b.type === "buy" ? `Paid: €${b.paid}` : null,
+    b.refunded > 0 ? `Refunded: €${b.refunded}` : null,
+    b.status === "cancelled" && b.type === "book" ? "The place is free again on the website." : null,
     b.notes ? `\nNotes:\n${b.notes}` : null,
     "",
     `Site language: ${String(b.locale ?? "").toUpperCase()}`,
@@ -340,10 +396,13 @@ async function linkToken(env, bookingId) {
 const dueOf = (row) => Math.max(0, Math.round(((row.total ?? 0) - (row.paid ?? 0)) * 100) / 100);
 const anyEvent = (slug) => content.events.find((event) => event.slug === slug);
 
-/** For the bookings page: the personal link for the rest of a booking. Undefined when nothing is due or LINK_SECRET isn't set. */
+/** Whether Elena can send payment links at all. */
+export const linksOn = (env) => !!env.LINK_SECRET && paymentsOpen(env);
+
+/** For the bookings page: the personal link for the rest of a booking. Undefined when nothing is due or links are off. */
 export async function balanceLink(env, origin, row) {
   const due = row.type === "book" && row.status === "paid" ? dueOf(row) : 0;
-  if (!due || !env.LINK_SECRET || env.LINK_SECRET.length < 32) return undefined;
+  if (!due || !paymentsOpen(env) || !env.LINK_SECRET || env.LINK_SECRET.length < 32) return undefined;
   const locale = locales.includes(row.locale) ? row.locale : "en";
   return { url: `${origin}/${locale}/book/balance/?b=${encodeURIComponent(row.id)}&t=${await linkToken(env, row.id)}` };
 }
@@ -376,6 +435,7 @@ export async function balance(request, env, url) {
     due,
   };
   if (request.method === "GET" || due <= 0) return json(info);
+  if (!paymentsOpen(env)) return json({ error: "payments closed" }, 403);
 
   const locale = locales.includes(input.locale) ? input.locale : locales.includes(row.locale) ? row.locale : "en";
   if (!env.STRIPE_SECRET_KEY) {
@@ -416,7 +476,7 @@ export async function balance(request, env, url) {
 
 /** Adds a later payment to its booking and emails Elena, once per Stripe session. */
 async function recordBalance(env, sessionId, bookingId, amount) {
-  if (!env.DB || !bookingId || !(amount > 0)) return;
+  if (!env.DB || !bookingId || !(amount > 0) || !(await bookingRow(env, bookingId))) return;
   const { meta } = await env.DB.prepare(
     "INSERT OR IGNORE INTO payments (stripe_session, booking, amount, kind, created_at) VALUES (?, ?, ?, 'balance', ?)",
   )
@@ -428,5 +488,7 @@ async function recordBalance(env, sessionId, bookingId, amount) {
   const event = row && anyEvent(row.event);
   if (!row || !event) return;
   const booking = { ...row, chosen: row.choices ? row.choices.split("; ") : [] };
-  await notifyElena(env, eventTitle(event), booking, "Balance paid").catch((e) => console.error(e));
+  // Possible when the guest still had the payment page open while the booking was being cancelled
+  const heading = row.status === "cancelled" ? "Payment for a cancelled booking, please refund it" : "Balance paid";
+  await notifyElena(env, eventTitle(event), booking, heading).catch((e) => console.error(e));
 }

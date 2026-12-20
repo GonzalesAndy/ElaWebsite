@@ -53,12 +53,13 @@ collections:
                   - { label: Apply first (I reply and arrange payment), value: apply }
               - { name: region, label: Place (title), widget: object, collapsed: false, fields: [{ name: en, label: English, widget: string }, { name: de, label: Deutsch, widget: string, required: false }, { name: sk, label: Slovenčina, widget: string, required: false }, { name: it, label: Italiano, widget: string, required: false }] }
               - { name: text, label: Description, widget: object, collapsed: false, fields: [{ name: en, label: English, widget: text }, { name: de, label: Deutsch, widget: text, required: false }, { name: sk, label: Slovenčina, widget: text, required: false }, { name: it, label: Italiano, widget: text, required: false }] }
+              - { name: included, label: What is included, hint: "One item per line.", widget: object, collapsed: true, required: false, fields: [{ name: en, label: English, widget: text }, { name: de, label: Deutsch, widget: text, required: false }, { name: sk, label: Slovenčina, widget: text, required: false }, { name: it, label: Italiano, widget: text, required: false }] }
               - { name: dates, label: Dates (as shown on the site), widget: object, collapsed: false, fields: [{ name: en, label: English, widget: string }, { name: de, label: Deutsch, widget: string, required: false }, { name: sk, label: Slovenčina, widget: string, required: false }, { name: it, label: Italiano, widget: string, required: false }] }
               - { name: start, label: First day, widget: datetime, time_format: false, format: YYYY-MM-DD }
               - { name: end, label: Last day, widget: datetime, time_format: false, format: YYYY-MM-DD }
               - { name: price, label: Price (€), widget: number, value_type: int, min: 0 }
               - { name: deposit, label: Deposit (€), hint: "0 = full payment only", widget: number, value_type: int, min: 0, default: 0 }
-              - { name: places, label: Number of places, widget: number, value_type: int, min: 1 }
+              - { name: places, label: Number of bookings, hint: "How many bookings this date takes (a booking for two counts as one). With 1, the date is fully booked after the first.", widget: number, value_type: int, min: 1 }
               - { name: image, label: Photo, hint: "Shown with the date on the booking page. A wide (landscape) photo works best.", widget: image, required: false }
               - name: gallery
                 label: More photos
@@ -86,6 +87,7 @@ collections:
                       - { name: id, label: Short name (no spaces), widget: string }
                       - { name: label, label: Answer, widget: object, collapsed: false, fields: [{ name: en, label: English, widget: string }, { name: de, label: Deutsch, widget: string, required: false }, { name: sk, label: Slovenčina, widget: string, required: false }, { name: it, label: Italiano, widget: string, required: false }] }
                       - { name: extra, label: Extra cost (€), widget: number, value_type: int, min: 0, default: 0 }
+                      - { name: depositExtra, label: Extra deposit (€), hint: "Added to the event's deposit, e.g. for a second guest.", widget: number, value_type: int, min: 0, default: 0, required: false }
               - { name: example, label: Mark as example, widget: boolean, required: false, default: false }
               - { name: hidden, label: Hide from the site, widget: boolean, required: false, default: false }
               - { name: live, label: Open for booking, hint: "Shows on the site and takes bookings and payments. Leave off while dates or prices are not final.", widget: boolean, required: false, default: false }
@@ -100,6 +102,12 @@ collections:
             hint: "The part after cal.com/, e.g. elena-repka/intro. Empty shows a placeholder."
             widget: string
             required: false
+          - name: payments
+            label: Online payment
+            widget: object
+            collapsed: false
+            fields:
+              - { name: open, label: Take payments on the site, hint: "Off: your phone number and the contact form show in place of every payment. Switch on only once your Stripe account is ready for real payments.", widget: boolean, required: false, default: false }
           - name: sessions
             label: Individual sessions
             widget: object

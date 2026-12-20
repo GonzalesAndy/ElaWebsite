@@ -11,6 +11,11 @@ export const products = ["sessions", "masterclass", "workshops", "retreats"] as 
 
 /** The session calendar and the masterclass checkout, each switched on in the admin (always on in the preview). */
 export const sessionsOpen = features.preview || shop.sessions?.open === true;
+/**
+ * Paying online with Stripe, anywhere on the site. Off: Elena's phone number and the contact form take its place, and
+ * the worker refuses payments (cloudflare/booking.js, paymentsOpen).
+ */
+export const paymentsOpen = features.preview || shop.payments?.open === true;
 export const masterclassOpen = features.preview || shop.masterclass.open === true;
 export type Product = (typeof products)[number];
 

@@ -138,7 +138,8 @@
       "Masterclass Quattro radure",
       "Workshop e gruppi",
       "Ritiri e cammini"
-    ]
+    ],
+    "about": "Ciao Elena, mi interessa: {what}."
   },
   "footer": {
     "privacy": "Privacy",
@@ -543,6 +544,11 @@
         "text": "Grazie. Per questa prenotazione non resta nulla da pagare."
       },
       "invalid": "Questo link di pagamento non funziona. Scrivimi e te ne mando uno nuovo."
+    },
+    "contact": {
+      "phone": "Puoi contattarmi direttamente per telefono.",
+      "form": "Oppure tramite il modulo di contatto.",
+      "button": "Vai al modulo di contatto"
     }
   }
 }

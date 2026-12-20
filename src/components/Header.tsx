@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import LanguageLink from "./LanguageLink";
 import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import Flag from "./Flag";
@@ -147,15 +148,10 @@ export default function Header({ nav, locale, overlay = false, cta, bookLabel }:
             <ul className="morph-list">
               {locales.map((l, i) => (
                 <li key={l} style={{ "--i": i } as React.CSSProperties}>
-                  <a
-                    href={withBase(`/${l}${subpath}`)}
-                    hrefLang={l}
-                    lang={l}
-                    aria-current={l === locale ? "true" : undefined}
-                  >
+                  <LanguageLink to={l} current={l === locale} path={subpath}>
                     <Flag locale={l} />
                     {localeLabels[l]}
-                  </a>
+                  </LanguageLink>
                 </li>
               ))}
             </ul>

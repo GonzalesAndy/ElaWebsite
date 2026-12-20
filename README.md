@@ -82,6 +82,17 @@ after `#` is never sent to a server, so the key stays out of logs.
 - Locally, `.dev.vars` has its own `BOOKINGS_KEY`; open http://localhost:8787/bookings/#key=<that key> after
   `npm run preview:booking`.
 
+**Online payment on or off.** `payments.open` in `src/content/shop.json` (admin: Sessions & masterclass > Online payment).
+Off: no Stripe form appears anywhere and the worker refuses payments; the pages show Elena's phone number
+(`src/lib/contact.ts`) and a link to the contact form with the retreat already filled in. The preview and the demo always
+have it on. Before switching it on, replace the Stripe test keys with live ones.
+
+**Cancellations.** Elena refunds the guest in the Stripe dashboard ("Cancel or refund in Stripe" beside each booking opens
+the guest's payments). Stripe reports it to `/api/stripe-webhook`. A partial refund is only noted; once everything the guest
+paid is back (deposit and rest are two payments, so refund both), the booking is marked cancelled, its place is free again,
+the payment link stops working, and Elena gets an email. The Stripe webhook endpoint, in test and in live mode, needs two
+events: `checkout.session.completed` and `charge.refunded`.
+
 ### SEO
 
 - `src/lib/seo.ts`: site URL, list of pages, and `pageMetadata()` (title, description, canonical,

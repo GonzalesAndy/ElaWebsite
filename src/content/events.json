@@ -1,10 +1,10 @@
 {
   "currency": "eur",
   "terms": {
-    "en": "EXAMPLE TERMS, to be replaced by Elena's own: the deposit secures your place and is non-refundable from 60 days before the retreat. The balance is due 30 days before the start. If the retreat is cancelled by the organiser, you receive a full refund.",
-    "de": "BEISPIELBEDINGUNGEN, von Elena zu ersetzen: Die Anzahlung sichert deinen Platz und wird ab 60 Tagen vor dem Retreat nicht erstattet. Der Restbetrag ist 30 Tage vor Beginn fällig. Sagt die Veranstalterin das Retreat ab, erhältst du den vollen Betrag zurück.",
-    "sk": "VZOROVÉ PODMIENKY, Elena ich nahradí vlastnými: záloha ti rezervuje miesto a od 60 dní pred retreatom sa nevracia. Doplatok je splatný 30 dní pred začiatkom. Ak retreat zruší organizátorka, dostaneš späť celú sumu.",
-    "it": "CONDIZIONI DI ESEMPIO, da sostituire con quelle di Elena: l'acconto riserva il tuo posto e non è rimborsabile a partire da 60 giorni prima del ritiro. Il saldo è dovuto 30 giorni prima dell'inizio. Se il ritiro viene annullato dall'organizzatrice, ricevi il rimborso completo."
+    "en": "The deposit secures your place and is part of the whole price. The rest is due 30 days before the retreat starts. You can cancel up to 7 days before the start and you get everything back, including the deposit. To cancel, write to hello@elarepka.com. If something happens later than that, please write to me as well. If I have to cancel the retreat, you get everything back.",
+    "de": "Die Anzahlung sichert deinen Platz und ist Teil des Gesamtpreises. Der Rest ist 30 Tage vor Beginn des Retreats fällig. Bis 7 Tage vor Beginn kannst du stornieren und bekommst alles zurück, auch die Anzahlung. Schreib dafür an hello@elarepka.com. Wenn später etwas dazwischenkommt, schreib mir bitte ebenfalls. Muss ich das Retreat absagen, bekommst du alles zurück.",
+    "sk": "Záloha ti zabezpečí miesto a je súčasťou celkovej ceny. Zvyšok je splatný 30 dní pred začiatkom retreatu. Pobyt môžeš zrušiť najneskôr 7 dní pred začiatkom a vrátim ti všetko vrátane zálohy. Ak ho chceš zrušiť, napíš na hello@elarepka.com. Ak sa niečo stane neskôr, tiež mi, prosím, napíš. Ak budem musieť retreat zrušiť ja, vrátim ti všetko.",
+    "it": "L'acconto ti assicura il posto e fa parte del prezzo totale. Il resto va pagato 30 giorni prima dell'inizio del ritiro. Puoi annullare fino a 7 giorni prima dell'inizio e ti viene restituito tutto, compreso l'acconto. Per annullare, scrivi a hello@elarepka.com. Se succede qualcosa più tardi, scrivimi comunque. Se devo annullare io il ritiro, ti viene restituito tutto."
   },
   "events": [
     {
@@ -350,32 +350,38 @@
     },
     {
       "kind": "retreat",
-      "slug": "la-torre-colombaia-2027",
+      "slug": "la-torre-colombaia-full-week-april-2027",
       "mode": "book",
       "live": true,
       "region": {
-        "en": "La Torre Colombaia, Spoleto",
-        "de": "La Torre Colombaia, Spoleto",
-        "sk": "La Torre Colombaia, Spoleto",
-        "it": "La Torre Colombaia, Spoleto"
+        "en": "The Full Week, La Torre Colombaia",
+        "de": "Die ganze Woche, La Torre Colombaia",
+        "sk": "Celý týždeň, La Torre Colombaia",
+        "it": "La settimana intera, La Torre Colombaia"
       },
       "text": {
-        "en": "A retreat at La Torre Colombaia, a house in the hills 5 km from Spoleto",
-        "de": "Ein Retreat in La Torre Colombaia, einem Haus in den Hügeln, 5 km von Spoleto",
-        "sk": "Retreat v La Torre Colombaia, v dome v kopcoch 5 km od Spoleta",
-        "it": "Un ritiro alla Torre Colombaia, una casa sulle colline a 5 km da Spoleto"
+        "en": "Seven days, six nights at La Torre Colombaia, a house in the hills 5 km from Spoleto",
+        "de": "Sieben Tage, sechs Nächte in La Torre Colombaia, einem Haus in den Hügeln, 5 km von Spoleto",
+        "sk": "Sedem dní, šesť nocí v La Torre Colombaia, v dome v kopcoch 5 km od Spoleta",
+        "it": "Sette giorni, sei notti a La Torre Colombaia, una casa sulle colline a 5 km da Spoleto"
+      },
+      "included": {
+        "en": "Accommodation for 6 nights\n3 suppers and daily breakfasts\n4 guided walks\nMorning meditations and yoga\nGuided supervision: Four Clearings\nCreative activity: creating a spatial diagram and stitching a scapular\nWorkbook \"Letters from Spoleto\"\nQuiet hours of reflection",
+        "de": "Unterkunft für 6 Nächte\n3 Abendessen und tägliches Frühstück\n4 geführte Wanderungen\nMorgenmeditationen und Yoga\nBegleitete Supervision: Vier Lichtungen\nKreatives Arbeiten: ein räumliches Diagramm gestalten und ein Skapulier nähen\nArbeitsbuch \"Briefe aus Spoleto\"\nStille Stunden zum Nachdenken",
+        "sk": "Ubytovanie na 6 nocí\n3 večere a každodenné raňajky\n4 prechádzky so sprievodom\nRanné meditácie a joga\nVedená supervízia: Štyri čistinky\nTvorivá aktivita: tvorba priestorového diagramu a šitie škapuliara\nPracovný zošit \"Listy zo Spoleta\"\nTiché hodiny na zamyslenie",
+        "it": "Alloggio per 6 notti\n3 cene e colazione ogni giorno\n4 camminate guidate\nMeditazioni del mattino e yoga\nSupervisione guidata: Quattro radure\nAttività creativa: creare un diagramma spaziale e cucire uno scapolare\nQuaderno di lavoro \"Lettere da Spoleto\"\nOre di silenzio e riflessione"
       },
       "dates": {
-        "en": "9-13 September 2027",
-        "de": "9.-13. September 2027",
-        "sk": "9.-13. septembra 2027",
-        "it": "9-13 settembre 2027"
+        "en": "19-25 April 2027",
+        "de": "19.-25. April 2027",
+        "sk": "19.-25. apríla 2027",
+        "it": "19-25 aprile 2027"
       },
-      "start": "2027-09-09",
-      "end": "2027-09-13",
-      "price": 1290,
+      "start": "2027-04-19",
+      "end": "2027-04-25",
+      "price": 1490,
       "deposit": 300,
-      "places": 6,
+      "places": 3,
       "image": "/images/retreats/la-torre-colombaia/spoleto-rocca.webp",
       "gallery": [
         {
@@ -408,33 +414,235 @@
       ],
       "options": [
         {
-          "id": "room",
+          "id": "guests",
           "label": {
-            "en": "Room",
-            "de": "Zimmer",
-            "sk": "Izba",
-            "it": "Camera"
+            "en": "Guests",
+            "de": "Gäste",
+            "sk": "Hostia",
+            "it": "Ospiti"
           },
           "choices": [
             {
-              "id": "shared",
+              "id": "one",
               "label": {
-                "en": "Shared room",
-                "de": "Doppelzimmer (geteilt)",
-                "sk": "Zdieľaná izba",
-                "it": "Camera condivisa"
+                "en": "One woman · Private stay",
+                "de": "Eine Frau · Aufenthalt für dich allein",
+                "sk": "Jedna žena · Súkromný pobyt",
+                "it": "Una donna · Soggiorno privato"
               },
-              "extra": 0
+              "extra": 0,
+              "depositExtra": 0
             },
             {
-              "id": "single",
+              "id": "two",
               "label": {
-                "en": "Single room",
-                "de": "Einzelzimmer",
-                "sk": "Jednolôžková izba",
-                "it": "Camera singola"
+                "en": "Couple or 2 friends · Shared stay",
+                "de": "Paar oder 2 Freundinnen · Gemeinsamer Aufenthalt",
+                "sk": "Pár alebo 2 priateľky · Spoločný pobyt",
+                "it": "Coppia o 2 amiche · Soggiorno condiviso"
               },
-              "extra": 240
+              "extra": 500,
+              "depositExtra": 200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "retreat",
+      "slug": "la-torre-colombaia-long-weekend-april-2027",
+      "mode": "book",
+      "live": true,
+      "region": {
+        "en": "The Long Weekend, La Torre Colombaia",
+        "de": "Das lange Wochenende, La Torre Colombaia",
+        "sk": "Predĺžený víkend, La Torre Colombaia",
+        "it": "Il weekend lungo, La Torre Colombaia"
+      },
+      "text": {
+        "en": "Four nights at La Torre Colombaia, a house in the hills 5 km from Spoleto",
+        "de": "Vier Nächte in La Torre Colombaia, einem Haus in den Hügeln, 5 km von Spoleto",
+        "sk": "Štyri noci v La Torre Colombaia, v dome v kopcoch 5 km od Spoleta",
+        "it": "Quattro notti a La Torre Colombaia, una casa sulle colline a 5 km da Spoleto"
+      },
+      "included": {
+        "en": "Accommodation for four nights\nArrival supper and breakfasts\nTwo guided walks\nMorning meditation\nGuided supervision: Four Clearings\nCreative activity: stitching a scapular\nWorkbook \"Letters from Spoleto\"\nQuiet hours of reflection",
+        "de": "Unterkunft für vier Nächte\nAbendessen bei der Ankunft und Frühstück\nZwei geführte Wanderungen\nMorgenmeditation\nBegleitete Supervision: Vier Lichtungen\nKreatives Arbeiten: ein Skapulier nähen\nArbeitsbuch \"Briefe aus Spoleto\"\nStille Stunden zum Nachdenken",
+        "sk": "Ubytovanie na štyri noci\nVečera v deň príchodu a raňajky\nDve prechádzky so sprievodom\nRanná meditácia\nVedená supervízia: Štyri čistinky\nTvorivá aktivita: šitie škapuliara\nPracovný zošit \"Listy zo Spoleta\"\nTiché hodiny na zamyslenie",
+        "it": "Alloggio per quattro notti\nCena di arrivo e colazioni\nDue camminate guidate\nMeditazione del mattino\nSupervisione guidata: Quattro radure\nAttività creativa: cucire uno scapolare\nQuaderno di lavoro \"Lettere da Spoleto\"\nOre di silenzio e riflessione"
+      },
+      "dates": {
+        "en": "25-29 April 2027",
+        "de": "25.-29. April 2027",
+        "sk": "25.-29. apríla 2027",
+        "it": "25-29 aprile 2027"
+      },
+      "start": "2027-04-25",
+      "end": "2027-04-29",
+      "price": 790,
+      "deposit": 150,
+      "places": 3,
+      "image": "/images/retreats/la-torre-colombaia/terrace.webp",
+      "gallery": [
+        {
+          "src": "/images/retreats/la-torre-colombaia/terrace.webp"
+        },
+        {
+          "src": "/images/retreats/la-torre-colombaia/house.webp"
+        },
+        {
+          "src": "/images/retreats/la-torre-colombaia/living-room.webp"
+        },
+        {
+          "src": "/images/retreats/la-torre-colombaia/canopy-bedroom.webp"
+        },
+        {
+          "src": "/images/retreats/la-torre-colombaia/kitchen.webp"
+        },
+        {
+          "src": "/images/retreats/la-torre-colombaia/twin-bedroom.webp"
+        },
+        {
+          "src": "/images/retreats/la-torre-colombaia/double-bedroom.webp"
+        },
+        {
+          "src": "/images/retreats/la-torre-colombaia/sunset.webp"
+        },
+        {
+          "src": "/images/retreats/la-torre-colombaia/spoleto-hills.webp"
+        }
+      ],
+      "options": [
+        {
+          "id": "guests",
+          "label": {
+            "en": "Guests",
+            "de": "Gäste",
+            "sk": "Hostia",
+            "it": "Ospiti"
+          },
+          "choices": [
+            {
+              "id": "one",
+              "label": {
+                "en": "One woman · Private stay",
+                "de": "Eine Frau · Aufenthalt für dich allein",
+                "sk": "Jedna žena · Súkromný pobyt",
+                "it": "Una donna · Soggiorno privato"
+              },
+              "extra": 0,
+              "depositExtra": 0
+            },
+            {
+              "id": "two",
+              "label": {
+                "en": "Couple or 2 friends · Shared stay",
+                "de": "Paar oder 2 Freundinnen · Gemeinsamer Aufenthalt",
+                "sk": "Pár alebo 2 priateľky · Spoločný pobyt",
+                "it": "Coppia o 2 amiche · Soggiorno condiviso"
+              },
+              "extra": 600,
+              "depositExtra": 150
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "retreat",
+      "slug": "la-torre-colombaia-long-weekend-may-2027",
+      "mode": "book",
+      "live": true,
+      "region": {
+        "en": "The Long Weekend, La Torre Colombaia",
+        "de": "Das lange Wochenende, La Torre Colombaia",
+        "sk": "Predĺžený víkend, La Torre Colombaia",
+        "it": "Il weekend lungo, La Torre Colombaia"
+      },
+      "text": {
+        "en": "Four nights at La Torre Colombaia, a house in the hills 5 km from Spoleto",
+        "de": "Vier Nächte in La Torre Colombaia, einem Haus in den Hügeln, 5 km von Spoleto",
+        "sk": "Štyri noci v La Torre Colombaia, v dome v kopcoch 5 km od Spoleta",
+        "it": "Quattro notti a La Torre Colombaia, una casa sulle colline a 5 km da Spoleto"
+      },
+      "included": {
+        "en": "Accommodation for four nights\nArrival supper and breakfasts\nTwo guided walks\nMorning meditation\nGuided supervision: Four Clearings\nCreative activity: stitching a scapular\nWorkbook \"Letters from Spoleto\"\nQuiet hours of reflection",
+        "de": "Unterkunft für vier Nächte\nAbendessen bei der Ankunft und Frühstück\nZwei geführte Wanderungen\nMorgenmeditation\nBegleitete Supervision: Vier Lichtungen\nKreatives Arbeiten: ein Skapulier nähen\nArbeitsbuch \"Briefe aus Spoleto\"\nStille Stunden zum Nachdenken",
+        "sk": "Ubytovanie na štyri noci\nVečera v deň príchodu a raňajky\nDve prechádzky so sprievodom\nRanná meditácia\nVedená supervízia: Štyri čistinky\nTvorivá aktivita: šitie škapuliara\nPracovný zošit \"Listy zo Spoleta\"\nTiché hodiny na zamyslenie",
+        "it": "Alloggio per quattro notti\nCena di arrivo e colazioni\nDue camminate guidate\nMeditazione del mattino\nSupervisione guidata: Quattro radure\nAttività creativa: cucire uno scapolare\nQuaderno di lavoro \"Lettere da Spoleto\"\nOre di silenzio e riflessione"
+      },
+      "dates": {
+        "en": "29 April - 3 May 2027",
+        "de": "29. April - 3. Mai 2027",
+        "sk": "29. apríla - 3. mája 2027",
+        "it": "29 aprile - 3 maggio 2027"
+      },
+      "start": "2027-04-29",
+      "end": "2027-05-03",
+      "price": 790,
+      "deposit": 150,
+      "places": 3,
+      "image": "/images/retreats/la-torre-colombaia/sunset.webp",
+      "gallery": [
+        {
+          "src": "/images/retreats/la-torre-colombaia/terrace.webp"
+        },
+        {
+          "src": "/images/retreats/la-torre-colombaia/house.webp"
+        },
+        {
+          "src": "/images/retreats/la-torre-colombaia/living-room.webp"
+        },
+        {
+          "src": "/images/retreats/la-torre-colombaia/canopy-bedroom.webp"
+        },
+        {
+          "src": "/images/retreats/la-torre-colombaia/kitchen.webp"
+        },
+        {
+          "src": "/images/retreats/la-torre-colombaia/twin-bedroom.webp"
+        },
+        {
+          "src": "/images/retreats/la-torre-colombaia/double-bedroom.webp"
+        },
+        {
+          "src": "/images/retreats/la-torre-colombaia/sunset.webp"
+        },
+        {
+          "src": "/images/retreats/la-torre-colombaia/spoleto-hills.webp"
+        }
+      ],
+      "options": [
+        {
+          "id": "guests",
+          "label": {
+            "en": "Guests",
+            "de": "Gäste",
+            "sk": "Hostia",
+            "it": "Ospiti"
+          },
+          "choices": [
+            {
+              "id": "one",
+              "label": {
+                "en": "One woman · Private stay",
+                "de": "Eine Frau · Aufenthalt für dich allein",
+                "sk": "Jedna žena · Súkromný pobyt",
+                "it": "Una donna · Soggiorno privato"
+              },
+              "extra": 0,
+              "depositExtra": 0
+            },
+            {
+              "id": "two",
+              "label": {
+                "en": "Couple or 2 friends · Shared stay",
+                "de": "Paar oder 2 Freundinnen · Gemeinsamer Aufenthalt",
+                "sk": "Pár alebo 2 priateľky · Spoločný pobyt",
+                "it": "Coppia o 2 amiche · Soggiorno condiviso"
+              },
+              "extra": 600,
+              "depositExtra": 150
             }
           ]
         }

@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Rich from "./Rich";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
 import { withBase } from "@/lib/basePath";
+import type { ContactTopics } from "@/lib/contact";
 
 /*
  * In production NEXT_PUBLIC_FORM_ENDPOINT is /api/contact (cloudflare/site-worker.js), which emails
@@ -16,9 +17,22 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type Status = "idle" | "sending" | "success" | "error";
 
-export default function Contact({ contact, locale }: { contact: Dictionary["contact"]; locale: Locale }) {
+type Props = { contact: Dictionary["contact"]; locale: Locale; topics: ContactTopics };
+
+export default function Contact({ contact, locale, topics }: Props) {
   const [status, setStatus] = useState<Status>("idle");
   const pending = status === "sending";
+  const interestRef = useRef<HTMLSelectElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+
+  // Coming from a retreat or another offer (?about=…): what it is about is already filled in
+  useEffect(() => {
+    const about = new URLSearchParams(window.location.search).get("about");
+    const topic = about && Object.hasOwn(topics, about) ? topics[about] : undefined;
+    if (!topic) return;
+    if (interestRef.current) interestRef.current.selectedIndex = topic.interest;
+    if (messageRef.current && !messageRef.current.value && topic.message) messageRef.current.value = topic.message;
+  }, [topics]);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -82,7 +96,7 @@ export default function Contact({ contact, locale }: { contact: Dictionary["cont
               </div>
               <div className="field">
                 <label htmlFor="interest">{contact.interest}</label>
-                <select id="interest" name="interest" defaultValue={contact.interestOptions[0]}>
+                <select ref={interestRef} id="interest" name="interest" defaultValue={contact.interestOptions[0]}>
                   {contact.interestOptions.map((option) => (
                     <option key={option}>{option}</option>
                   ))}
@@ -90,7 +104,7 @@ export default function Contact({ contact, locale }: { contact: Dictionary["cont
               </div>
               <div className="field">
                 <label htmlFor="message">{contact.message}</label>
-                <textarea id="message" name="message" rows={5} required />
+                <textarea ref={messageRef} id="message" name="message" rows={5} required />
               </div>
               <div className="honeypot" aria-hidden="true">
                 <label htmlFor="company">Company</label>
